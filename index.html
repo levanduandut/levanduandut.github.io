@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lê Văn Duẩn | Full Stack Developer, hệ thống booking</title>
+<meta name="description" content="Lê Văn Duẩn, full stack developer ở Đà Nẵng. Hệ thống booking từ con số 0 đến khi chạy thật: React, Node.js, PostgreSQL, React Native, Claude Code.">
+<meta name="theme-color" content="#F7F8FA">
+<script>document.documentElement.className += ' js';</script>
+<style>
+/* ----- variables ----- */
+:root {
+  --bg: #F7F8FA; --surface: #FFFFFF; --surface-2: #EDEFF3;
+  --ink: #0F1115; --muted: #565C69; --line: #E1E4EA;
+  --accent: #0B7A53; --accent-tint: #E2F4EA; --accent-soft: #A6D9C0;
+  --r-card: 22px; --r-img: 14px;
+  --shadow: 0 1px 2px rgba(15,17,21,.04), 0 12px 32px -12px rgba(15,17,21,.12);
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* ----- base ----- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--ink); line-height: 1.6; font-size: 16px; overflow-x: hidden; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+html[lang="vi"] .en, html[lang="en"] .vi { display: none; }
+.wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
+section[id] { scroll-margin-top: 76px; }
+.sec { padding: 88px 0; }
+.sec + .sec { padding-top: 24px; }
+.eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
+.h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); line-height: 1.1; letter-spacing: -.03em; font-weight: 800; margin: 0 0 14px; max-width: 22ch; }
+.lead { color: var(--muted); font-size: 1.08rem; max-width: 62ch; margin: 0 0 32px; }
+.chips-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.tag { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--surface-2); font-size: .82rem; font-weight: 600; color: var(--ink); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap; transition: transform .25s var(--ease), background .25s var(--ease); }
+.btn:hover { transform: translateY(-2px); }
+.btn.accent { background: var(--accent); border-color: var(--accent); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+.link { font-weight: 700; color: var(--accent); text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; }
+.link:hover { text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+
+/* ----- nav ----- */
+.nav { position: sticky; top: 0; z-index: 20; background: rgba(247,248,250,.96); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 20px; min-height: 68px; }
+.brand { font-weight: 800; letter-spacing: -.02em; text-decoration: none; font-size: 1.1rem; margin-right: auto; }
+.brand small { display: block; font-weight: 500; color: var(--muted); font-size: .72rem; letter-spacing: 0; margin-top: -4px; }
+.nav-links { display: flex; gap: 4px; }
+.nav-links a { text-decoration: none; padding: 10px 12px; border-radius: 999px; font-weight: 600; font-size: .92rem; color: var(--muted); min-height: 44px; display: inline-flex; align-items: center; }
+.nav-links a:hover { color: var(--ink); background: var(--surface-2); }
+.lang { min-width: 48px; min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-weight: 700; }
+.nav .btn { min-height: 44px; padding: 0 20px; }
+
+/* ----- hero ----- */
+.hero { padding: 64px 0 40px; background: radial-gradient(900px 420px at 85% 0%, var(--accent-tint), transparent 70%); }
+.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
+.hero h1 { font-size: clamp(2.5rem, 5.6vw, 4.4rem); line-height: 1.02; letter-spacing: -.04em; font-weight: 800; margin: 0 0 20px; max-width: 14ch; }
+.hero .lead { font-size: 1.15rem; margin-bottom: 28px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
+.phones { position: relative; aspect-ratio: 1 / 1.08; max-width: 480px; margin-left: auto; width: 100%; }
+.phones img { position: absolute; width: 56%; border-radius: 28px; box-shadow: var(--shadow); border: 1px solid var(--line); background: var(--surface); }
+.phones .p1 { left: 0; top: 8%; rotate: -4deg; }
+.phones .p2 { right: 0; top: 0; rotate: 4deg; }
+
+/* ----- demo ----- */
+.demo { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--shadow); overflow: hidden; }
+.tabs { display: flex; gap: 6px; padding: 12px; border-bottom: 1px solid var(--line); background: var(--surface-2); flex-wrap: wrap; }
+.tab { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid transparent; background: transparent; font-weight: 700; color: var(--muted); }
+.tab[aria-selected="true"] { background: var(--ink); color: #fff; }
+.demo-body { display: grid; grid-template-columns: 1.4fr 1fr; }
+.demo-form { padding: 24px; display: grid; gap: 22px; align-content: start; }
+.demo-side { padding: 24px; border-left: 1px solid var(--line); background: #FBFCFD; display: grid; gap: 16px; align-content: start; }
+.fld > label, .fld > .lbl { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.chips { display: grid; gap: 8px; }
+.chips.days { grid-template-columns: repeat(7, 1fr); }
+.chips.cols3 { grid-template-columns: repeat(3, 1fr); }
+.chips.cols2 { grid-template-columns: repeat(2, 1fr); }
+.chips.cols4 { grid-template-columns: repeat(4, 1fr); }
+.chip, .slot { min-height: 48px; padding: 6px 8px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); text-align: center; line-height: 1.2; transition: border-color .2s var(--ease), background .2s var(--ease); }
+.chip:hover:not(:disabled), .slot:hover:not(:disabled) { border-color: var(--ink); }
+.chip[aria-pressed="true"], .slot[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.chip .c1 { display: block; font-size: .72rem; opacity: .7; font-weight: 600; }
+.chip .c2 { display: block; font-weight: 700; font-size: .9rem; }
+.chip.opt { text-align: left; padding: 10px 14px; }
+.chip.opt b { display: block; font-size: .95rem; }
+.chip.opt span { display: block; font-size: .78rem; opacity: .75; }
+.chip.today .c1::after { content: " \00B7"; }
+.chip.soldout { background: var(--surface-2); color: var(--muted); }
+.chip.soldout .c1 { opacity: 1; }
+.chip.in:not([aria-pressed="true"]) { background: var(--accent-tint); border-color: var(--accent-soft); }
+.chip.soldout[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.slot b { display: block; font-size: .95rem; }
+.slot span { display: block; font-size: .72rem; opacity: .75; }
+.slot:disabled { background: var(--surface-2); color: var(--muted); border-style: dashed; cursor: not-allowed; }
+.slot:disabled b { text-decoration: line-through; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
+.stepper button { width: 48px; height: 48px; border: 0; background: transparent; font-size: 1.2rem; font-weight: 700; }
+.stepper button:hover { background: var(--surface-2); }
+.stepper output { min-width: 44px; text-align: center; font-weight: 800; }
+.note { font-size: .88rem; color: var(--muted); margin: 0; }
+.grp { font-size: .8rem; font-weight: 700; color: var(--muted); margin: 0 0 8px; }
+.demo-side h3 { margin: 0; font-size: 1rem; letter-spacing: -.01em; }
+.sum { margin: 0; display: grid; gap: 6px; }
+.sum div { display: flex; justify-content: space-between; gap: 12px; font-size: .95rem; border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
+.sum dt { color: var(--muted); }
+.sum dd { margin: 0; font-weight: 700; text-align: right; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.checks li { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; font-size: .92rem; }
+.checks b { display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: .74rem; letter-spacing: .04em; text-transform: uppercase; }
+.checks .ok b { background: var(--accent-tint); color: var(--accent); border: 1px solid var(--accent-soft); }
+.checks .no b { background: var(--ink); color: #fff; }
+.ticket { border: 1px solid var(--accent-soft); background: var(--accent-tint); border-radius: 18px; padding: 16px; display: grid; gap: 10px; }
+.ticket .code { font-family: var(--mono); font-size: 1.4rem; font-weight: 800; letter-spacing: .06em; color: var(--accent); }
+.ticket p { margin: 0; font-size: .92rem; }
+.ticket .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.demo-foot { padding: 14px 24px; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); background: var(--surface-2); }
+
+/* ----- cards ----- */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 28px; box-shadow: var(--shadow); }
+.card h3 { margin: 0; font-size: 1.35rem; letter-spacing: -.02em; }
+.card p { margin: 10px 0 0; color: var(--muted); }
+.kicker { font-size: .82rem; font-weight: 600; color: var(--muted); margin: 2px 0 0 !important; }
+.head { display: flex; align-items: center; gap: 14px; }
+.icon { width: 56px; height: 56px; border-radius: 14px; border: 1px solid var(--line); flex: none; }
+.ticks { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+.ticks li { position: relative; padding-left: 22px; font-size: .96rem; }
+.ticks li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 8px; }
+.feat { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; margin-bottom: 20px; }
+.feat .ticks { margin-top: 0; align-content: start; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.card.sm { padding: 22px; }
+.card.sm h3 { font-size: 1.15rem; }
+.card.sm p { font-size: .94rem; }
+.sub-h { font-size: 1.25rem; letter-spacing: -.02em; margin: 56px 0 18px; font-weight: 800; }
+.site { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.site .shot { aspect-ratio: 16 / 10; width: 100%; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.site .shot.contain { object-fit: contain; background: #fff; }
+.site .body { padding: 20px 22px 18px; display: flex; flex-direction: column; flex: 1; }
+.site .body p { font-size: .94rem; }
+.site .links { margin-top: auto; padding-top: 6px; }
+.site.wide { grid-column: 1 / -1; flex-direction: row; }
+.site.wide .shot { flex: 0 0 50%; width: 50%; height: auto; aspect-ratio: auto; min-height: 300px; border-bottom: 0; border-right: 1px solid var(--line); }
+.site.wide .body { justify-content: center; padding: 28px; }
+.more-line { margin: 28px 0 0; color: var(--muted); max-width: 70ch; }
+
+/* ----- rules, payments, claude ----- */
+.rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.rule { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; }
+.rule h3 { margin: 0 0 6px; font-size: 1.02rem; }
+.rule p { margin: 0; color: var(--muted); font-size: .94rem; }
+.flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; counter-reset: s; list-style: none; padding: 0; margin: 24px 0 0; }
+.flow li { counter-increment: s; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 16px 18px; font-size: .92rem; }
+.flow li::before { content: counter(s); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: .85rem; margin-bottom: 10px; }
+.flow b { display: block; margin-bottom: 4px; }
+.flow span { color: var(--muted); }
+.cc { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: start; }
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; counter-reset: c; }
+.steps li { counter-increment: c; display: grid; grid-template-columns: 36px 1fr; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; }
+.steps li::before { content: counter(c); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; }
+.steps b { display: block; }
+.steps span { color: var(--muted); font-size: .94rem; }
+.tree { background: var(--ink); color: #E8EAEE; border-radius: var(--r-card); padding: 24px; font-family: var(--mono); font-size: .82rem; line-height: 1.9; overflow-x: auto; margin: 0; }
+.tree i { font-style: normal; color: #9AA3B2; }
+.tree b { color: #8FE3BD; font-weight: 600; }
+
+/* ----- contact ----- */
+.contact { text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 56px 24px; box-shadow: var(--shadow); }
+.contact .h2 { margin-inline: auto; }
+.contact .lead { margin-inline: auto; }
+.contact .cta { justify-content: center; }
+footer { padding: 32px 0 48px; color: var(--muted); font-size: .9rem; text-align: center; }
+
+/* ----- reveal ----- */
+.js .reveal { opacity: 0; translate: 0 18px; transition: opacity .7s var(--ease), translate .7s var(--ease); }
+.js .reveal.in { opacity: 1; translate: 0 0; }
+
+/* ----- responsive ----- */
+@media (max-width: 960px) {
+  .sec { padding: 64px 0; }
+  .hero .wrap, .demo-body, .feat, .cc { grid-template-columns: 1fr; }
+  .demo-side { border-left: 0; border-top: 1px solid var(--line); }
+  .grid3, .rules { grid-template-columns: 1fr 1fr; }
+  .grid4 { grid-template-columns: 1fr 1fr; }
+  .flow { grid-template-columns: 1fr 1fr; }
+  .phones { margin: 8px auto 0; max-width: 420px; }
+  .nav { position: static; }
+  .nav .wrap { flex-wrap: wrap; row-gap: 0; }
+  .nav-links { order: 10; width: 100%; overflow-x: auto; padding-bottom: 8px; }
+  .nav-links a { white-space: nowrap; }
+  section[id] { scroll-margin-top: 16px; }
+  .site.wide { flex-direction: column; }
+  .site.wide .shot { flex: none; width: 100%; aspect-ratio: 16 / 10; min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .site.wide .body { padding: 20px 22px 18px; }
+}
+@media (max-width: 560px) {
+  .wrap { width: calc(100% - 28px); }
+  .grid3, .grid4, .rules, .flow { grid-template-columns: 1fr; }
+  .card { padding: 22px; }
+  .demo-form, .demo-side { padding: 18px; }
+  .chips.days .chip { padding: 6px 2px; }
+  .chips.days .c2 { font-size: .8rem; }
+  .chips.cols4 { grid-template-columns: 1fr 1fr; }
+  .hero { padding-top: 40px; }
+  .tree { font-size: .72rem; padding: 18px; }
+  .nav .btn { display: none; }
+  .nav .wrap { gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1 !important; translate: none !important; transition: none !important; }
+  .btn, .chip, .slot { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="vi">Lê Văn Duẩn</span><span class="en">Le Van Duan</span><small>Full Stack Developer</small></a>
+    <nav class="nav-links" aria-label="Menu">
+      <a href="#demo">Demo</a>
+      <a href="#projects"><span class="vi">Dự án</span><span class="en">Projects</span></a>
+      <a href="#rules"><span class="vi">Quy tắc</span><span class="en">Rules</span></a>
+      <a href="#claude">Claude Code</a>
+      <a href="#more"><span class="vi">Thêm</span><span class="en">More</span></a>
+    </nav>
+    <button class="lang" id="langBtn" type="button" aria-label="Đổi ngôn ngữ / Switch language">EN</button>
+    <a class="btn" href="#contact"><span class="vi">Liên hệ</span><span class="en">Contact</span></a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ----- hero ----- -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow"><span class="vi">Full Stack Developer · Đà Nẵng</span><span class="en">Full Stack Developer · Da Nang</span></p>
+      <h1><span class="vi">Booking từ con số 0 đến khi chạy thật.</span><span class="en">Booking systems, from zero to live.</span></h1>
+      <p class="lead">
+        <span class="vi">Mình xây ActiveFox từ một project trống: hệ thống đặt lịch lớp nhóm và buổi 1:1 cho phòng tập, gồm app mobile, trang web cho hội viên, web CRM cho lễ tân và API riêng. Làm việc hằng ngày với Claude Code, gần 4 năm kinh nghiệm, sống tại Đà Nẵng.</span>
+        <span class="en">I built ActiveFox from an empty project: a booking system for classes and 1:1 sessions at a gym, with a mobile app, a web page for members, a staff web CRM and its own API. I work with Claude Code every day, with nearly 4 years of experience, based in Da Nang.</span>
+      </p>
+      <div class="cta">
+        <a class="btn accent" href="#demo"><span class="vi">Thử demo booking</span><span class="en">Try the booking demo</span></a>
+        <a class="btn ghost" href="#contact"><span class="vi">Liên hệ</span><span class="en">Contact</span></a>
+      </div>
+      <ul class="chips-row" aria-label="Stack">
+        <li class="tag">React + Vite</li><li class="tag">Node.js + PostgreSQL</li><li class="tag">React Native</li><li class="tag">Stripe</li><li class="tag">Claude Code</li>
+      </ul>
+    </div>
+    <div class="phones">
+      <img class="p1" src="assets/app-schedule.jpg" width="598" height="1300" alt="ActiveFox: lịch lớp nhóm theo tuần trên app" loading="eager">
+      <img class="p2" src="assets/app-checkin.jpg" width="598" height="1300" alt="ActiveFox: mã QR check-in trên app" loading="eager">
+    </div>
+  </div>
+</section>
+
+<!-- ----- demo ----- -->
+<section class="sec" id="demo">
+  <div class="wrap">
+    <p class="eyebrow">Demo</p>
+    <h2 class="h2 reveal"><span class="vi">Thử đặt lịch ngay tại đây</span><span class="en">Try a booking right here</span></h2>
+    <p class="lead reveal">
+      <span class="vi">Ba loại hình: F&amp;B, khách sạn, spa. Mỗi lựa chọn đi qua bộ kiểm tra quy tắc giống cách mình làm ở ActiveFox: sức chứa, trùng giờ, hạn hủy. Bấm thử, đổi ngày, đổi số khách.</span>
+      <span class="en">Three kinds of business: F&amp;B, hotel, spa. Every choice goes through a rules check, the way I did it in ActiveFox: capacity, overlaps, cancellation window. Click around, change the day, change the party size.</span>
+    </p>
+    <div class="demo reveal" id="demoBox">
+      <div class="tabs" role="tablist" id="tabs">
+        <button class="tab" role="tab" type="button" data-act="mode" data-v="fnb"><span class="vi">Nhà hàng (F&amp;B)</span><span class="en">Restaurant (F&amp;B)</span></button>
+        <button class="tab" role="tab" type="button" data-act="mode" data-v="hotel"><span class="vi">Khách sạn</span><span class="en">Hotel</span></button>
+        <button class="tab" role="tab" type="button" data-act="mode" data-v="spa">Spa</button>
+      </div>
+      <div class="demo-body">
+        <div class="demo-form" id="form"></div>
+        <aside class="demo-side" id="side" aria-live="polite"></aside>
+      </div>
+      <div class="demo-foot">
+        <span class="vi">Bản demo chạy trong trình duyệt với dữ liệu mẫu, không lưu gì. Quy tắc thật của ActiveFox chạy trên server.</span>
+        <span class="en">This demo runs in your browser with sample data and stores nothing. The real ActiveFox rules run on the server.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ----- featured projects ----- -->
+<section class="sec" id="projects">
+  <div class="wrap">
+    <p class="eyebrow"><span class="vi">Dự án đã chạy thật</span><span class="en">Shipped projects</span></p>
+    <h2 class="h2 reveal"><span class="vi">Các hệ thống có đặt lịch, thanh toán, thông báo</span><span class="en">Systems with booking, payments and notifications</span></h2>
+
+    <article class="card feat reveal">
+      <div>
+        <div class="head">
+          <img class="icon" src="assets/icons/activefox.png" width="56" height="56" alt="Icon ActiveFox" loading="lazy">
+          <div><h3>ActiveFox</h3><p class="kicker">iOS · Android · Web CRM · API</p></div>
+        </div>
+        <p>
+          <span class="vi">Hội viên đặt lớp nhóm và buổi 1:1 với coach trên app mobile hoặc trang web cho điện thoại. Lễ tân, sales và coach quản lý lịch, hợp đồng, voucher trong web CRM. API riêng chạy trên Node.js và PostgreSQL.</span>
+          <span class="en">Members book group classes and 1:1 sessions with a coach in the mobile app or on a phone-first web page. Reception, sales and coaches manage the schedule, contracts and vouchers in a web CRM. A separate API runs on Node.js and PostgreSQL.</span>
+        </p>
+        <ul class="chips-row">
+          <li class="tag">React Native</li><li class="tag">React</li><li class="tag">Vite</li><li class="tag">Node.js</li><li class="tag">Express</li><li class="tag">PostgreSQL</li><li class="tag">Playwright</li><li class="tag">Cloud Run</li>
+        </ul>
+        <div class="links">
+          <a class="link" href="https://apps.apple.com/vn/app/id6793231893" target="_blank" rel="noopener">App Store →</a>
+          <a class="link" href="https://play.google.com/store/apps/details?id=app.active.fox" target="_blank" rel="noopener">Google Play →</a>
+        </div>
+      </div>
+      <ul class="ticks">
+        <li><span class="vi">Đặt lớp nhóm, đặt 1:1 theo coach hoặc theo giờ trống, lịch sử đặt lịch</span><span class="en">Group class booking, 1:1 by coach or by free hour, booking history</span></li>
+        <li><span class="vi">Check-in bằng mã QR, gói tập, voucher, tặng gói</span><span class="en">QR check-in, packages, vouchers, gifting a package</span></li>
+        <li><span class="vi">Web CRM: lịch kéo thả, hợp đồng và bản in, báo cáo doanh thu và giữ chân khách, xuất Excel</span><span class="en">Web CRM: drag and drop schedule, contracts and printouts, revenue and retention reports, Excel export</span></li>
+        <li><span class="vi">Thông báo đẩy (FCM), cập nhật JavaScript qua mạng (OTA)</span><span class="en">Push notifications (FCM), over-the-air JavaScript updates (OTA)</span></li>
+        <li><span class="vi">Chạy staging và production trên Google Cloud Run, Cloud SQL</span><span class="en">Staging and production on Google Cloud Run and Cloud SQL</span></li>
+      </ul>
+    </article>
+
+    <div class="grid3">
+      <article class="card sm reveal">
+        <div class="head">
+          <img class="icon" src="assets/icons/iaarena.png" width="56" height="56" alt="Icon IA Arena" loading="lazy">
+          <div><h3>IA Arena</h3><p class="kicker">iOS · Android · Web</p></div>
+        </div>
+        <p><span class="vi">Kết nối cá nhân, chuyên gia và doanh nghiệp quanh AI. Hồ sơ mentor, yêu cầu buổi tư vấn, lịch đề xuất khung giờ, hội thoại realtime, thanh toán Stripe và Stripe Connect.</span><span class="en">Connects individuals, experts and companies around AI. Mentor profiles, session requests, a calendar with slot proposals, realtime conversations, Stripe and Stripe Connect payments.</span></p>
+        <ul class="chips-row"><li class="tag">React Native</li><li class="tag">React</li><li class="tag">Stripe</li><li class="tag">Pusher</li></ul>
+        <div class="links"><a class="link" href="https://iaarena.fr" target="_blank" rel="noopener">iaarena.fr →</a></div>
+      </article>
+      <article class="card sm reveal">
+        <div class="head">
+          <img class="icon" src="assets/icons/filgood.png" width="56" height="56" alt="Icon Filgood" loading="lazy">
+          <div><h3>Filgood</h3><p class="kicker">iOS · Android</p></div>
+        </div>
+        <p><span class="vi">Chợ mua bán len sợi, tiếng Anh và tiếng Pháp. Đơn hàng có dòng thời gian trạng thái cho người mua và người bán, thanh toán Stripe, tranh chấp có ảnh, chat realtime.</span><span class="en">A marketplace for yarn, in English and French. Orders with a status timeline for buyer and seller, Stripe payments, disputes with photos, realtime chat.</span></p>
+        <ul class="chips-row"><li class="tag">React Native</li><li class="tag">Stripe</li><li class="tag">Pusher</li></ul>
+        <div class="links">
+          <a class="link" href="https://apps.apple.com/fr/app/filgood/id6763187623" target="_blank" rel="noopener">App Store →</a>
+          <a class="link" href="https://play.google.com/store/apps/details?id=com.filgood" target="_blank" rel="noopener">Google Play →</a>
+        </div>
+      </article>
+      <article class="card sm reveal">
+        <div class="head">
+          <div><h3><span class="vi">App lịch trình du lịch</span><span class="en">Travel itinerary app</span></h3><p class="kicker">CFC Technology · iOS · Android</p></div>
+        </div>
+        <p><span class="vi">Lập lịch trình cho các vùng du lịch ở Nhật: lịch theo ngày, sự kiện kéo thả, đồng bộ lịch điện thoại, tuyến đường bằng ô tô hoặc phương tiện công cộng. Một codebase tạo app riêng cho từng vùng. Giao diện tiếng Nhật và tiếng Việt.</span><span class="en">An itinerary planner for tourist areas in Japan: a day schedule, drag and drop events, phone calendar sync, routes by car or public transport. One codebase builds a separate app for each area. Japanese and Vietnamese interface.</span></p>
+        <ul class="chips-row"><li class="tag">React Native</li><li class="tag">Maps</li><li class="tag">FCM</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ----- rules ----- -->
+<section class="sec" id="rules">
+  <div class="wrap">
+    <p class="eyebrow"><span class="vi">Từ ActiveFox</span><span class="en">From ActiveFox</span></p>
+    <h2 class="h2 reveal"><span class="vi">Quy tắc booking chạy trên server</span><span class="en">Booking rules enforced on the server</span></h2>
+    <p class="lead reveal">
+      <span class="vi">Màn hình chỉ phản chiếu quy tắc. Nếu chỉ chặn ở giao diện, ai gọi thẳng API vẫn đặt được. Các quy tắc dưới đây có thật trong hệ thống.</span>
+      <span class="en">The screen only mirrors the rules. If you block only in the UI, anyone calling the API directly can still book. These rules exist in the real system.</span>
+    </p>
+    <div class="rules">
+      <div class="rule reveal"><h3><span class="vi">Giờ mở đặt</span><span class="en">Booking window</span></h3><p><span class="vi">Lớp chỉ mở đặt trước giờ bắt đầu vài giờ, và ngừng nhận sau khi lớp bắt đầu một lúc.</span><span class="en">A class opens a few hours before it starts and stops taking bookings shortly after it begins.</span></p></div>
+      <div class="rule reveal"><h3><span class="vi">Hạn hủy</span><span class="en">Cancellation</span></h3><p><span class="vi">Hội viên hủy được đến 30 phút trước giờ. Hủy muộn nhiều lần được ghi nhận.</span><span class="en">Members can cancel until 30 minutes before. Repeated late cancellations are counted.</span></p></div>
+      <div class="rule reveal"><h3><span class="vi">Sức chứa</span><span class="en">Capacity</span></h3><p><span class="vi">Lớp, giường và máy đều có trần số chỗ. Hết chỗ thì API từ chối, kể cả khi gọi thẳng.</span><span class="en">Classes, beds and machines all have a seat limit. When full, the API refuses, even when called directly.</span></p></div>
+      <div class="rule reveal"><h3><span class="vi">Không trùng giờ</span><span class="en">No overlaps</span></h3><p><span class="vi">Một coach hoặc một hội viên không bị xếp hai buổi chồng giờ.</span><span class="en">A coach or a member is never booked into two overlapping sessions.</span></p></div>
+      <div class="rule reveal"><h3><span class="vi">Gói còn buổi</span><span class="en">Package with sessions left</span></h3><p><span class="vi">Đặt lịch cần gói còn buổi và hợp đồng đã thanh toán đủ.</span><span class="en">Booking needs a package with sessions left and a fully paid contract.</span></p></div>
+      <div class="rule reveal"><h3><span class="vi">Phân quyền</span><span class="en">Access control</span></h3><p><span class="vi">Mỗi API kiểm đăng nhập và vai trò. Số điện thoại và CCCD của khách bị che ngay ở API với đa số vai trò nhân viên.</span><span class="en">Each API checks sign-in and role. Customer phone and ID numbers are masked in the API itself for most staff roles.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ----- payments ----- -->
+<section class="sec" id="payments">
+  <div class="wrap">
+    <p class="eyebrow"><span class="vi">Thanh toán</span><span class="en">Payments</span></p>
+    <h2 class="h2 reveal"><span class="vi">Luồng thanh toán mình sẽ dùng cho VNPay, MoMo, ZaloPay</span><span class="en">The payment flow I would use for VNPay, MoMo, ZaloPay</span></h2>
+    <p class="lead reveal">
+      <span class="vi">Đã làm: Stripe (thẻ, Stripe Connect) và mua trong ứng dụng. Ba cổng của Việt Nam theo cùng một mô hình. Mình chưa tích hợp ba cổng này trong dự án thật, đây là cách mình sẽ làm.</span>
+      <span class="en">Done: Stripe (cards, Stripe Connect) and in-app purchases. The three Vietnamese gateways follow the same model. I have not integrated these three in a real project yet; this is how I would do it.</span>
+    </p>
+    <ol class="flow">
+      <li class="reveal"><b><span class="vi">Tạo đơn</span><span class="en">Create order</span></b><span><span class="vi">Server tính tiền, lưu đơn ở trạng thái chờ.</span><span class="en">The server computes the amount and stores the order as pending.</span></span></li>
+      <li class="reveal"><b><span class="vi">Sang cổng</span><span class="en">Go to gateway</span></b><span><span class="vi">Trả link thanh toán cho app hoặc web.</span><span class="en">Return the payment link to the app or web.</span></span></li>
+      <li class="reveal"><b><span class="vi">Nhận IPN</span><span class="en">Receive IPN</span></b><span><span class="vi">Kiểm chữ ký, đúng số tiền, bỏ qua lần gọi lặp theo mã giao dịch.</span><span class="en">Verify the signature and the amount, ignore repeated calls by transaction id.</span></span></li>
+      <li class="reveal"><b><span class="vi">Đã thanh toán</span><span class="en">Paid</span></b><span><span class="vi">Chỉ khi tiền về mới đổi trạng thái và dùng mã giảm giá.</span><span class="en">Only when money arrives: change the status and consume the voucher.</span></span></li>
+      <li class="reveal"><b><span class="vi">Kích hoạt</span><span class="en">Fulfil</span></b><span><span class="vi">Tạo gói hoặc đặt chỗ, ghi lỗi để xử lý lại nếu thất bại.</span><span class="en">Create the package or booking; record failures so they can be retried.</span></span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ----- claude code ----- -->
+<section class="sec" id="claude">
+  <div class="wrap">
+    <p class="eyebrow">Claude Code</p>
+    <h2 class="h2 reveal"><span class="vi">Cách mình làm việc với Claude Code</span><span class="en">How I work with Claude Code</span></h2>
+    <p class="lead reveal">
+      <span class="vi">AI viết nhanh, mình chịu trách nhiệm về chất lượng. Quy trình dưới đây là cách làm trong workspace ActiveFox (API, CRM, app).</span>
+      <span class="en">AI writes fast, I am responsible for quality. This is the process used in the ActiveFox workspace (API, CRM, app).</span>
+    </p>
+    <div class="cc">
+      <ol class="steps">
+        <li class="reveal"><div><b><span class="vi">Thiết kế trước</span><span class="en">Design first</span></b><span><span class="vi">Vẽ màn hình trên Figma và duyệt xong mới code. Claude Code đọc thiết kế qua Figma MCP.</span><span class="en">Screens are drawn in Figma and approved before coding. Claude Code reads the design through the Figma MCP.</span></span></div></li>
+        <li class="reveal"><div><b><span class="vi">Dữ liệu và API</span><span class="en">Data and API</span></b><span><span class="vi">Migration PostgreSQL và endpoint làm trước, dữ liệu đi từ API, không mock.</span><span class="en">PostgreSQL migrations and endpoints come first; data comes from the API, no mocks.</span></span></div></li>
+        <li class="reveal"><div><b><span class="vi">Code kèm test</span><span class="en">Code with tests</span></b><span><span class="vi">Viết test cùng lúc (Vitest, Jest). Một thay đổi thường chạm cả API, CRM và app, nên dò theo tên trường ở cả ba.</span><span class="en">Tests are written alongside (Vitest, Jest). One change often touches the API, CRM and app, so fields are traced across all three.</span></span></div></li>
+        <li class="reveal"><div><b><span class="vi">Agent review</span><span class="en">Agent review</span></b><span><span class="vi">Subagent bảo mật, cơ sở dữ liệu, code và bắt lỗi nuốt im lặng đọc lại thay đổi trước khi merge.</span><span class="en">Security, database, code and silent-failure subagents read the change before it is merged.</span></span></div></li>
+        <li class="reveal"><div><b><span class="vi">Chạy thật trên staging</span><span class="en">Run for real on staging</span></b><span><span class="vi">Playwright mở Chrome thật trên staging. Production chỉ đọc khi test, deploy làm tay.</span><span class="en">Playwright drives a real Chrome on staging. Production is read-only while testing, and deploys are done by hand.</span></span></div></li>
+      </ol>
+      <pre class="tree reveal" aria-label="Claude Code setup"><b>AGENTS.md</b>          <i>luật chung / shared rules</i>
+<b>CLAUDE.md</b>          <i>luật từng repo / per repo</i>
+<b>.mcp.json</b>          <i>Figma MCP</i>
+<b>.claude/</b>
+  rules/           <i>luật chi tiết / detailed rules</i>
+  skills/
+    tdd-workflow
+    api-design
+    postgres-patterns
+    e2e-testing
+  agents/
+    security-reviewer
+    database-reviewer
+    code-reviewer
+    silent-failure-hunter</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ----- more projects ----- -->
+<section class="sec" id="more">
+  <div class="wrap">
+    <p class="eyebrow"><span class="vi">Thêm dự án</span><span class="en">More work</span></p>
+    <h2 class="h2 reveal"><span class="vi">Các ứng dụng và website khác</span><span class="en">Other apps and websites</span></h2>
+
+    <h3 class="sub-h"><span class="vi">Ứng dụng</span><span class="en">Apps</span></h3>
+    <div class="grid4">
+      <article class="card sm reveal">
+        <div class="head"><img class="icon" src="assets/icons/visto.png" width="56" height="56" alt="Icon Visto" loading="lazy"><div><h3>Visto</h3><p class="kicker">iOS · Android</p></div></div>
+        <p><span class="vi">Mạng xã hội theo vị trí: bảng tin, story, album, chat và video ngắn. Tiếng Anh và tiếng Pháp.</span><span class="en">A location-based social app: feed, stories, albums, chat and short videos. English and French.</span></p>
+        <ul class="chips-row"><li class="tag">React Native</li><li class="tag">Pusher</li><li class="tag">FFmpeg</li></ul>
+        <div class="links"><a class="link" href="https://apps.apple.com/fr/app/visto/id6762424061" target="_blank" rel="noopener">App Store →</a><a class="link" href="https://play.google.com/store/apps/details?id=com.visto.fr" target="_blank" rel="noopener">Google Play →</a></div>
+      </article>
+      <article class="card sm reveal">
+        <div class="head"><img class="icon" src="assets/icons/pace.png" width="56" height="56" alt="Icon Pace Training" loading="lazy"><div><h3>Pace Training</h3><p class="kicker">iOS · Android</p></div></div>
+        <p><span class="vi">Ứng dụng huấn luyện thể hình: chương trình tập, theo dõi buổi tập và chạy bộ, chế độ huấn luyện viên, thử thách cộng đồng.</span><span class="en">A fitness coaching app: training programs, workout and run tracking, a coach mode, community challenges.</span></p>
+        <ul class="chips-row"><li class="tag">React Native</li><li class="tag">Expo</li><li class="tag">FastAPI</li><li class="tag">Supabase</li></ul>
+        <div class="links"><a class="link" href="https://apps.apple.com/app/id6753975461" target="_blank" rel="noopener">App Store →</a><a class="link" href="https://play.google.com/store/apps/details?id=app.pace.training" target="_blank" rel="noopener">Google Play →</a></div>
+      </article>
+      <article class="card sm reveal">
+        <div class="head"><img class="icon" src="assets/icons/mobileland.png" width="56" height="56" alt="Icon Mobile Land" loading="lazy"><div><h3>Mobile Land</h3><p class="kicker">iOS · Android</p></div></div>
+        <p><span class="vi">Bản đồ quy hoạch và bất động sản Việt Nam: lớp quy hoạch, giá đất, đăng tin kèm ảnh, video và chat AI tra cứu thửa đất.</span><span class="en">A planning and real estate map for Vietnam: planning layers, land prices, listings with photos and video, and an AI chat for parcel lookup.</span></p>
+        <ul class="chips-row"><li class="tag">React Native</li><li class="tag">Mapbox</li><li class="tag">MobX</li></ul>
+        <div class="links"><a class="link" href="https://apps.apple.com/app/id6743050577" target="_blank" rel="noopener">App Store →</a><a class="link" href="https://play.google.com/store/apps/details?id=com.mobile_land" target="_blank" rel="noopener">Google Play →</a></div>
+      </article>
+      <article class="card sm reveal">
+        <div class="head"><img class="icon" src="assets/icons/biver.png" width="56" height="56" alt="Icon Biver" loading="lazy"><div><h3>Biver</h3><p class="kicker">iOS · Android</p></div></div>
+        <p><span class="vi">Ứng dụng gọi thợ sửa chữa nhà: khách đăng việc, thợ nhận việc, chat trực tiếp. Mình làm phần chat và các màn quản lý công việc.</span><span class="en">A home repair app: customers post jobs, technicians accept them, live chat. I built the chat and the job management screens.</span></p>
+        <ul class="chips-row"><li class="tag">React Native</li><li class="tag">Chat</li></ul>
+        <div class="links"><a class="link" href="https://apps.apple.com/vn/app/id6749237039" target="_blank" rel="noopener">App Store →</a><a class="link" href="https://play.google.com/store/apps/details?id=com.biver.client.app" target="_blank" rel="noopener">Google Play →</a></div>
+      </article>
+    </div>
+    <p class="more-line"><span class="vi">Ngoài ra: Partielo (soạn đề PDF và tạo bài tập có AI), Happivents (chia sẻ ảnh và video), một ứng dụng chạy bộ và một ứng dụng điểm đến du lịch.</span><span class="en">Also: Partielo (an AI-powered PDF sheet editor and exercise generator), Happivents (image and video sharing), a running app and a tourist destination app.</span></p>
+
+    <h3 class="sub-h"><span class="vi">Website và web app</span><span class="en">Websites and web apps</span></h3>
+    <div class="grid3">
+      <article class="card site reveal">
+        <img class="shot contain" src="assets/sites/metaforma-sq.jpg" width="1000" height="1100" alt="Trang chủ Metaforma" loading="lazy">
+        <div class="body"><h3>Metaforma</h3>
+          <p><span class="vi">Nền tảng AI dựng sẵn cả doanh nghiệp online trong vài phút: website, phễu bán hàng, email, webinar, cộng đồng và đặt lịch hẹn. Giao diện tiếng Pháp.</span><span class="en">An AI platform that builds a whole online business in minutes: website, sales funnel, email, webinars, community and appointment booking. French interface.</span></p>
+          <ul class="chips-row"><li class="tag">AI SaaS</li><li class="tag">React</li><li class="tag">Nx</li></ul>
+          <div class="links"><a class="link" href="https://metaforma.io" target="_blank" rel="noopener">metaforma.io →</a></div></div>
+      </article>
+      <article class="card site reveal">
+        <img class="shot" src="assets/sites/activefox-hero.jpg" width="1440" height="900" alt="Trang chủ website Active Fox" loading="lazy">
+        <div class="body"><h3>Active Fox</h3>
+          <p><span class="vi">Website tổ hợp tập luyện và phục hồi tại TP.HCM: dịch vụ, lịch tập, huấn luyện viên, blog và đăng ký tập thử.</span><span class="en">Website of a training and recovery studio in Ho Chi Minh City: services, schedule, coaches, blog and trial sign-up.</span></p>
+          <ul class="chips-row"><li class="tag">Fitness</li><li class="tag"><span class="vi">Đa trang</span><span class="en">Multi-page</span></li></ul>
+          <div class="links"><a class="link" href="https://activefox.vn" target="_blank" rel="noopener">activefox.vn →</a></div></div>
+      </article>
+      <article class="card site reveal">
+        <img class="shot" src="assets/sites/pace-home.jpg" width="1440" height="900" alt="Trang chủ website Pace" loading="lazy">
+        <div class="body"><h3>Pace</h3>
+          <p><span class="vi">Nền tảng tất cả trong một cho doanh nghiệp wellness: quản lý khách hàng, vận hành, marketing, đặt lịch và huấn luyện. Có bản tiếng Anh và tiếng Việt.</span><span class="en">An all-in-one platform for wellness businesses: customers, operations, marketing, booking and coaching. English and Vietnamese versions.</span></p>
+          <ul class="chips-row"><li class="tag">SaaS</li><li class="tag"><span class="vi">Song ngữ</span><span class="en">Bilingual</span></li></ul>
+          <div class="links"><a class="link" href="https://pace.training" target="_blank" rel="noopener">pace.training →</a></div></div>
+      </article>
+      <article class="card site reveal">
+        <img class="shot" src="assets/sites/roar-home.jpg" width="1440" height="900" alt="Màn hình web CRM Roar Gym" loading="lazy">
+        <div class="body"><h3>Roar Gym</h3>
+          <p><span class="vi">Web CRM vận hành phòng gym: lớp tập, huấn luyện, gói hội viên và check-in, đăng nhập bằng mã nhân viên. Bản demo.</span><span class="en">A web CRM for running a gym: classes, coaching, membership packages and check-in, staff code sign-in. A demo.</span></p>
+          <ul class="chips-row"><li class="tag">Web CRM</li><li class="tag">Demo</li></ul>
+          <div class="links"><a class="link" href="https://roar-gym-demo.web.app" target="_blank" rel="noopener">roar-gym-demo.web.app →</a></div></div>
+      </article>
+      <article class="card site reveal">
+        <img class="shot" src="assets/sites/kohaku-home.jpg" width="1440" height="900" alt="Landing page Kohaku Ramen và Udon" loading="lazy">
+        <div class="body"><h3>Kohaku Ramen &amp; Udon</h3>
+          <p><span class="vi">Landing page nhượng quyền chuỗi ramen và udon: mô hình kinh doanh, thực đơn, quyền lợi, quy trình hợp tác và form đăng ký tư vấn.</span><span class="en">A franchise landing page for a ramen and udon chain: business model, menu, benefits, onboarding steps and a consultation form.</span></p>
+          <ul class="chips-row"><li class="tag">Landing page</li><li class="tag"><span class="vi">Nhượng quyền</span><span class="en">Franchise</span></li></ul>
+          <div class="links"><a class="link" href="https://kohaku-nhuongquyen.pages.dev/" target="_blank" rel="noopener">kohaku-nhuongquyen.pages.dev →</a></div></div>
+      </article>
+      <article class="card site reveal">
+        <img class="shot" src="assets/sites/zoom-home.jpg" width="1440" height="900" alt="Trang chủ Zoom Event và Media" loading="lazy">
+        <div class="body"><h3>Zoom Event &amp; Media</h3>
+          <p><span class="vi">Website nhà tổ chức sự kiện, concert và phim trường, có bộ lọc dự án, trang chi tiết và bản VN/EN.</span><span class="en">Website of an event, concert and film studio organizer, with a project filter, detail pages and VN/EN versions.</span></p>
+          <ul class="chips-row"><li class="tag">Event</li><li class="tag"><span class="vi">Song ngữ</span><span class="en">Bilingual</span></li></ul>
+          <div class="links"><a class="link" href="https://zoomevent.asia" target="_blank" rel="noopener">zoomevent.asia →</a></div></div>
+      </article>
+      <article class="card site wide reveal">
+        <img class="shot" src="assets/sites/mlab-home.jpg" width="1440" height="900" alt="Trang chủ Mlab Global" loading="lazy">
+        <div class="body"><h3>Mlab Global</h3>
+          <p><span class="vi">Website agency marketing cho Startup và SME: dịch vụ, dự án, TVC và form nhận tư vấn.</span><span class="en">Website of a marketing agency for startups and SMEs: services, projects, TVC and a consultation form.</span></p>
+          <ul class="chips-row"><li class="tag">Agency</li><li class="tag">Motion</li></ul>
+          <div class="links"><a class="link" href="https://www.mlabglobal.vn" target="_blank" rel="noopener">mlabglobal.vn →</a></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ----- contact ----- -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <p class="eyebrow"><span class="vi">Liên hệ</span><span class="en">Contact</span></p>
+      <h2 class="h2"><span class="vi">Cùng làm hệ thống booking tiếp theo</span><span class="en">Let's build the next booking system</span></h2>
+      <p class="lead"><span class="vi">Mình sống tại Đà Nẵng, sẵn sàng gặp trực tiếp khi cần. Gửi email hoặc xem CV.</span><span class="en">I live in Da Nang and can meet in person when needed. Send an email or read my CV.</span></p>
+      <div class="cta">
+        <a class="btn accent" id="mailBtn" href="mailto:duan.dev.it@gmail.com?subject=%5BWeb%2FApp%20Developer%20-%20Booking%5D%20-%20L%C3%AA%20V%C4%83n%20Du%E1%BA%A9n">duan.dev.it@gmail.com</a>
+        <a class="btn ghost" href="le-van-duan-cv.pdf" target="_blank" rel="noopener"><span class="vi">Xem CV (PDF)</span><span class="en">Read CV (PDF)</span></a>
+        <a class="btn ghost" href="https://github.com/levanduandut" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap"><span class="vi">© 2026 Lê Văn Duẩn. Đà Nẵng, Việt Nam.</span><span class="en">© 2026 Le Van Duan. Da Nang, Viet Nam.</span></div></footer>
+
+<!-- ===== engine: pure functions, no DOM ===== -->
+<script id="engine">
+var Engine = (function () {
+  function rnd(key) {
+    var h = 2166136261;
+    for (var i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return ((h >>> 0) % 10000) / 10000;
+  }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function hhmm(min) { return pad(Math.floor(min / 60)) + ':' + pad(min % 60); }
+
+  /* F&B: tables by size, a few free per slot, evening peak is busier */
+  var FNB_TABLES = { 2: 6, 4: 4, 6: 2 };
+  function tableType(p) { return p <= 2 ? 2 : (p <= 4 ? 4 : (p <= 6 ? 6 : 0)); }
+  function fnbSlots(dayKey, party, isToday, nowMin) {
+    var t = tableType(party), starts = [], out = [], m, i;
+    for (m = 11 * 60; m <= 13 * 60 + 30; m += 30) { starts.push(m); }
+    for (m = 17 * 60 + 30; m <= 21 * 60; m += 30) { starts.push(m); }
+    for (i = 0; i < starts.length; i++) {
+      var s = starts[i], free = 0, reason = null;
+      if (!t) { reason = 'big'; }
+      else {
+        var cap = FNB_TABLES[t], peak = (s >= 18 * 60 && s <= 20 * 60) ? 0.75 : 0.45;
+        free = Math.max(0, cap - Math.round(rnd(dayKey + '|' + s + '|' + t) * cap * peak * 1.6));
+        if (isToday && s < nowMin + 60) { reason = 'past'; }
+        else if (free === 0) { reason = 'full'; }
+      }
+      out.push({ start: s, label: hhmm(s), free: free, reason: reason, ok: !reason });
+    }
+    return out;
+  }
+
+  /* Hotel: rooms per type, every night of the stay must have a free room */
+  var ROOMS = { std: { n: 5, cap: 2, price: 650000 }, dlx: { n: 3, cap: 3, price: 950000 }, ste: { n: 2, cap: 4, price: 1600000 } };
+  function roomLeft(dayKey, type) {
+    var r = ROOMS[type], taken = Math.round(rnd(dayKey + '|' + type) * r.n * 1.1);
+    return Math.max(0, r.n - taken);
+  }
+  function hotelCheck(keys, type, guests) {
+    var r = ROOMS[type], errs = [], i;
+    if (!keys.length) { return { ok: false, errs: [{ code: 'range' }], nights: 0, total: 0 }; }
+    if (guests > r.cap) { errs.push({ code: 'guests', cap: r.cap }); }
+    for (i = 0; i < keys.length; i++) { if (roomLeft(keys[i], type) === 0) { errs.push({ code: 'soldout', key: keys[i] }); } }
+    return { ok: errs.length === 0, errs: errs, nights: keys.length, total: keys.length * r.price };
+  }
+
+  /* Spa: therapists must be free for the whole service, and at most BEDS sessions run at once */
+  var SERVICES = [{ id: 'mas', min: 60, price: 450000 }, { id: 'fac', min: 45, price: 380000 }, { id: 'scr', min: 90, price: 650000 }];
+  var THER = ['An', 'Binh', 'Chi'];
+  var CELLS = 24, BEDS = 2;
+  function busy(dayKey, th, c) { return rnd(dayKey + '|' + th + '|' + c) < 0.32; }
+  function busyCount(dayKey, c) { var n = 0, i; for (i = 0; i < THER.length; i++) { if (busy(dayKey, THER[i], c)) { n++; } } return n; }
+  function spaSlots(dayKey, svc, th, isToday, nowMin) {
+    var k = Math.ceil(svc.min / 30), out = [], s, c, ti;
+    for (s = 0; s + k <= CELLS; s++) {
+      var reason = null, who = null, startMin = 9 * 60 + s * 30;
+      if (isToday && startMin < nowMin + 60) { reason = 'past'; }
+      else {
+        var cand = th === 'any' ? THER : [th], anyFree = false;
+        var bedsOk = true;
+        for (c = s; c < s + k; c++) { if (busyCount(dayKey, c) + 1 > BEDS) { bedsOk = false; break; } }
+        for (ti = 0; ti < cand.length && !who; ti++) {
+          var free = true;
+          for (c = s; c < s + k; c++) { if (busy(dayKey, cand[ti], c)) { free = false; break; } }
+          if (free) { anyFree = true; if (bedsOk) { who = cand[ti]; } }
+        }
+        if (!who) { reason = anyFree ? 'beds' : 'busy'; }
+      }
+      out.push({ cell: s, start: startMin, label: hhmm(startMin), end: hhmm(startMin + k * 30), who: who, reason: reason, ok: !reason });
+    }
+    return out;
+  }
+
+  /* cancellation: free until N hours before the start */
+  var CUTOFF_H = { fnb: 2, hotel: 48, spa: 4 };
+  function cancelInfo(mode, startMs, nowMs) {
+    var h = CUTOFF_H[mode];
+    return { hours: h, cutoff: startMs - h * 3600000, free: (startMs - nowMs) >= h * 3600000 };
+  }
+  function code(seed) { return 'BK-' + Math.floor(rnd(seed) * 1e9).toString(36).toUpperCase().slice(0, 5); }
+
+  return { rnd: rnd, pad: pad, hhmm: hhmm, tableType: tableType, fnbSlots: fnbSlots, ROOMS: ROOMS, roomLeft: roomLeft,
+           hotelCheck: hotelCheck, SERVICES: SERVICES, THER: THER, BEDS: BEDS, CELLS: CELLS, busy: busy, busyCount: busyCount,
+           spaSlots: spaSlots, CUTOFF_H: CUTOFF_H, cancelInfo: cancelInfo, code: code };
+})();
+</script>
+
+<!-- ===== ui ===== -->
+<script id="ui">
+(function () {
+  var E = Engine, pad = E.pad;
+  var S = { mode: 'fnb', day: 1, party: 2, slot: null, ci: null, co: null, room: 'std', guests: 2, svc: 0, th: 'any', cell: null, ticket: null };
+  var form = document.getElementById('form'), side = document.getElementById('side'), tabs = document.getElementById('tabs');
+
+  function lang() { return document.documentElement.lang === 'en' ? 'en' : 'vi'; }
+  function L(vi, en) { return lang() === 'en' ? en : vi; }
+  var WD = { vi: ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };
+  function dayOf(off) { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + off); return d; }
+  function key(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function dm(d) { return pad(d.getDate()) + '/' + pad(d.getMonth() + 1); }
+  function wd(d) { return WD[lang()][d.getDay()]; }
+  function money(n) { return n.toLocaleString(lang() === 'en' ? 'en-US' : 'vi-VN') + (lang() === 'en' ? ' VND' : 'đ'); }
+  function nowMin() { var n = new Date(); return n.getHours() * 60 + n.getMinutes(); }
+  function at(d, min) { return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, min).getTime(); }
+  function reasonText(r) {
+    return ({ past: L('Đã qua', 'Passed'), full: L('Hết bàn', 'Full'), big: L('Liên hệ', 'Call'), beds: L('Hết giường', 'No bed'), busy: L('Bận', 'Busy') })[r] || '';
+  }
+  var ROOM_NAME = { std: 'Standard', dlx: 'Deluxe', ste: 'Suite' };
+  var THER_NAME = { An: 'An', Binh: 'Bình', Chi: 'Chi' };
+  function svcName(i) { return [L('Massage toàn thân', 'Full body massage'), L('Chăm sóc da mặt', 'Facial'), L('Tẩy tế bào chết', 'Body scrub')][i]; }
+
+  function dayChips(n, sel, act) {
+    var h = '<div class="chips days" role="group">', i, d;
+    for (i = 0; i < n; i++) {
+      d = dayOf(i);
+      h += '<button type="button" class="chip' + (i === 0 ? ' today' : '') + '" data-act="' + act + '" data-v="' + i + '" aria-pressed="' + (i === sel) + '">' +
+           '<span class="c1">' + wd(d) + '</span><span class="c2">' + dm(d) + '</span></button>';
+    }
+    return h + '</div>';
+  }
+  function stepper(act, val) {
+    return '<div class="stepper"><button type="button" data-act="' + act + '" data-v="-1" aria-label="' + L('Giảm', 'Less') + '">-</button><output>' + val +
+           '</output><button type="button" data-act="' + act + '" data-v="1" aria-label="' + L('Tăng', 'More') + '">+</button></div>';
+  }
+
+  /* ----- form ----- */
+  function renderForm() {
+    var h = '', i, d, sl;
+    if (S.mode === 'fnb') {
+      d = dayOf(S.day);
+      var slots = E.fnbSlots(key(d), S.party, S.day === 0, nowMin());
+      h += '<div class="fld"><span class="lbl">' + L('Ngày', 'Day') + '</span>' + dayChips(7, S.day, 'day') + '</div>';
+      h += '<div class="fld"><span class="lbl">' + L('Số khách', 'Guests') + '</span>' + stepper('party', S.party) + '</div>';
+      if (!E.tableType(S.party)) {
+        h += '<p class="note">' + L('Nhóm trên 6 người cần ghép bàn, nhà hàng sẽ xếp thủ công. Giảm số khách để thử đặt online.', 'Parties over 6 need joined tables, which the restaurant arranges by hand. Lower the party size to try online booking.') + '</p>';
+      } else {
+        var groups = [[L('Trưa', 'Lunch'), slots.slice(0, 6)], [L('Tối', 'Dinner'), slots.slice(6)]];
+        for (i = 0; i < groups.length; i++) {
+          h += '<div class="fld"><p class="grp">' + groups[i][0] + '</p><div class="slots">';
+          for (var j = 0; j < groups[i][1].length; j++) {
+            sl = groups[i][1][j];
+            h += '<button type="button" class="slot" data-act="slot" data-v="' + sl.start + '" aria-pressed="' + (S.slot === sl.start) + '"' + (sl.ok ? '' : ' disabled') + '><b>' + sl.label + '</b><span>' +
+                 (sl.ok ? L('Còn ' + sl.free + ' bàn', sl.free + ' left') : reasonText(sl.reason)) + '</span></button>';
+          }
+          h += '</div></div>';
+        }
+      }
+    } else if (S.mode === 'hotel') {
+      h += '<div class="fld"><span class="lbl">' + L('Nhận phòng, rồi chọn ngày trả phòng', 'Check-in, then pick the check-out day') + '</span><div class="chips days" role="group">';
+      for (i = 0; i < 14; i++) {
+        d = dayOf(i);
+        var cls = 'chip', sold = E.roomLeft(key(d), S.room) === 0;
+        if (S.ci !== null && S.co !== null && i > S.ci && i < S.co) { cls += ' in'; }
+        if (sold) { cls += ' soldout'; }
+        h += '<button type="button" class="' + cls + '" data-act="night" data-v="' + i + '" aria-pressed="' + (i === S.ci || i === S.co) + '"><span class="c1">' +
+             (sold ? L('Kín', 'Full') : wd(d)) + '</span><span class="c2">' + dm(d) + '</span></button>';
+      }
+      h += '</div></div>';
+      h += '<div class="fld"><span class="lbl">' + L('Loại phòng', 'Room type') + '</span><div class="chips cols3" role="group">';
+      for (var k in E.ROOMS) {
+        if (E.ROOMS.hasOwnProperty(k)) {
+          h += '<button type="button" class="chip opt" data-act="room" data-v="' + k + '" aria-pressed="' + (S.room === k) + '"><b>' + ROOM_NAME[k] + '</b><span>' + money(E.ROOMS[k].price) + L(' / đêm', ' / night') + '</span><span>' + L('Tối đa ' + E.ROOMS[k].cap + ' khách', 'Up to ' + E.ROOMS[k].cap + ' guests') + '</span></button>';
+        }
+      }
+      h += '</div></div>';
+      h += '<div class="fld"><span class="lbl">' + L('Số khách', 'Guests') + '</span>' + stepper('guests', S.guests) + '</div>';
+    } else {
+      d = dayOf(S.day);
+      var svc = E.SERVICES[S.svc], sp = E.spaSlots(key(d), svc, S.th, S.day === 0, nowMin());
+      h += '<div class="fld"><span class="lbl">' + L('Dịch vụ', 'Service') + '</span><div class="chips cols3" role="group">';
+      for (i = 0; i < E.SERVICES.length; i++) {
+        h += '<button type="button" class="chip opt" data-act="svc" data-v="' + i + '" aria-pressed="' + (S.svc === i) + '"><b>' + svcName(i) + '</b><span>' + E.SERVICES[i].min + L(' phút', ' min') + '</span><span>' + money(E.SERVICES[i].price) + '</span></button>';
+      }
+      h += '</div></div>';
+      h += '<div class="fld"><span class="lbl">' + L('Kỹ thuật viên', 'Therapist') + '</span><div class="chips cols4" role="group"><button type="button" class="chip" data-act="th" data-v="any" aria-pressed="' + (S.th === 'any') + '">' + L('Bất kỳ', 'Any') + '</button>';
+      for (i = 0; i < E.THER.length; i++) {
+        h += '<button type="button" class="chip" data-act="th" data-v="' + E.THER[i] + '" aria-pressed="' + (S.th === E.THER[i]) + '">' + THER_NAME[E.THER[i]] + '</button>';
+      }
+      h += '</div></div>';
+      h += '<div class="fld"><span class="lbl">' + L('Ngày', 'Day') + '</span>' + dayChips(7, S.day, 'day') + '</div>';
+      h += '<div class="fld"><span class="lbl">' + L('Giờ bắt đầu', 'Start time') + '</span><div class="slots">';
+      for (i = 0; i < sp.length; i++) {
+        sl = sp[i];
+        h += '<button type="button" class="slot" data-act="cell" data-v="' + sl.cell + '" aria-pressed="' + (S.cell === sl.cell) + '"' + (sl.ok ? '' : ' disabled') + '><b>' + sl.label + '</b><span>' + (sl.ok ? (S.th === 'any' ? THER_NAME[sl.who] : L('Còn trống', 'Free')) : reasonText(sl.reason)) + '</span></button>';
+      }
+      h += '</div></div>';
+    }
+    form.innerHTML = h;
+  }
+
+  /* ----- evaluate the current choice against the rules ----- */
+  function evaluate() {
+    var r = { ready: false, summary: [], checks: [], start: null, mode: S.mode }, d, i, sl;
+    if (S.mode === 'fnb') {
+      d = dayOf(S.day);
+      var slots = E.fnbSlots(key(d), S.party, S.day === 0, nowMin()), t = E.tableType(S.party);
+      for (i = 0; i < slots.length; i++) { if (slots[i].start === S.slot) { sl = slots[i]; } }
+      r.summary = [[L('Ngày', 'Day'), wd(d) + ' ' + dm(d)], [L('Số khách', 'Guests'), S.party], [L('Giờ', 'Time'), sl ? sl.label : '...']];
+      if (!t) { r.checks.push({ ok: false, t: L('Nhóm trên 6 người cần ghép bàn', 'Parties over 6 need joined tables') }); }
+      if (sl) {
+        r.checks.push({ ok: sl.reason !== 'past', t: L('Đặt trước ít nhất 60 phút', 'Booked at least 60 minutes ahead') });
+        r.checks.push({ ok: sl.free > 0, t: L('Còn ' + sl.free + ' bàn ' + t + ' chỗ', sl.free + (sl.free === 1 ? ' table' : ' tables') + ' for ' + t + ' left') });
+        r.ready = sl.ok; r.start = at(d, sl.start);
+      }
+    } else if (S.mode === 'hotel') {
+      r.summary = [[L('Phòng', 'Room'), ROOM_NAME[S.room]], [L('Số khách', 'Guests'), S.guests]];
+      if (S.ci !== null && S.co !== null) {
+        var keys = [], cd = dayOf(S.ci), od = dayOf(S.co);
+        for (i = S.ci; i < S.co; i++) { keys.push(key(dayOf(i))); }
+        var hc = E.hotelCheck(keys, S.room, S.guests), soldKeys = [], guestsBad = false;
+        for (i = 0; i < hc.errs.length; i++) { if (hc.errs[i].code === 'soldout') { soldKeys.push(hc.errs[i].key); } if (hc.errs[i].code === 'guests') { guestsBad = true; } }
+        r.summary.unshift([L('Nhận, trả phòng', 'Check-in, out'), dm(cd) + ' → ' + dm(od)]);
+        r.summary.push([L('Số đêm', 'Nights'), hc.nights], [L('Tổng', 'Total'), money(hc.total)]);
+        r.checks.push({ ok: !guestsBad, t: guestsBad ? L('Phòng này tối đa ' + E.ROOMS[S.room].cap + ' khách', 'This room sleeps up to ' + E.ROOMS[S.room].cap) : L('Số khách phù hợp loại phòng', 'Party size fits the room type') });
+        r.checks.push({ ok: soldKeys.length === 0, t: soldKeys.length ? L('Hết phòng đêm ' + soldKeys.map(function (k) { return k.slice(8) + '/' + k.slice(5, 7); }).join(', '), 'Sold out on ' + soldKeys.map(function (k) { return k.slice(8) + '/' + k.slice(5, 7); }).join(', ')) : L('Còn phòng cả ' + hc.nights + ' đêm', 'A room is free for all ' + hc.nights + ' nights') });
+        r.ready = hc.ok; r.start = at(cd, 14 * 60);
+      } else if (S.ci !== null) {
+        r.summary.unshift([L('Nhận phòng', 'Check-in'), dm(dayOf(S.ci))]);
+      }
+    } else {
+      d = dayOf(S.day);
+      var svc = E.SERVICES[S.svc], sp = E.spaSlots(key(d), svc, S.th, S.day === 0, nowMin());
+      for (i = 0; i < sp.length; i++) { if (sp[i].cell === S.cell) { sl = sp[i]; } }
+      r.summary = [[L('Dịch vụ', 'Service'), svcName(S.svc)], [L('Ngày', 'Day'), wd(d) + ' ' + dm(d)], [L('Giờ', 'Time'), sl ? sl.label + ' - ' + sl.end : '...'], [L('Giá', 'Price'), money(svc.price)]];
+      if (sl) {
+        r.checks.push({ ok: sl.reason !== 'past', t: L('Đặt trước ít nhất 60 phút', 'Booked at least 60 minutes ahead') });
+        r.checks.push({ ok: sl.reason !== 'busy', t: sl.ok ? L('Kỹ thuật viên ' + THER_NAME[sl.who] + ' rảnh đủ ' + svc.min + ' phút', 'Therapist ' + THER_NAME[sl.who] + ' is free for ' + svc.min + ' minutes') : L('Kỹ thuật viên đã có ca chồng giờ', 'The therapist has an overlapping session') });
+        r.checks.push({ ok: sl.reason !== 'beds', t: L('Còn giường (tối đa ' + E.BEDS + ' ca cùng lúc)', 'A bed is free (at most ' + E.BEDS + ' sessions at once)') });
+        r.ready = sl.ok; r.start = at(d, sl.start);
+        if (sl.ok) { r.summary.splice(3, 0, [L('Kỹ thuật viên', 'Therapist'), THER_NAME[sl.who]]); }
+      }
+    }
+    r.checks.push({ ok: true, t: L('Hủy miễn phí đến ' + E.CUTOFF_H[S.mode] + ' giờ trước giờ bắt đầu', 'Free cancellation until ' + E.CUTOFF_H[S.mode] + ' hours before the start') });
+    return r;
+  }
+
+  /* ----- side panel ----- */
+  function fmtWhen(ms) { var d = new Date(ms); return dm(d) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  function renderSide() {
+    var ev = evaluate(), h = '<h3>' + L('Tóm tắt', 'Summary') + '</h3><dl class="sum">', i;
+    for (i = 0; i < ev.summary.length; i++) { h += '<div><dt>' + ev.summary[i][0] + '</dt><dd>' + ev.summary[i][1] + '</dd></div>'; }
+    h += '</dl><h3>' + L('Kiểm tra quy tắc', 'Rules check') + '</h3><ul class="checks">';
+    for (i = 0; i < ev.checks.length; i++) { h += '<li class="' + (ev.checks[i].ok ? 'ok' : 'no') + '"><b>' + (ev.checks[i].ok ? L('Đạt', 'Pass') : L('Chặn', 'Block')) + '</b><span>' + ev.checks[i].t + '</span></li>'; }
+    h += '</ul>';
+    if (S.ticket) {
+      var T = S.ticket, ci = E.cancelInfo(T.mode, T.start, Date.now());
+      h += '<div class="ticket"><span class="code">' + T.code + '</span>';
+      if (T.cancelled === null) {
+        h += '<p>' + L('Đã đặt chỗ. ', 'Booked. ') + (ci.free ? L('Hủy miễn phí đến ' + fmtWhen(ci.cutoff) + '.', 'Free cancellation until ' + fmtWhen(ci.cutoff) + '.') : L('Đã quá hạn hủy miễn phí.', 'The free cancellation window has passed.')) + '</p>' +
+             '<div class="row"><button type="button" class="btn ghost" data-act="cancel">' + L('Hủy đặt chỗ', 'Cancel booking') + '</button></div>';
+      } else {
+        h += '<p>' + (T.cancelled === 'free' ? L('Đã hủy, không mất phí. Chỗ được trả lại cho khách khác.', 'Cancelled at no cost. The spot goes back to other guests.') : L('Hủy muộn: lượt hủy được ghi nhận vào lịch sử khách.', 'Late cancellation: it is recorded on the customer history.')) + '</p>' +
+             '<div class="row"><button type="button" class="btn ghost" data-act="again">' + L('Đặt lại', 'Book again') + '</button></div>';
+      }
+      h += '</div>';
+    } else {
+      h += '<button type="button" class="btn accent" data-act="confirm"' + (ev.ready ? '' : ' disabled') + '>' + L('Xác nhận đặt', 'Confirm booking') + '</button>';
+      if (!ev.ready && !ev.checks.some(function (c) { return !c.ok; })) { h += '<p class="note">' + L('Chọn đủ thông tin để chạy kiểm tra.', 'Pick the details to run the rules check.') + '</p>'; }
+    }
+    side.innerHTML = h;
+  }
+
+  function renderTabs() {
+    var b = tabs.querySelectorAll('.tab'), i;
+    for (i = 0; i < b.length; i++) { b[i].setAttribute('aria-selected', b[i].getAttribute('data-v') === S.mode ? 'true' : 'false'); }
+  }
+  function render() { renderTabs(); renderForm(); renderSide(); }
+
+  /* ----- actions ----- */
+  function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+  function act(a, v) {
+    if (a === 'confirm') {
+      var ev = evaluate();
+      if (!ev.ready) { return; }
+      S.ticket = { code: E.code(S.mode + Date.now()), mode: S.mode, start: ev.start, cancelled: null };
+      renderSide(); return;
+    }
+    if (a === 'cancel') { S.ticket.cancelled = E.cancelInfo(S.ticket.mode, S.ticket.start, Date.now()).free ? 'free' : 'late'; renderSide(); return; }
+    if (a === 'again') { S.ticket = null; S.slot = null; S.cell = null; S.ci = null; S.co = null; render(); return; }
+    S.ticket = null;
+    if (a === 'mode') { S.mode = v; S.slot = null; S.cell = null; S.ci = null; S.co = null; }
+    else if (a === 'day') { S.day = +v; S.slot = null; S.cell = null; }
+    else if (a === 'party') { S.party = clamp(S.party + (+v), 1, 10); S.slot = null; }
+    else if (a === 'slot') { S.slot = +v; }
+    else if (a === 'night') {
+      var n = +v;
+      if (S.ci === null || S.co !== null || n <= S.ci) { S.ci = n; S.co = null; } else { S.co = n; }
+    }
+    else if (a === 'room') { S.room = v; }
+    else if (a === 'guests') { S.guests = clamp(S.guests + (+v), 1, 6); }
+    else if (a === 'svc') { S.svc = +v; S.cell = null; }
+    else if (a === 'th') { S.th = v; S.cell = null; }
+    else if (a === 'cell') { S.cell = +v; }
+    render();
+  }
+  document.getElementById('demoBox').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]');
+    if (!b || b.disabled) { return; }
+    act(b.getAttribute('data-act'), b.getAttribute('data-v'));
+  });
+
+  /* ----- language toggle ----- */
+  var langBtn = document.getElementById('langBtn');
+  langBtn.addEventListener('click', function () {
+    var en = lang() === 'vi';
+    document.documentElement.lang = en ? 'en' : 'vi';
+    langBtn.textContent = en ? 'VI' : 'EN';
+    render();
+  });
+  if (/[?&]lang=en/.test(location.search)) { document.documentElement.lang = 'en'; langBtn.textContent = 'VI'; }
+
+  /* ----- reveal on scroll (IntersectionObserver, no scroll listeners) ----- */
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
+    }, { threshold: 0.05, rootMargin: '0px 0px -4% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  } else { items.forEach(function (el) { el.classList.add('in'); }); }
+
+  render();
+})();
+</script>
+</body>
+</html>
