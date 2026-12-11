@@ -11,5 +11,7 @@ Không build: mở `index.html` hoặc chạy `python3 -m http.server 8000`.
 - Script ngoài (ghim phiên bản): Phosphor Icons và Lenis từ unpkg, logo công nghệ từ cdn.simpleicons.org. Chặn các script này thì trang vẫn đọc được, chỉ mất icon hoặc cuộn mượt.
 - Đường dẫn file đều tương đối, nên chạy được dưới đường dẫn con của GitHub Pages. `.nojekyll` bắt buộc.
 
+Không có link GitHub trong trang và CV vì phần lớn code dự án là private. Có phần DevOps (`#devops`) và thẻ dự án nổi bật ActiveFox liệt kê toàn bộ chức năng; nút Xem CV nằm ở menu trên cùng.
+
 Quy tắc giữ: nền sáng, một màu nhấn `#0B7A53` (riêng thẻ app giữ màu icon), không dấu gạch dài, mọi chữ có cặp `vi`/`en`, không ghim cuộn, không `backdrop-filter` ngoài thanh menu, mobile 390px không tràn ngang.
 Đây là repo công khai: không ghi tên khách bị NDA, giá, hợp đồng, thông tin cá nhân.
