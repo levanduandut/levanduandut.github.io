@@ -5,420 +5,797 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lê Văn Duẩn | Full Stack Developer, hệ thống booking</title>
 <meta name="description" content="Lê Văn Duẩn, full stack developer ở Đà Nẵng. Hệ thống booking từ con số 0 đến khi chạy thật: React, Node.js, PostgreSQL, React Native, Claude Code.">
-<meta name="theme-color" content="#F7F8FA">
-<script>document.documentElement.className += ' js';</script>
+<meta name="theme-color" content="#0B7A53">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
-/* ----- variables ----- */
+/*
+  Light theme only. One accent colour: emerald green.
+  Shape system: cards 22px, images 14px, buttons and chips full pill.
+  Visual system follows the dttech portfolio (floating nav, sticky hero, sheet, bento cards).
+*/
 :root {
-  --bg: #F7F8FA; --surface: #FFFFFF; --surface-2: #EDEFF3;
-  --ink: #0F1115; --muted: #565C69; --line: #E1E4EA;
-  --accent: #0B7A53; --accent-tint: #E2F4EA; --accent-soft: #A6D9C0;
-  --r-card: 22px; --r-img: 14px;
-  --shadow: 0 1px 2px rgba(15,17,21,.04), 0 12px 32px -12px rgba(15,17,21,.12);
-  --ease: cubic-bezier(.2,.7,.2,1);
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --bg: #F7F8FA;
+  --surface: #FFFFFF;
+  --surface-2: #EDEFF3;
+  --ink: #0F1115;
+  --muted: #565C69;
+  --line: #E1E4EA;
+  --accent: #0B7A53;
+  --accent-tint: #E2F4EA;
+  --accent-soft: #A6D9C0;
+  --shadow: 0 30px 60px -28px rgba(24, 34, 66, .28), 0 8px 18px -10px rgba(24, 34, 66, .14);
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --r-card: 22px;
+  --r-img: 14px;
+  --pad: clamp(20px, 5vw, 72px);
+  --font: "SF Pro Display", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
-
-/* ----- base ----- */
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--ink); line-height: 1.6; font-size: 16px; overflow-x: hidden; }
-img { max-width: 100%; height: auto; display: block; }
-a { color: inherit; }
-button { font: inherit; color: inherit; cursor: pointer; }
-html[lang="vi"] .en, html[lang="en"] .vi { display: none; }
-.wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
-section[id] { scroll-margin-top: 76px; }
-.sec { padding: 88px 0; }
-.sec + .sec { padding-top: 24px; }
-.eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
-.h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); line-height: 1.1; letter-spacing: -.03em; font-weight: 800; margin: 0 0 14px; max-width: 22ch; }
-.lead { color: var(--muted); font-size: 1.08rem; max-width: 62ch; margin: 0 0 32px; }
-.chips-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
-.tag { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--surface-2); font-size: .82rem; font-weight: 600; color: var(--ink); }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap; transition: transform .25s var(--ease), background .25s var(--ease); }
-.btn:hover { transform: translateY(-2px); }
-.btn.accent { background: var(--accent); border-color: var(--accent); }
-.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
-.btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
-.link { font-weight: 700; color: var(--accent); text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; }
-.link:hover { text-decoration: underline; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+html:not(.lenis) { scroll-behavior: smooth; }
+/* Lenis smooth scroll (required rules) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font); font-size: 17px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, h4, p { margin: 0; }
+html[lang="vi"] .en { display: none !important; }
+html[lang="en"] .vi { display: none !important; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 var(--pad); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+section[id] { scroll-margin-top: 90px; }
 
-/* ----- nav ----- */
-.nav { position: sticky; top: 0; z-index: 20; background: rgba(247,248,250,.96); border-bottom: 1px solid var(--line); }
-.nav .wrap { display: flex; align-items: center; gap: 20px; min-height: 68px; }
-.brand { font-weight: 800; letter-spacing: -.02em; text-decoration: none; font-size: 1.1rem; margin-right: auto; }
-.brand small { display: block; font-weight: 500; color: var(--muted); font-size: .72rem; letter-spacing: 0; margin-top: -4px; }
-.nav-links { display: flex; gap: 4px; }
-.nav-links a { text-decoration: none; padding: 10px 12px; border-radius: 999px; font-weight: 600; font-size: .92rem; color: var(--muted); min-height: 44px; display: inline-flex; align-items: center; }
-.nav-links a:hover { color: var(--ink); background: var(--surface-2); }
-.lang { min-width: 48px; min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-weight: 700; }
-.nav .btn { min-height: 44px; padding: 0 20px; }
+/* scroll progress (CSS scroll-driven, no scroll listener) */
+.progress { position: fixed; left: 0; top: 0; height: 3px; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); z-index: 60; }
+@supports (animation-timeline: scroll()) {
+  .progress { animation: grow linear both; animation-timeline: scroll(root); }
+}
+@keyframes grow { to { transform: scaleX(1); } }
 
-/* ----- hero ----- */
-.hero { padding: 64px 0 40px; background: radial-gradient(900px 420px at 85% 0%, var(--accent-tint), transparent 70%); }
-.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
-.hero h1 { font-size: clamp(2.5rem, 5.6vw, 4.4rem); line-height: 1.02; letter-spacing: -.04em; font-weight: 800; margin: 0 0 20px; max-width: 14ch; }
-.hero .lead { font-size: 1.15rem; margin-bottom: 28px; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
-.phones { position: relative; aspect-ratio: 1 / 1.08; max-width: 480px; margin-left: auto; width: 100%; }
-.phones img { position: absolute; width: 56%; border-radius: 28px; box-shadow: var(--shadow); border: 1px solid var(--line); background: var(--surface); }
-.phones .p1 { left: 0; top: 8%; rotate: -4deg; }
-.phones .p2 { right: 0; top: 0; rotate: 4deg; }
+/* ---------- nav ---------- */
+.nav {
+  position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 50;
+  width: min(1180px, calc(100% - 28px)); height: 60px; padding: 0 10px 0 22px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  background: rgba(255, 255, 255, .78); backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(225, 228, 234, .9); border-radius: 999px;
+  box-shadow: 0 14px 34px -20px rgba(24, 34, 66, .35);
+  animation: drop .9s var(--ease) both .1s;
+}
+@keyframes drop { from { opacity: 0; transform: translate(-50%, -24px); } }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.03em; font-size: 19px; white-space: nowrap; }
+.logo-mark { width: 34px; height: 34px; flex: none; border-radius: 10px; box-shadow: 0 8px 16px -8px rgba(6, 87, 59, .6); transition: transform .6s var(--ease); }
+.brand:hover .logo-mark { transform: rotate(-8deg) scale(1.08); }
+.foot-brand { display: inline-flex; align-items: center; gap: 10px; }
+.foot-brand .logo-mark { width: 24px; height: 24px; border-radius: 7px; box-shadow: none; }
+.links { display: flex; gap: 6px; }
+.links a { padding: 8px 14px; border-radius: 999px; font-size: 15px; color: var(--muted); transition: background .25s, color .25s; white-space: nowrap; }
+.links a:hover { background: var(--surface-2); color: var(--ink); }
+.nav-end { display: flex; align-items: center; gap: 8px; }
+.links .menu-cta { display: none; }
+.menu-btn { display: none; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid var(--line); background: #fff; cursor: pointer; position: relative; padding: 0; transition: background .3s, border-color .3s; }
+.menu-btn:hover { border-color: var(--ink); }
+.menu-btn span { position: absolute; left: 13px; right: 13px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform .45s var(--ease), opacity .25s; }
+.menu-btn span:nth-child(1) { top: 15px; } .menu-btn span:nth-child(2) { top: 21px; } .menu-btn span:nth-child(3) { top: 27px; }
+.nav.open .menu-btn span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav.open .menu-btn span:nth-child(2) { opacity: 0; }
+.nav.open .menu-btn span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.lang { display: flex; padding: 3px; border-radius: 999px; background: var(--surface-2); }
+.lang button { font: inherit; font-size: 13px; font-weight: 600; border: 0; background: none; color: var(--muted); padding: 6px 11px; border-radius: 999px; cursor: pointer; transition: background .3s var(--ease), color .3s; }
+html[lang="vi"] .lang [data-l="vi"], html[lang="en"] .lang [data-l="en"] { background: var(--ink); color: #fff; }
 
-/* ----- demo ----- */
-.demo { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--shadow); overflow: hidden; }
-.tabs { display: flex; gap: 6px; padding: 12px; border-bottom: 1px solid var(--line); background: var(--surface-2); flex-wrap: wrap; }
-.tab { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid transparent; background: transparent; font-weight: 700; color: var(--muted); }
-.tab[aria-selected="true"] { background: var(--ink); color: #fff; }
-.demo-body { display: grid; grid-template-columns: 1.4fr 1fr; }
-.demo-form { padding: 24px; display: grid; gap: 22px; align-content: start; }
-.demo-side { padding: 24px; border-left: 1px solid var(--line); background: #FBFCFD; display: grid; gap: 16px; align-content: start; }
-.fld > label, .fld > .lbl { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
-.chips { display: grid; gap: 8px; }
-.chips.days { grid-template-columns: repeat(7, 1fr); }
-.chips.cols3 { grid-template-columns: repeat(3, 1fr); }
-.chips.cols2 { grid-template-columns: repeat(2, 1fr); }
-.chips.cols4 { grid-template-columns: repeat(4, 1fr); }
-.chip, .slot { min-height: 48px; padding: 6px 8px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); text-align: center; line-height: 1.2; transition: border-color .2s var(--ease), background .2s var(--ease); }
-.chip:hover:not(:disabled), .slot:hover:not(:disabled) { border-color: var(--ink); }
-.chip[aria-pressed="true"], .slot[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
-.chip .c1 { display: block; font-size: .72rem; opacity: .7; font-weight: 600; }
-.chip .c2 { display: block; font-weight: 700; font-size: .9rem; }
-.chip.opt { text-align: left; padding: 10px 14px; }
-.chip.opt b { display: block; font-size: .95rem; }
-.chip.opt span { display: block; font-size: .78rem; opacity: .75; }
-.chip.today .c1::after { content: " \00B7"; }
-.chip.soldout { background: var(--surface-2); color: var(--muted); }
-.chip.soldout .c1 { opacity: 1; }
-.chip.in:not([aria-pressed="true"]) { background: var(--accent-tint); border-color: var(--accent-soft); }
-.chip.soldout[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
-.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
-.slot b { display: block; font-size: .95rem; }
-.slot span { display: block; font-size: .72rem; opacity: .75; }
-.slot:disabled { background: var(--surface-2); color: var(--muted); border-style: dashed; cursor: not-allowed; }
-.slot:disabled b { text-decoration: line-through; }
-.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
-.stepper button { width: 48px; height: 48px; border: 0; background: transparent; font-size: 1.2rem; font-weight: 700; }
-.stepper button:hover { background: var(--surface-2); }
-.stepper output { min-width: 44px; text-align: center; font-weight: 800; }
-.note { font-size: .88rem; color: var(--muted); margin: 0; }
-.grp { font-size: .8rem; font-weight: 700; color: var(--muted); margin: 0 0 8px; }
-.demo-side h3 { margin: 0; font-size: 1rem; letter-spacing: -.01em; }
-.sum { margin: 0; display: grid; gap: 6px; }
-.sum div { display: flex; justify-content: space-between; gap: 12px; font-size: .95rem; border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
-.sum dt { color: var(--muted); }
-.sum dd { margin: 0; font-weight: 700; text-align: right; }
-.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.checks li { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; font-size: .92rem; }
-.checks b { display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: .74rem; letter-spacing: .04em; text-transform: uppercase; }
-.checks .ok b { background: var(--accent-tint); color: var(--accent); border: 1px solid var(--accent-soft); }
-.checks .no b { background: var(--ink); color: #fff; }
-.ticket { border: 1px solid var(--accent-soft); background: var(--accent-tint); border-radius: 18px; padding: 16px; display: grid; gap: 10px; }
-.ticket .code { font-family: var(--mono); font-size: 1.4rem; font-weight: 800; letter-spacing: .06em; color: var(--accent); }
-.ticket p { margin: 0; font-size: .92rem; }
-.ticket .row { display: flex; gap: 8px; flex-wrap: wrap; }
-.demo-foot { padding: 14px 24px; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); background: var(--surface-2); }
+/* ---------- buttons ---------- */
+.btn {
+  --mx: 0px; --my: 0px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 52px; padding: 0 26px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 16px;
+  white-space: nowrap; cursor: pointer; border: 1px solid transparent;
+  transform: translate(var(--mx), var(--my)); transition: transform .35s var(--ease), background .3s, box-shadow .3s, color .3s;
+}
+.btn:active { transform: translate(var(--mx), var(--my)) scale(.97); }
+.btn.sm { height: 44px; padding: 0 20px; font-size: 15px; }
+.btn.primary { background: var(--ink); color: #fff; box-shadow: 0 16px 30px -16px rgba(15, 17, 21, .6); }
+.btn.primary:hover { background: var(--accent); box-shadow: 0 18px 34px -14px rgba(11, 122, 83, .65); }
+.btn.ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--ink); }
+.btn.cv i { font-size: 18px; }
+.btn.accent { background: var(--accent); color: #fff; }
+.btn.accent:hover { background: var(--ink); }
+.arrow { display: inline-block; transition: transform .35s var(--ease); }
+.btn:hover .arrow, .more:hover .arrow { transform: translateX(5px); }
 
-/* ----- cards ----- */
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 28px; box-shadow: var(--shadow); }
-.card h3 { margin: 0; font-size: 1.35rem; letter-spacing: -.02em; }
-.card p { margin: 10px 0 0; color: var(--muted); }
-.kicker { font-size: .82rem; font-weight: 600; color: var(--muted); margin: 2px 0 0 !important; }
-.head { display: flex; align-items: center; gap: 14px; }
-.icon { width: 56px; height: 56px; border-radius: 14px; border: 1px solid var(--line); flex: none; }
-.ticks { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
-.ticks li { position: relative; padding-left: 22px; font-size: .96rem; }
-.ticks li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-.links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 8px; }
-.feat { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; margin-bottom: 20px; }
-.feat .ticks { margin-top: 0; align-content: start; }
-.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-.card.sm { padding: 22px; }
-.card.sm h3 { font-size: 1.15rem; }
-.card.sm p { font-size: .94rem; }
-.sub-h { font-size: 1.25rem; letter-spacing: -.02em; margin: 56px 0 18px; font-weight: 800; }
-.site { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
-.site .shot { aspect-ratio: 16 / 10; width: 100%; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); background: var(--surface-2); }
-.site .shot.contain { object-fit: contain; background: #fff; }
-.site .body { padding: 20px 22px 18px; display: flex; flex-direction: column; flex: 1; }
-.site .body p { font-size: .94rem; }
-.site .links { margin-top: auto; padding-top: 6px; }
-.site.wide { grid-column: 1 / -1; flex-direction: row; }
-.site.wide .shot { flex: 0 0 50%; width: 50%; height: auto; aspect-ratio: auto; min-height: 300px; border-bottom: 0; border-right: 1px solid var(--line); }
-.site.wide .body { justify-content: center; padding: 28px; }
-.more-line { margin: 28px 0 0; color: var(--muted); max-width: 70ch; }
+/* ---------- hero ---------- */
+.hero { position: sticky; top: 0; z-index: 0; min-height: 100dvh; padding: 96px 0 84px; display: flex; align-items: center; overflow: clip; --px: 0; --py: 0;
+  background: radial-gradient(1100px 680px at 88% 8%, #E6F5EC 0%, transparent 62%), radial-gradient(800px 520px at 0% 100%, #ECEEF4 0%, transparent 62%), var(--bg); }
+.hero-grid { will-change: transform, opacity; }
+@supports (animation-timeline: scroll()) {
+  .hero-grid { animation: heroOut linear both; animation-timeline: scroll(root); animation-range: 0px 85vh; }
+  .mark { animation: markOut linear both, markIn 1.6s var(--ease) .1s backwards; animation-timeline: scroll(root), auto; animation-range: 0px 100vh, normal; }
+}
+@keyframes heroOut { to { opacity: .0; transform: translateY(-60px) scale(.95); } }
+@keyframes markOut { to { transform: translateY(-14vh); opacity: .6; } }
+@keyframes markIn { from { transform: translateY(40%); opacity: 0; } }
+/* giant wordmark, cropped by the hero bottom */
+.mark { position: absolute; left: 0; right: 0; bottom: -.06em; text-align: center; font-weight: 800; letter-spacing: -.065em; line-height: .8;
+  font-size: clamp(60px, 14.2vw, 250px); color: #E3E6ED; pointer-events: none; user-select: none; white-space: nowrap; }
+/* glass bubbles */
+.orb { position: absolute; border-radius: 50%; pointer-events: none; z-index: 1;
+  background: radial-gradient(circle at 30% 24%, rgba(255,255,255,.98) 0 8%, rgba(255,255,255,.55) 18%, rgba(226,244,234,.5) 45%, rgba(166,217,192,.38) 78%, rgba(11,122,83,.10) 100%);
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: inset -12px -16px 34px rgba(11,122,83,.14), inset 10px 12px 26px rgba(255,255,255,.95), 0 30px 54px -26px rgba(11,122,83,.38);
+  transform: translate3d(calc(var(--px) * var(--k, 20) * 1px), calc(var(--py) * var(--k, 20) * 1px), 0);
+  transition: transform .8s var(--ease); }
+.orb i { position: absolute; inset: 0; border-radius: inherit; animation: bob var(--t, 9s) ease-in-out infinite alternate; }
+@keyframes bob { to { transform: translateY(-22px); } }
+.o1 { width: 150px; height: 150px; left: 3%; top: 16%; --k: 30; --t: 10s; }
+.o2 { width: 86px; height: 86px; left: 46%; top: 11%; --k: -24; --t: 8s; }
+.o3 { width: 210px; height: 210px; right: 2%; bottom: 14%; --k: 40; --t: 12s; }
+.o4 { width: 58px; height: 58px; left: 41%; bottom: 20%; --k: -34; --t: 7s; }
+.o5 { width: 110px; height: 110px; right: 30%; top: 5%; --k: 18; --t: 11s; }
+.blob { position: absolute; border-radius: 50%; opacity: .8; pointer-events: none; will-change: transform; }
+.blob.a { width: 520px; height: 520px; right: -120px; top: 40px; background: radial-gradient(circle, #D3EDE0 0%, transparent 70%); animation: drift 18s ease-in-out infinite alternate; }
+.blob.b { width: 420px; height: 420px; left: -140px; bottom: -80px; background: radial-gradient(circle, #E4E8F1 0%, transparent 70%); animation: drift 22s ease-in-out infinite alternate-reverse; }
+@keyframes drift { to { transform: translate(60px, -40px) scale(1.15); } }
+.hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+h1.display { font-size: clamp(34px, 3.6vw, 58px); line-height: 1.04; letter-spacing: -.045em; font-weight: 800; }
+.ln { display: block; overflow: hidden; white-space: nowrap; padding-bottom: .1em; }
+.ln i { display: block; font-style: normal; transform: translateY(110%); animation: rise 1.1s var(--ease) forwards; animation-delay: calc(.25s + var(--i, 0) * .12s); }
+@keyframes rise { to { transform: none; } }
+.hl { color: var(--accent); }
+.sub { margin-top: 24px; max-width: 48ch; font-size: 18px; color: var(--muted); }
+.cta { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+.hero .chips { margin-top: 26px; }
+.hero .chip { background: rgba(255, 255, 255, .85); border: 1px solid var(--line); }
+.fade-up { opacity: 0; transform: translateY(22px); animation: fadeup .9s var(--ease) forwards; animation-delay: var(--d, .6s); }
+@keyframes fadeup { to { opacity: 1; transform: none; } }
 
-/* ----- rules, payments, claude ----- */
-.rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.rule { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; }
-.rule h3 { margin: 0 0 6px; font-size: 1.02rem; }
-.rule p { margin: 0; color: var(--muted); font-size: .94rem; }
-.flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; counter-reset: s; list-style: none; padding: 0; margin: 24px 0 0; }
-.flow li { counter-increment: s; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 16px 18px; font-size: .92rem; }
-.flow li::before { content: counter(s); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: .85rem; margin-bottom: 10px; }
-.flow b { display: block; margin-bottom: 4px; }
-.flow span { color: var(--muted); }
-.cc { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: start; }
-.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; counter-reset: c; }
-.steps li { counter-increment: c; display: grid; grid-template-columns: 36px 1fr; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; }
-.steps li::before { content: counter(c); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; }
-.steps b { display: block; }
-.steps span { color: var(--muted); font-size: .94rem; }
-.tree { background: var(--ink); color: #E8EAEE; border-radius: var(--r-card); padding: 24px; font-family: var(--mono); font-size: .82rem; line-height: 1.9; overflow-x: auto; margin: 0; }
-.tree i { font-style: normal; color: #9AA3B2; }
-.tree b { color: #8FE3BD; font-weight: 600; }
+.stage { position: relative; z-index: 2; aspect-ratio: 1.08 / 1; }
+.frame {
+  position: absolute; background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: var(--shadow); overflow: hidden;
+  transform: translate3d(calc(var(--px) * var(--k) * 1px), calc(var(--py) * var(--k) * 1px), 0);
+  transition: transform .5s var(--ease);
+}
+.frame .bar { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; height: 28px; display: flex; align-items: center; padding: 0 14px; font: 12px var(--mono); color: var(--muted); border-bottom: 1px solid var(--line); background: #FBFBFC; }
+.frame img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.frame.ph { border-radius: 22px; border: 3px solid var(--ink); background: var(--ink); }
+.frame.ph img { aspect-ratio: 598 / 1300; border-radius: 18px; }
+.f-pace { left: 0; top: 0; width: 40%; --k: -22; z-index: 1; }
+.f-roar { right: 0; top: 4%; width: 40%; --k: 26; z-index: 2; }
+.f-main { left: 17%; top: 22%; width: 54%; --k: 14; z-index: 4; }
+.f-kohaku { left: 0; bottom: 0; width: 34%; --k: -30; z-index: 3; }
+.f-ph1 { right: 3%; bottom: -2%; width: 19%; --k: 34; z-index: 6; }
+.f-ph2 { right: 24%; bottom: 2%; width: 19%; --k: 20; z-index: 5; }
+@keyframes float { to { translate: 0 -12px; } }
+.pop { opacity: 0; scale: .92; animation: pop 1.2s var(--ease) var(--d, .5s) forwards, float 7s ease-in-out infinite alternate; }
+.pop.d2 { animation: pop 1.2s var(--ease) var(--d, .5s) forwards, float 9s ease-in-out -3s infinite alternate; }
+.pop.d3 { animation: pop 1.2s var(--ease) var(--d, .5s) forwards, float 8s ease-in-out -5s infinite alternate; }
+@keyframes pop { to { opacity: 1; scale: 1; } }
 
-/* ----- contact ----- */
-.contact { text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 56px 24px; box-shadow: var(--shadow); }
-.contact .h2 { margin-inline: auto; }
-.contact .lead { margin-inline: auto; }
-.contact .cta { justify-content: center; }
-footer { padding: 32px 0 48px; color: var(--muted); font-size: .9rem; text-align: center; }
+/* hover: glowing border that follows the cursor, shine sweep, lifted chips */
+.site::after, .cp::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; opacity: 0; transition: opacity .45s;
+  background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 50%), var(--accent), transparent 62%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.site:hover::after, .cp:hover::after { opacity: 1; }
+.site .shot { position: relative; }
+.site .shot::after { content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-130%);
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .55) 50%, transparent 62%); transition: transform 1.1s var(--ease); }
+.site:hover .shot::after { transform: translateX(130%); }
+.site h3 { transition: color .35s, letter-spacing .5s var(--ease); }
+.site:hover h3 { color: var(--accent); }
+.site .chip, .panel .chip, .cp .chip { transition: transform .45s var(--ease), background .3s, color .3s, border-color .3s; }
+.site:hover .chip { background: var(--accent-tint); color: var(--accent); }
+.site:hover .chip:nth-child(2), .panel:hover .chip:nth-child(2), .cp:hover .chip:nth-child(2) { transition-delay: .05s; }
+.site:hover .chip, .panel:hover .chip, .cp:hover .chip { transform: translateY(-3px); }
+.more { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; padding-bottom: 3px; transition: background-size .5s var(--ease); }
+.more:hover, .site:hover .more { background-size: calc(100% - 24px) 2px; }
+.panel:hover .chip { background: #fff; border-color: color-mix(in srgb, var(--c) 45%, var(--line)); }
+.panel .btn.ghost { transition: transform .35s var(--ease), background .3s, color .3s, border-color .3s, box-shadow .3s; }
+.panel .btn.ghost:hover { background: var(--ink); color: #fff; border-color: var(--ink); transform: translateY(-2px); box-shadow: 0 14px 24px -14px rgba(15, 17, 21, .55); }
+.nda { position: relative; }
 
-/* ----- reveal ----- */
-.js .reveal { opacity: 0; translate: 0 18px; transition: opacity .7s var(--ease), translate .7s var(--ease); }
-.js .reveal.in { opacity: 1; translate: 0 0; }
+/* page sheet that slides over the sticky hero */
+.sheet { position: relative; z-index: 2; background: var(--bg); border-radius: 44px 44px 0 0; margin-top: -44px; box-shadow: 0 -30px 60px -40px rgba(24, 34, 66, .25); overflow: clip; }
+/* shared page background: stays in the viewport while the sheet scrolls (sticky), content paints above it */
+.page-bg { position: sticky; top: 0; height: 100dvh; margin-bottom: -100dvh; z-index: -1; pointer-events: none; overflow: hidden; --mx: 62%; --my: 28%; }
+.pb { position: absolute; border-radius: 50%; opacity: .85; will-change: transform; }
+.pb.a { width: 680px; height: 680px; right: -170px; top: -140px; background: radial-gradient(circle, #CDEBDD, transparent 68%); animation: drift 26s ease-in-out infinite alternate; }
+.pb.b { width: 720px; height: 720px; left: -240px; top: 34%; background: radial-gradient(circle, #CFD8EE, transparent 68%); animation: drift 32s ease-in-out infinite alternate-reverse; }
+.pb.c { width: 560px; height: 560px; right: 8%; bottom: -230px; background: radial-gradient(circle, #D8EFE3, transparent 68%); animation: drift 28s ease-in-out infinite alternate; }
+.pgrid { position: absolute; inset: 0;
+  background-image: linear-gradient(to right, rgba(15, 17, 21, .055) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 17, 21, .055) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse 95% 80% at 50% 35%, #000 0%, transparent 88%); mask-image: radial-gradient(ellipse 95% 80% at 50% 35%, #000 0%, transparent 88%); }
+.pgrid.hl { opacity: 0; transition: opacity .6s; background-image: linear-gradient(to right, rgba(11, 122, 83, .42) 1px, transparent 1px), linear-gradient(to bottom, rgba(11, 122, 83, .42) 1px, transparent 1px);
+  -webkit-mask-image: radial-gradient(280px circle at var(--mx) var(--my), #000 0%, transparent 70%); mask-image: radial-gradient(280px circle at var(--mx) var(--my), #000 0%, transparent 70%); }
+.page-bg.live .pgrid.hl { opacity: 1; }
+.spot { position: absolute; inset: 0; background: radial-gradient(560px circle at var(--mx) var(--my), rgba(11, 122, 83, .11), transparent 66%); }
 
-/* ----- responsive ----- */
+/* ---------- tech marquee (the only marquee) ---------- */
+.tech { border-bottom: 1px solid var(--line); background: var(--surface); border-radius: 44px 44px 0 0; overflow: hidden; padding: 34px 0 28px;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.tech-track { display: flex; gap: 0; width: max-content; animation: slide 38s linear infinite; }
+.tech:hover .tech-track { animation-play-state: paused; }
+.tech img { height: 30px; width: auto; margin-right: 64px; filter: grayscale(1); opacity: .55; transition: opacity .3s, filter .3s; }
+.tech img:hover { filter: none; opacity: 1; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ---------- section basics ---------- */
+section { position: relative; }
+.pad { padding: clamp(64px, 8vw, 112px) 0; }
+.pad.nt { padding-top: 0; }
+h2.title { font-size: clamp(38px, 5.6vw, 84px); line-height: 1.04; letter-spacing: -.04em; font-weight: 800; max-width: 18ch; }
+.lead { margin-top: 20px; max-width: 58ch; color: var(--muted); font-size: 18px; }
+.split .w { white-space: nowrap; display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .1em .14em 0; margin: 0 -.1em -.14em 0; }
+.split .w i { display: inline-block; font-style: normal; transform: translateY(108%); transition: transform 1.1s var(--ease); transition-delay: calc(var(--k, 0) * 55ms); }
+.split.in .w i { transform: none; }
+.reveal { opacity: 0; translate: 0 34px;
+  transition: opacity .9s var(--ease), translate .9s var(--ease), transform .5s var(--ease), box-shadow .4s, border-color .3s; transition-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), 0s, 0s, 0s; }
+.reveal.in { opacity: 1; translate: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 13px; padding: 4px 12px; border-radius: 999px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.more { display: inline-flex; gap: 8px; font-weight: 600; font-size: 15px; color: var(--accent); white-space: nowrap; }
+.more.stretch::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-card); }
+
+/* ---------- apps: every product visible in one grid ---------- */
+.pan { padding: clamp(64px, 8vw, 112px) 0; background: linear-gradient(180deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .18) 100%); border-block: 1px solid rgba(225, 228, 234, .9); position: relative; overflow: clip; }
+.pan-head { margin: 0 0 48px; }
+.pan-head h2 { max-width: 16ch; }
+.apps-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 22px; }
+.apps-grid .panel { grid-column: span 3; }
+.apps-grid .panel.big { grid-column: span 4; min-height: 440px; }
+.apps-grid .panel.big .app-icon { width: 96px; height: 96px; border-radius: 24px; }
+.apps-grid .panel.big h3 { font-size: clamp(34px, 3.6vw, 54px); }
+.apps-grid .panel.sm h3 { font-size: clamp(26px, 2.2vw, 36px); white-space: nowrap; }
+.apps-grid .panel.sm .btns { gap: 8px; flex-wrap: nowrap; }
+.apps-grid .panel.sm .btn.sm { height: 40px; padding: 0 10px; font-size: 13.5px; gap: 5px; flex: 1 1 auto; min-width: 0; }
+.apps-grid .panel.sm .btn.sm i { font-size: 16px; }
+
+/* app card: white sheet, brand-coloured glow taken from the app icon, oversized icon watermark */
+.panel {
+  --c: #999; --rx: 0deg; --ry: 0deg;
+  position: relative; isolation: isolate; min-width: 0; min-height: 400px; padding: 28px;
+  border-radius: var(--r-card); background: #fff; border: 1px solid var(--line); overflow: hidden;
+  display: flex; flex-direction: column;
+  transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .5s var(--ease), box-shadow .5s, border-color .4s;
+}
+.panel::before { content: ""; position: absolute; inset: 0; z-index: -2; transition: transform 1.2s var(--ease);
+  background: radial-gradient(560px 380px at 100% 0%, color-mix(in srgb, var(--c) 30%, transparent), transparent 70%),
+              radial-gradient(420px 300px at 0% 100%, color-mix(in srgb, var(--c) 12%, transparent), transparent 70%); }
+.panel::after { content: ""; position: absolute; right: -58px; bottom: -58px; width: 270px; height: 270px; z-index: -1; border-radius: 66px;
+  background: var(--icon) center / cover; opacity: .1; transform: rotate(-14deg);
+  transition: transform 1.2s var(--ease), opacity .6s; }
+.panel.noicon::after { content: none; }
+.apps-grid .panel.big.noicon h3 { font-size: clamp(28px, 2.8vw, 40px); }
+.panel:hover { box-shadow: 0 40px 70px -34px color-mix(in srgb, var(--c) 55%, rgba(24, 34, 66, .4)); border-color: color-mix(in srgb, var(--c) 40%, var(--line)); }
+.panel:hover::before { transform: scale(1.08); }
+.panel:hover::after { transform: rotate(-5deg) scale(1.12); opacity: .17; }
+.p-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.app-icon { width: 84px; height: 84px; border-radius: 22px; object-fit: cover; box-shadow: 0 22px 34px -16px color-mix(in srgb, var(--c) 70%, #101828), 0 0 0 1px rgba(15, 17, 21, .07); transition: transform .7s var(--ease); }
+.app-icon.glyph { display: grid; place-items: center; font-size: 44px; color: #fff; background: linear-gradient(145deg, color-mix(in srgb, var(--c) 78%, #fff), var(--c)); }
+.panel:hover .app-icon { transform: translateY(-6px) rotate(-5deg) scale(1.05); }
+.platform { font-size: 13px; font-weight: 600; color: var(--ink); padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, .92); border: 1px solid var(--line); white-space: nowrap; }
+.panel h3 { margin-top: 26px; font-size: clamp(30px, 3.1vw, 46px); line-height: .98; letter-spacing: -.05em; font-weight: 800; }
+.panel .org { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.desc { margin-top: 12px; max-width: 42ch; color: var(--muted); font-size: 16px; }
+.panel .foot { display: flex; flex-direction: column; gap: 14px; margin-top: auto; padding-top: 24px; }
+.panel .chip { background: rgba(255, 255, 255, .8); border: 1px solid var(--line); }
+.panel .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.panel .btn.ghost { gap: 8px; }
+.panel .btn.ghost i { font-size: 18px; }
+/* featured project: ActiveFox, the booking system */
+.apps-grid .panel.feat { grid-column: span 12; min-height: 0; padding: clamp(24px, 3.4vw, 48px); border: 1.5px solid var(--accent-soft);
+  box-shadow: 0 0 0 7px rgba(11, 122, 83, .07), 0 50px 90px -52px rgba(11, 122, 83, .5); }
+.apps-grid .panel.feat:hover { border-color: var(--accent); }
+.feat-flag { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 26px; padding: 8px 18px 8px 14px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: .02em; box-shadow: 0 14px 26px -14px rgba(11, 122, 83, .7); }
+.feat-flag i { font-size: 17px; }
+.feat-main { display: flex; gap: clamp(24px, 4vw, 64px); }
+.feat-l { flex: 1.1 1 0; min-width: 0; display: flex; flex-direction: column; }
+.feat-r { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.apps-grid .panel.feat h3 { font-size: clamp(40px, 5vw, 76px); }
+.apps-grid .panel.feat .desc { max-width: 54ch; font-size: 17px; }
+.hot { display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; border-radius: 18px; background: rgba(255, 255, 255, .86); border: 1px solid var(--line); transition: transform .45s var(--ease), border-color .3s, box-shadow .4s; }
+.hot:hover { transform: translateY(-3px); border-color: var(--accent-soft); box-shadow: 0 22px 36px -26px rgba(11, 122, 83, .55); }
+.hot .ic { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; background: var(--accent-tint); color: var(--accent); }
+.hot b { display: block; font-size: 17px; letter-spacing: -.02em; }
+.hot p { margin-top: 3px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.feat-stats { margin-top: 34px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.stat-t { padding: 16px 18px; border-radius: 16px; background: rgba(255, 255, 255, .86); border: 1px solid var(--line); }
+.stat-t b { display: block; font-size: clamp(28px, 2.8vw, 40px); letter-spacing: -.045em; line-height: 1.05; color: var(--accent); }
+.stat-t span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.feat-feats { margin-top: 34px; padding-top: 32px; border-top: 1.5px dashed rgba(11, 122, 83, .35); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 36px; }
+.feat-feats-title { grid-column: 1 / -1; margin: 0; font-size: clamp(24px, 2.4vw, 34px); font-weight: 800; letter-spacing: -.035em; line-height: 1.1; }
+.feat-feats-note { grid-column: 1 / -1; margin: -14px 0 0; font-size: 15px; color: var(--muted); }
+.fg h4 { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 16px; letter-spacing: -.015em; }
+.fg h4 i { font-size: 22px; color: var(--accent); }
+.fg .points { gap: 9px; }
+.fg .points li { font-size: 14.5px; line-height: 1.45; }
+.points { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.points li { position: relative; padding-left: 28px; color: var(--ink); font-size: 16px; line-height: 1.5; }
+.points li::before { content: ""; position: absolute; left: 0; top: .5em; width: 14px; height: 8px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg) translateY(-30%); }
+.points li b { font-weight: 700; }
+.nda { margin-top: 22px; display: flex; align-items: center; gap: 20px; padding: 22px 28px; border-radius: var(--r-card); border: 1.5px dashed #C9CDD6; background: rgba(255, 255, 255, .6);
+  transition: border-color .4s, background .4s, transform .5s var(--ease); }
+.nda:hover { border-color: var(--accent); background: #fff; transform: translateY(-3px); }
+.nda .ic { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 26px; background: var(--accent-tint); color: var(--accent); transition: transform .5s var(--ease); }
+.nda:hover .ic { transform: rotate(-8deg) scale(1.08); }
+.nda b { display: block; font-size: 19px; letter-spacing: -.02em; }
+.nda p { margin-top: 2px; color: var(--muted); font-size: 15.5px; max-width: 80ch; }
+
+/* app card entrance: card lifts, brand glow blooms, icon drops in, content cascades */
+.panel.preveal { opacity: 0; translate: 0 64px; scale: .94;
+  transition: opacity .9s var(--ease) calc(var(--i, 0) * 110ms), translate 1.1s var(--ease) calc(var(--i, 0) * 110ms), scale 1.1s var(--ease) calc(var(--i, 0) * 110ms), transform .5s var(--ease), box-shadow .5s, border-color .4s; }
+.panel.preveal.in { opacity: 1; translate: none; scale: 1; }
+.panel.preveal::before { opacity: 0; transition: opacity 1.4s var(--ease) calc(var(--i, 0) * 110ms + .1s), transform 1.2s var(--ease); }
+.panel.preveal.in::before { opacity: 1; }
+.panel.preveal::after { opacity: 0; translate: 40px 40px;
+  transition: opacity .9s var(--ease) calc(var(--i, 0) * 110ms + .5s), translate 1.2s var(--ease) calc(var(--i, 0) * 110ms + .5s), transform 1.2s var(--ease); }
+.panel.preveal.in::after { opacity: .1; translate: none; }
+.panel.preveal:hover::after { opacity: .17; }
+.panel.preveal > * { opacity: 0; translate: 0 26px;
+  transition: opacity .8s var(--ease) calc(var(--i, 0) * 110ms + .3s + var(--n, 0) * 85ms), translate .95s var(--ease) calc(var(--i, 0) * 110ms + .3s + var(--n, 0) * 85ms); }
+.panel.preveal > :nth-child(2) { --n: 1; } .panel.preveal > :nth-child(3) { --n: 2; } .panel.preveal > :nth-child(4) { --n: 3; }
+.panel.preveal.in > * { opacity: 1; translate: none; }
+.panel.preveal .app-icon { scale: .55; rotate: -16deg;
+  transition: scale 1.1s cubic-bezier(.34, 1.56, .64, 1) calc(var(--i, 0) * 110ms + .3s), rotate 1.1s cubic-bezier(.34, 1.56, .64, 1) calc(var(--i, 0) * 110ms + .3s), transform .7s var(--ease); }
+.panel.preveal.in .app-icon { scale: 1; rotate: 0deg; }
+.panel.preveal .foot .chip { opacity: 0; translate: 0 10px; transition: opacity .6s var(--ease) calc(var(--i, 0) * 110ms + .95s + var(--ci, 0) * 60ms), translate .7s var(--ease) calc(var(--i, 0) * 110ms + .95s + var(--ci, 0) * 60ms), transform .45s var(--ease), background .3s, border-color .3s; }
+.panel.preveal.in .foot .chip { opacity: 1; translate: none; }
+
+/* ---------- booking rules (capability cards) ---------- */
+.caps { margin-top: 56px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 22px; }
+.cp { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-card); padding: 32px; min-height: 290px; display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--surface); grid-column: span 4;
+  --gx: 50%; --gy: 50%;
+  transition: transform .5s var(--ease), box-shadow .5s, border-color .3s; }
+.cp:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.cp .ic { width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center; font-size: 30px; background: var(--accent-tint); color: var(--accent); transition: transform .6s var(--ease), background .3s, color .3s; }
+.cp:hover .ic { transform: rotate(-8deg) scale(1.08); background: var(--accent); color: #fff; }
+.cp .wm { position: absolute; right: -28px; bottom: -34px; font-size: 220px; line-height: 1; color: var(--ink); opacity: .05; z-index: -1; transform: rotate(-10deg); transition: transform 1s var(--ease), opacity .5s; }
+.cp:hover .wm { transform: rotate(-2deg) scale(1.08); opacity: .08; }
+.cp h3 { margin-top: auto; padding-top: 34px; font-size: clamp(24px, 2.3vw, 32px); letter-spacing: -.035em; line-height: 1.1; }
+.cp p { margin-top: 12px; color: var(--muted); max-width: 46ch; font-size: 16px; }
+.c1 { background: linear-gradient(135deg, #fff 0%, #EEF8F2 100%); }
+.c2 { background: var(--surface); }
+.c3 { background: var(--accent); border-color: var(--accent); color: #fff; }
+.c3 p { color: rgba(255, 255, 255, .9); }
+.c3 .ic { background: rgba(255, 255, 255, .2); color: #fff; }
+.c3:hover .ic { background: #fff; color: var(--accent); }
+.c3 .wm { color: #fff; opacity: .12; }
+.c4 { background: var(--surface-2); }
+.c5 { background: var(--accent-tint); border-color: var(--accent-soft); }
+.c6 { background: linear-gradient(135deg, #fff 0%, #EEF8F2 100%); }
+
+/* ---------- Claude Code ---------- */
+.tech-block { position: relative; padding: clamp(28px, 4.2vw, 64px); border-radius: 40px; border: 1px solid #DCE0EA; overflow: hidden; isolation: isolate;
+  background: linear-gradient(145deg, #EEF1F7 0%, #F8F9FC 55%, #EAF6EF 100%); box-shadow: 0 50px 90px -60px rgba(24, 34, 66, .45), inset 0 1px 0 #fff; }
+.tech-block::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgba(15, 17, 21, .13) 1px, transparent 1.2px); background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(120deg, #000 0%, transparent 55%); mask-image: linear-gradient(120deg, #000 0%, transparent 55%); }
+.tech-block::after { content: ""; position: absolute; right: -140px; top: -140px; width: 460px; height: 460px; border-radius: 50%; z-index: -1; pointer-events: none;
+  background: radial-gradient(circle, rgba(11, 122, 83, .16), transparent 68%); }
+.tech-block h2.title { font-size: clamp(32px, 4.6vw, 68px); max-width: 22ch; }
+.stack { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.tree { margin: 0; min-width: 0; padding: 28px 30px; border-radius: var(--r-card); background: var(--ink); color: rgba(255, 255, 255, .78); font: 14.5px/1.75 var(--mono); overflow-x: auto; box-shadow: 0 30px 60px -36px rgba(15, 17, 21, .6); }
+.tree b { color: #fff; font-weight: 700; }
+.tree i { font-style: normal; color: #7ED6AE; }
+
+/* accordions */
+.acc { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.acc-item { border: 1px solid #DCE0EA; border-radius: 22px; background: rgba(255, 255, 255, .86); overflow: hidden; transition: border-color .3s, box-shadow .5s, background .3s; }
+.acc-item:hover { border-color: var(--accent-soft); }
+.acc-item.open { border-color: var(--accent-soft); background: #fff; box-shadow: var(--shadow); }
+.acc-head { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; align-items: center; gap: 18px; padding: 18px 22px; }
+.acc-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 22px; }
+.mono-ic { flex: none; width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; background: var(--ink); color: #fff; font-weight: 800; font-size: 24px; letter-spacing: -.04em; transition: transform .6s var(--ease), background .3s; }
+.acc-item.open .mono-ic, .acc-head:hover .mono-ic { transform: rotate(-6deg) scale(1.06); }
+.acc-item.open .mono-ic { background: var(--accent); }
+.acc-title { flex: 1; min-width: 0; }
+.acc-title b { display: block; font-size: clamp(18px, 1.8vw, 24px); letter-spacing: -.03em; line-height: 1.18; }
+.acc-plus { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 18px; background: #fff; transition: transform .5s var(--ease), background .3s, color .3s, border-color .3s; }
+.acc-head:hover .acc-plus { border-color: var(--accent); }
+.acc-plus i { transition: transform .5s var(--ease); }
+.acc-head:hover .acc-plus i { transform: translateY(2px); }
+.acc-item.open .acc-plus { background: var(--accent); color: #fff; border-color: var(--accent); }
+.acc-item.open .acc-plus i, .acc-item.open .acc-head:hover .acc-plus i { transform: rotate(180deg); }
+.acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .65s var(--ease); }
+.acc-item.open .acc-body { grid-template-rows: 1fr; }
+.acc-body > div { overflow: hidden; min-height: 0; }
+.acc-inner { padding: 0 22px 24px 92px; visibility: hidden; opacity: 0; transform: translateY(10px); transition: visibility 0s .65s, opacity .4s, transform .5s var(--ease); }
+.acc-item.open .acc-inner { visibility: visible; opacity: 1; transform: none; transition: visibility 0s, opacity .6s .15s, transform .7s var(--ease) .1s; }
+.acc-answer { font-size: 16.5px; line-height: 1.65; color: var(--muted); max-width: 62ch; }
+
+/* ---------- websites bento ---------- */
+.bento { margin-top: 56px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto auto; gap: 22px; }
+.site {
+  --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%;
+  position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-card); padding: 14px; overflow: hidden;
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .5s var(--ease), box-shadow .4s, border-color .3s;
+}
+.site::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(420px circle at var(--gx) var(--gy), rgba(11, 122, 83, .10), transparent 60%); }
+.site:hover { box-shadow: var(--shadow); border-color: var(--accent-soft); }
+.site:hover::before { opacity: 1; }
+.site .shot { clip-path: inset(0 0 100% 0 round var(--r-img)); transition: clip-path 1.4s var(--ease) .2s; }
+.site.in .shot { clip-path: inset(0 round var(--r-img)); }
+.site .shot { overflow: hidden; border-radius: var(--r-img); background: var(--surface-2); flex: 1; min-height: 190px; }
+.site .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.site:hover .shot img { transform: scale(1.06); }
+.site .body { padding: 20px 8px 8px; }
+.site h3 { font-size: 26px; letter-spacing: -.03em; line-height: 1.15; }
+.site p { margin-top: 8px; color: var(--muted); font-size: 16px; }
+.site .row { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.site .more { white-space: normal; overflow-wrap: anywhere; }
+.s1 { grid-column: 1 / 8; grid-row: 1 / 3; }
+.s2 { grid-column: 8 / 13; }
+.s3 { grid-column: 8 / 13; }
+.s4 { grid-column: 1 / 7; }
+.s5 { grid-column: 7 / 13; }
+.s1 .shot { min-height: 340px; }
+.s1 h3 { font-size: clamp(28px, 3vw, 40px); }
+.s2 .shot, .s3 .shot { flex: none; aspect-ratio: 16 / 8; min-height: 0; }
+.s4 .shot, .s5 .shot { flex: none; aspect-ratio: 16 / 8.6; min-height: 0; }
+@supports (animation-timeline: view()) {
+  .site .shot img { animation: shift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  .site:hover .shot img { animation-play-state: paused; }
+}
+@keyframes shift { from { object-position: 50% 30%; } to { object-position: 50% 70%; } }
+
+/* ---------- contact ---------- */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.contact h2 { font-size: clamp(38px, 5.4vw, 80px); max-width: 13ch; line-height: .98; letter-spacing: -.05em; }
+.contact .lead { max-width: 44ch; }
+.reach { border-radius: 28px; border: 1px solid #DCE0EA; background: rgba(255, 255, 255, .92); padding: 12px; box-shadow: var(--shadow); display: grid; gap: 6px; }
+.reach a { position: relative; display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 18px; transition: background .3s, transform .45s var(--ease); }
+.reach a:hover { background: var(--accent-tint); transform: translateX(4px); }
+.reach .ic { flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; background: var(--accent-tint); color: var(--accent); transition: background .3s, color .3s, transform .5s var(--ease); }
+.reach a:hover .ic { background: var(--accent); color: #fff; transform: rotate(-8deg) scale(1.06); }
+.reach b { display: block; font-size: 17px; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.reach small { display: block; font-size: 14px; color: var(--muted); }
+.reach .go { margin-left: auto; font-size: 20px; color: var(--muted); transition: transform .4s var(--ease), color .3s; }
+.reach a:hover .go { transform: translate(3px, -3px); color: var(--accent); }
+footer { position: relative; border-top: 1px solid rgba(225, 228, 234, .9); padding: 30px 0 40px; color: var(--muted); font-size: 15px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  .apps-grid .panel, .apps-grid .panel.big { grid-column: span 6; min-height: 0; }
+  .apps-grid .panel.feat, .apps-grid .panel.wide-md { grid-column: span 12; }
+  .caps .cp { grid-column: span 6; min-height: 0; }
+}
+@media (max-width: 1120px) {
+  .btn.cv { padding: 0; width: 44px; }
+  .btn.cv .vi, .btn.cv .en { display: none !important; }
+}
 @media (max-width: 960px) {
-  .sec { padding: 64px 0; }
-  .hero .wrap, .demo-body, .feat, .cc { grid-template-columns: 1fr; }
-  .demo-side { border-left: 0; border-top: 1px solid var(--line); }
-  .grid3, .rules { grid-template-columns: 1fr 1fr; }
-  .grid4 { grid-template-columns: 1fr 1fr; }
-  .flow { grid-template-columns: 1fr 1fr; }
-  .phones { margin: 8px auto 0; max-width: 420px; }
-  .nav { position: static; }
-  .nav .wrap { flex-wrap: wrap; row-gap: 0; }
-  .nav-links { order: 10; width: 100%; overflow-x: auto; padding-bottom: 8px; }
-  .nav-links a { white-space: nowrap; }
-  section[id] { scroll-margin-top: 16px; }
-  .site.wide { flex-direction: column; }
-  .site.wide .shot { flex: none; width: 100%; aspect-ratio: 16 / 10; min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
-  .site.wide .body { padding: 20px 22px 18px; }
+  .menu-btn { display: block; }
+  .links { position: absolute; top: calc(100% + 10px); left: 0; right: 0; flex-direction: column; gap: 2px; padding: 10px; border-radius: 26px; background: #fff; border: 1px solid #DCE0EA; box-shadow: 0 30px 60px -28px rgba(24, 34, 66, .4);
+    opacity: 0; visibility: hidden; translate: 0 -10px; scale: .98; transform-origin: 50% 0; transition: opacity .3s, translate .45s var(--ease), scale .45s var(--ease), visibility 0s .3s; }
+  .nav.open .links { opacity: 1; visibility: visible; translate: 0 0; scale: 1; transition: opacity .3s, translate .45s var(--ease), scale .45s var(--ease), visibility 0s; }
+  .links a { padding: 15px 18px; font-size: 18px; color: var(--ink); border-radius: 16px; }
+  .links .menu-cta { display: block; margin-top: 6px; text-align: center; background: var(--accent); color: #fff; font-weight: 600; }
+  .links .menu-cta:hover { background: var(--ink); color: #fff; }
+  .links .menu-cv { background: var(--surface-2); color: var(--ink); }
+  .links .menu-cv:hover { background: var(--ink); color: #fff; }
+  .links a { opacity: 0; translate: 0 8px; transition: opacity .35s, translate .5s var(--ease), background .25s, color .25s; }
+  .nav.open .links a { opacity: 1; translate: 0 0; }
+  .nav.open .links a:nth-child(2) { transition-delay: .04s; } .nav.open .links a:nth-child(3) { transition-delay: .08s; } .nav.open .links a:nth-child(4) { transition-delay: .12s; } .nav.open .links a:nth-child(5) { transition-delay: .16s; } .nav.open .links a:nth-child(6) { transition-delay: .2s; } .nav.open .links a:nth-child(7) { transition-delay: .24s; } .nav.open .links a:nth-child(8) { transition-delay: .28s; }
+  .hero { align-items: flex-start; padding-top: 96px; }
+  .hero-grid { grid-template-columns: 1fr; }
+  h1.display { font-size: clamp(30px, 8.2vw, 56px); }
+  .stage { max-width: 640px; }
+  .bento { grid-template-columns: 1fr; }
+  .s1, .s2, .s3, .s4, .s5 { grid-column: 1; grid-row: auto; }
+  .s1 .shot { flex: none; aspect-ratio: 1000 / 1100; min-height: 0; }
+  .feat-main { flex-direction: column; }
+  .feat-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feat-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stack { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .nav .btn.cv { display: none; }
+  .apps-grid .panel, .apps-grid .panel.big, .apps-grid .panel.feat { grid-column: span 12; }
+  .apps-grid .panel.sm h3 { white-space: normal; }
+  .apps-grid .panel.sm .btn.sm { height: 44px; }
+  .caps .cp { grid-column: span 12; }
+  .feat-feats { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
-  .wrap { width: calc(100% - 28px); }
-  .grid3, .grid4, .rules, .flow { grid-template-columns: 1fr; }
-  .card { padding: 22px; }
-  .demo-form, .demo-side { padding: 18px; }
-  .chips.days .chip { padding: 6px 2px; }
-  .chips.days .c2 { font-size: .8rem; }
-  .chips.cols4 { grid-template-columns: 1fr 1fr; }
-  .hero { padding-top: 40px; }
-  .tree { font-size: .72rem; padding: 18px; }
+  .tech-block { padding: 22px 16px; border-radius: 28px; }
+  .tech-block h2.title { font-size: clamp(28px, 8.6vw, 38px); }
+  .nav { padding-left: 16px; }
+  .brand { font-size: 17px; }
   .nav .btn { display: none; }
-  .nav .wrap { gap: 10px; }
+  .lang button { min-height: 38px; min-width: 42px; }
+  .btn { height: 48px; padding: 0 20px; }
+  .acc-head { padding: 14px 14px; gap: 14px; }
+  .acc-inner { padding: 0 16px 20px; }
+  .mono-ic { width: 44px; height: 44px; font-size: 20px; }
+  .tree { padding: 20px 18px; font-size: 12.5px; }
+  .cp { padding: 26px; }
+  .nda { padding: 18px; gap: 14px; }
+  .nda .ic { width: 44px; height: 44px; font-size: 22px; }
 }
+@media (max-width: 359px) {
+  h1.display { font-size: 28px; }
+  .btn { padding: 0 16px; }
+}
+
+/* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
+  .acc-body, .acc-inner { transition: none !important; }
   html { scroll-behavior: auto; }
-  .js .reveal { opacity: 1 !important; translate: none !important; transition: none !important; }
-  .btn, .chip, .slot { transition: none !important; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  .site .shot { clip-path: none !important; }
+  .split .w i { transform: none !important; }
+  .mark, .hero-grid { animation: none !important; }
+  .panel.preveal, .panel.preveal > *, .panel.preveal::before, .panel.preveal::after, .panel.preveal .foot .chip { opacity: 1 !important; translate: none !important; scale: 1 !important; rotate: none !important; }
+  .panel.preveal::after { opacity: .1 !important; }
+  .ln i, .fade-up, .pop, .reveal { opacity: 1 !important; transform: none !important; translate: none !important; filter: none !important; scale: 1 !important; }
+  .progress { display: none; }
 }
 </style>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 
 <header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top"><span class="vi">Lê Văn Duẩn</span><span class="en">Le Van Duan</span><small>Full Stack Developer</small></a>
-    <nav class="nav-links" aria-label="Menu">
-      <a href="#demo">Demo</a>
-      <a href="#projects"><span class="vi">Dự án</span><span class="en">Projects</span></a>
-      <a href="#rules"><span class="vi">Quy tắc</span><span class="en">Rules</span></a>
-      <a href="#claude">Claude Code</a>
-      <a href="#more"><span class="vi">Thêm</span><span class="en">More</span></a>
-    </nav>
-    <button class="lang" id="langBtn" type="button" aria-label="Đổi ngôn ngữ / Switch language">EN</button>
-    <a class="btn" href="#contact"><span class="vi">Liên hệ</span><span class="en">Contact</span></a>
+  <a class="brand" href="#top" aria-label="Lê Văn Duẩn"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14A874"/><stop offset="1" stop-color="#06573B"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lgn)"/><path d="M21 15v34h11a17 17 0 0 0 0-34z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><circle cx="51" cy="49" r="3.4" fill="#8FF0C4"/></svg><span class="vi">Lê Văn Duẩn</span><span class="en">Le Van Duan</span></a>
+  <nav class="links" id="navLinks" aria-label="Menu">
+    <a href="#projects"><span class="vi">Dự án</span><span class="en">Projects</span></a>
+    <a href="#rules"><span class="vi">Quy tắc</span><span class="en">Rules</span></a>
+    <a href="#claude">Claude Code</a>
+    <a href="#devops">DevOps</a>
+    <a href="#websites">Website</a>
+    <a class="menu-cta" href="#contact"><span class="vi">Liên hệ</span><span class="en">Contact</span></a>
+    <a class="menu-cta menu-cv" href="le-van-duan-cv.pdf" target="_blank" rel="noopener"><span class="vi">Xem CV (PDF)</span><span class="en">Read CV (PDF)</span></a>
+  </nav>
+  <div class="nav-end">
+    <div class="lang" role="group" aria-label="Language"><button data-l="vi" type="button">VI</button><button data-l="en" type="button">EN</button></div>
+    <a class="btn ghost sm cv" href="le-van-duan-cv.pdf" target="_blank" rel="noopener" aria-label="CV (PDF)" data-magnet><i class="ph ph-file-pdf"></i><span class="vi">Xem CV</span><span class="en">Read CV</span></a>
+    <a class="btn primary sm" href="#contact" data-magnet><span class="vi">Liên hệ</span><span class="en">Contact</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <main id="top">
-
-<!-- ----- hero ----- -->
-<section class="hero">
-  <div class="wrap">
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <div class="blob a"></div><div class="blob b"></div>
+  <div class="mark" aria-hidden="true"><span class="vi">Lê Văn Duẩn</span><span class="en">Le Van Duan</span></div>
+  <div class="orb o1"><i></i></div><div class="orb o2"><i></i></div><div class="orb o3"><i></i></div><div class="orb o4"><i></i></div><div class="orb o5"><i></i></div>
+  <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow"><span class="vi">Full Stack Developer · Đà Nẵng</span><span class="en">Full Stack Developer · Da Nang</span></p>
-      <h1><span class="vi">Booking từ con số 0 đến khi chạy thật.</span><span class="en">Booking systems, from zero to live.</span></h1>
-      <p class="lead">
-        <span class="vi">Mình xây ActiveFox từ một project trống: hệ thống đặt lịch lớp nhóm và buổi 1:1 cho phòng tập, gồm app mobile, trang web cho hội viên, web CRM cho lễ tân và API riêng. Làm việc hằng ngày với Claude Code, gần 4 năm kinh nghiệm, sống tại Đà Nẵng.</span>
-        <span class="en">I built ActiveFox from an empty project: a booking system for classes and 1:1 sessions at a gym, with a mobile app, a web page for members, a staff web CRM and its own API. I work with Claude Code every day, with nearly 4 years of experience, based in Da Nang.</span>
+      <h1 class="display">
+        <span class="vi"><span class="ln"><i style="--i:0">Booking từ con số 0</i></span><span class="ln"><i style="--i:1"><span class="hl">đến khi chạy thật.</span></i></span></span>
+        <span class="en"><span class="ln"><i style="--i:0">Booking systems,</i></span><span class="ln"><i style="--i:1"><span class="hl">from zero to live.</span></i></span></span>
+      </h1>
+      <p class="sub fade-up" style="--d:.75s">
+        <span class="vi">Mình xây ActiveFox từ một project trống: app mobile, web cho hội viên, web CRM và API cho một phòng tập. Làm việc hằng ngày với Claude Code, gần 4 năm kinh nghiệm, sống tại Đà Nẵng.</span>
+        <span class="en">I built ActiveFox from an empty project: a mobile app, a member web page, a web CRM and an API for a gym. I work with Claude Code every day, with nearly 4 years of experience, based in Da Nang.</span>
       </p>
-      <div class="cta">
-        <a class="btn accent" href="#demo"><span class="vi">Thử demo booking</span><span class="en">Try the booking demo</span></a>
-        <a class="btn ghost" href="#contact"><span class="vi">Liên hệ</span><span class="en">Contact</span></a>
+      <div class="cta fade-up" style="--d:.9s">
+        <a class="btn primary" href="#projects" data-magnet><span class="vi">Xem dự án</span><span class="en">View work</span><span class="arrow">&rarr;</span></a>
+        <a class="btn ghost" href="#contact" data-magnet><span class="vi">Liên hệ</span><span class="en">Contact</span></a>
       </div>
-      <ul class="chips-row" aria-label="Stack">
-        <li class="tag">React + Vite</li><li class="tag">Node.js + PostgreSQL</li><li class="tag">React Native</li><li class="tag">Stripe</li><li class="tag">Claude Code</li>
-      </ul>
+      <div class="chips fade-up" style="--d:1.05s" aria-label="Stack"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">React Native</span><span class="chip">Stripe</span><span class="chip">Claude Code</span></div>
     </div>
-    <div class="phones">
-      <img class="p1" src="assets/app-schedule.jpg" width="598" height="1300" alt="ActiveFox: lịch lớp nhóm theo tuần trên app" loading="eager">
-      <img class="p2" src="assets/app-checkin.jpg" width="598" height="1300" alt="ActiveFox: mã QR check-in trên app" loading="eager">
-    </div>
-  </div>
-</section>
 
-<!-- ----- demo ----- -->
-<section class="sec" id="demo">
-  <div class="wrap">
-    <p class="eyebrow">Demo</p>
-    <h2 class="h2 reveal"><span class="vi">Thử đặt lịch ngay tại đây</span><span class="en">Try a booking right here</span></h2>
-    <p class="lead reveal">
-      <span class="vi">Ba loại hình: F&amp;B, khách sạn, spa. Mỗi lựa chọn đi qua bộ kiểm tra quy tắc giống cách mình làm ở ActiveFox: sức chứa, trùng giờ, hạn hủy. Bấm thử, đổi ngày, đổi số khách.</span>
-      <span class="en">Three kinds of business: F&amp;B, hotel, spa. Every choice goes through a rules check, the way I did it in ActiveFox: capacity, overlaps, cancellation window. Click around, change the day, change the party size.</span>
-    </p>
-    <div class="demo reveal" id="demoBox">
-      <div class="tabs" role="tablist" id="tabs">
-        <button class="tab" role="tab" type="button" data-act="mode" data-v="fnb"><span class="vi">Nhà hàng (F&amp;B)</span><span class="en">Restaurant (F&amp;B)</span></button>
-        <button class="tab" role="tab" type="button" data-act="mode" data-v="hotel"><span class="vi">Khách sạn</span><span class="en">Hotel</span></button>
-        <button class="tab" role="tab" type="button" data-act="mode" data-v="spa">Spa</button>
-      </div>
-      <div class="demo-body">
-        <div class="demo-form" id="form"></div>
-        <aside class="demo-side" id="side" aria-live="polite"></aside>
-      </div>
-      <div class="demo-foot">
-        <span class="vi">Bản demo chạy trong trình duyệt với dữ liệu mẫu, không lưu gì. Quy tắc thật của ActiveFox chạy trên server.</span>
-        <span class="en">This demo runs in your browser with sample data and stores nothing. The real ActiveFox rules run on the server.</span>
-      </div>
+    <div class="stage" aria-label="Project previews">
+      <div class="frame f-pace pop d2" style="--d:.5s"><div class="bar">pace.training</div><img src="assets/sites/pace-home.jpg" width="1440" height="900" alt="Pace Training website"></div>
+      <div class="frame f-roar pop d3" style="--d:.62s"><div class="bar">roar-gym-demo.web.app</div><img src="assets/sites/roar-home.jpg" width="1440" height="900" alt="Roar Gym CRM"></div>
+      <div class="frame f-main pop" style="--d:.74s"><div class="bar">activefox.vn</div><img src="assets/sites/activefox-hero.jpg" width="1440" height="900" alt="Active Fox website"></div>
+      <div class="frame f-kohaku pop d3" style="--d:.86s"><div class="bar">Kohaku Ramen &amp; Udon</div><img src="assets/sites/kohaku-home.jpg" width="1440" height="900" alt="Kohaku franchise landing page"></div>
+      <div class="frame ph f-ph2 pop d2" style="--d:.98s"><img src="assets/app-checkin.jpg" width="598" height="1300" alt="ActiveFox: QR check-in in the app"></div>
+      <div class="frame ph f-ph1 pop" style="--d:1.1s"><img src="assets/app-schedule.jpg" width="598" height="1300" alt="ActiveFox: weekly class schedule in the app"></div>
     </div>
   </div>
 </section>
 
-<!-- ----- featured projects ----- -->
-<section class="sec" id="projects">
+<div class="sheet">
+<div class="page-bg" aria-hidden="true"><i class="pb a"></i><i class="pb b"></i><i class="pb c"></i><div class="pgrid"></div><div class="pgrid hl"></div><div class="spot"></div></div>
+
+<!-- ================= TECH MARQUEE ================= -->
+<div class="tech" aria-label="Technologies">
+  <div class="tech-track" id="techTrack">
+    <img src="https://cdn.simpleicons.org/react/111111" alt="React" height="30">
+    <img src="https://cdn.simpleicons.org/typescript/111111" alt="TypeScript" height="30">
+    <img src="https://cdn.simpleicons.org/nodedotjs/111111" alt="Node.js" height="30">
+    <img src="https://cdn.simpleicons.org/express/111111" alt="Express" height="30">
+    <img src="https://cdn.simpleicons.org/postgresql/111111" alt="PostgreSQL" height="30">
+    <img src="https://cdn.simpleicons.org/vite/111111" alt="Vite" height="30">
+    <img src="https://cdn.simpleicons.org/expo/111111" alt="Expo" height="30">
+    <img src="https://cdn.simpleicons.org/firebase/111111" alt="Firebase" height="30">
+    <img src="https://cdn.simpleicons.org/stripe/111111" alt="Stripe" height="30">
+    <img src="https://cdn.simpleicons.org/googlecloud/111111" alt="Google Cloud" height="30">
+    <img src="https://cdn.simpleicons.org/docker/111111" alt="Docker" height="30">
+    <img src="https://cdn.simpleicons.org/redux/111111" alt="Redux" height="30">
+    <img src="https://cdn.simpleicons.org/tailwindcss/111111" alt="Tailwind CSS" height="30">
+    <img src="https://cdn.simpleicons.org/vitest/111111" alt="Vitest" height="30">
+    <img src="https://cdn.simpleicons.org/jest/111111" alt="Jest" height="30">
+    <img src="https://cdn.simpleicons.org/figma/111111" alt="Figma" height="30">
+    <img src="https://cdn.simpleicons.org/claude/111111" alt="Claude" height="30">
+  </div>
+</div>
+
+<!-- ================= PROJECTS (apps) ================= -->
+<section class="pan" id="projects">
   <div class="wrap">
-    <p class="eyebrow"><span class="vi">Dự án đã chạy thật</span><span class="en">Shipped projects</span></p>
-    <h2 class="h2 reveal"><span class="vi">Các hệ thống có đặt lịch, thanh toán, thông báo</span><span class="en">Systems with booking, payments and notifications</span></h2>
-
-    <article class="card feat reveal">
-      <div>
-        <div class="head">
-          <img class="icon" src="assets/icons/activefox.png" width="56" height="56" alt="Icon ActiveFox" loading="lazy">
-          <div><h3>ActiveFox</h3><p class="kicker">iOS · Android · Web CRM · API</p></div>
+    <div class="pan-head">
+      <h2 class="title split"><span class="vi">Dự án đã chạy thật.</span><span class="en">Projects shipped for real.</span></h2>
+      <p class="lead reveal" style="--i:1"><span class="vi">Tám ứng dụng mình đã làm, từ hệ thống đặt lịch ActiveFox đến chợ mua bán, mạng xã hội và bản đồ.</span><span class="en">Eight apps I worked on, from the ActiveFox booking system to a marketplace, a social app and a map.</span></p>
+    </div>
+    <div class="apps-grid" id="appsGrid">
+      <article class="panel feat preveal" style="--c:#ff6129;--icon:url(assets/icons/activefox.png);--i:0">
+        <span class="feat-flag"><i class="ph-fill ph-star"></i><span class="vi">Dự án nổi bật</span><span class="en">Featured project</span></span>
+        <div class="feat-main">
+          <div class="feat-l">
+            <div class="p-top"><img class="app-icon" src="assets/icons/activefox.png" width="108" height="108" alt="ActiveFox app icon"><div class="platform">iOS, Android, Web CRM, API</div></div>
+            <h3>ActiveFox</h3>
+            <p class="desc"><span class="vi">Hệ thống đặt lịch cho một phòng tập: hội viên đặt lớp nhóm và buổi 1:1 với coach trên app mobile hoặc trang web cho điện thoại. Lễ tân, sales và coach quản lý lịch, hợp đồng, voucher trong web CRM. API riêng chạy trên Node.js và PostgreSQL.</span><span class="en">A booking system for a gym: members book group classes and 1:1 sessions with a coach in the mobile app or on a phone-first web page. Reception, sales and coaches manage the schedule, contracts and vouchers in a web CRM. A separate API runs on Node.js and PostgreSQL.</span></p>
+            <div class="foot"><div class="chips"><span class="chip">React Native</span><span class="chip">React</span><span class="chip">Vite</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">PostgreSQL</span><span class="chip">Firebase</span><span class="chip">Playwright</span><span class="chip">Docker</span><span class="chip">Cloud Run</span><span class="chip">GitHub Actions</span></div>
+              <div class="btns"><a class="btn ghost sm" href="https://apps.apple.com/vn/app/id6793231893" target="_blank" rel="noopener"><i class="ph-fill ph-apple-logo"></i>App Store</a><a class="btn ghost sm" href="https://play.google.com/store/apps/details?id=app.active.fox" target="_blank" rel="noopener"><i class="ph-fill ph-google-play-logo"></i>Google Play</a></div></div>
+          </div>
+          <div class="feat-r">
+<div class="hot"><div class="ic"><i class="ph ph-lightning"></i></div><div><b><span class="vi">Hot Updater (OTA)</span><span class="en">Hot Updater (OTA)</span></b><p><span class="vi">Sửa lỗi JavaScript và tài nguyên tới máy khách không cần chờ duyệt store. Đổi native thì vẫn nộp store.</span><span class="en">JavaScript and asset fixes reach users without waiting for store review. Native changes still go through the stores.</span></p></div></div>
+<div class="hot"><div class="ic"><i class="ph ph-shield-check"></i></div><div><b><span class="vi">Quy tắc booking dùng chung</span><span class="en">One shared rules module</span></b><p><span class="vi">Một module quy tắc quyết định cả cờ "đặt được không" trên danh sách lẫn bước ghi dữ liệu, nên giao diện và API không thể lệch nhau.</span><span class="en">One module drives both the "can I book?" flag on lists and the actual write, so the UI and the API cannot disagree.</span></p></div></div>
+<div class="hot"><div class="ic"><i class="ph ph-lock-key"></i></div><div><b><span class="vi">Chống đặt trùng</span><span class="en">No double booking</span></b><p><span class="vi">Khóa Postgres theo chi nhánh và ngày, coach, khách, gói. Bốn cửa vào (app, quầy, web công khai, bot Zalo) dùng chung bộ kiểm tra.</span><span class="en">Postgres locks per site and day, coach, customer and package. Four entry points (app, desk, public web, Zalo bot) share the same checks.</span></p></div></div>
+<div class="hot"><div class="ic"><i class="ph ph-users-three"></i></div><div><b><span class="vi">Một app, ba vai trò</span><span class="en">One app, three roles</span></b><p><span class="vi">Hội viên, coach và lễ tân trong cùng một bản cài, mỗi vai trò một bộ màn hình riêng theo vai trò từ server.</span><span class="en">Members, coaches and reception in one install, each role with its own screens chosen by the server-side role.</span></p></div></div>
+          </div>
         </div>
-        <p>
-          <span class="vi">Hội viên đặt lớp nhóm và buổi 1:1 với coach trên app mobile hoặc trang web cho điện thoại. Lễ tân, sales và coach quản lý lịch, hợp đồng, voucher trong web CRM. API riêng chạy trên Node.js và PostgreSQL.</span>
-          <span class="en">Members book group classes and 1:1 sessions with a coach in the mobile app or on a phone-first web page. Reception, sales and coaches manage the schedule, contracts and vouchers in a web CRM. A separate API runs on Node.js and PostgreSQL.</span>
-        </p>
-        <ul class="chips-row">
-          <li class="tag">React Native</li><li class="tag">React</li><li class="tag">Vite</li><li class="tag">Node.js</li><li class="tag">Express</li><li class="tag">PostgreSQL</li><li class="tag">Playwright</li><li class="tag">Cloud Run</li>
-        </ul>
-        <div class="links">
-          <a class="link" href="https://apps.apple.com/vn/app/id6793231893" target="_blank" rel="noopener">App Store →</a>
-          <a class="link" href="https://play.google.com/store/apps/details?id=app.active.fox" target="_blank" rel="noopener">Google Play →</a>
-        </div>
-      </div>
-      <ul class="ticks">
-        <li><span class="vi">Đặt lớp nhóm, đặt 1:1 theo coach hoặc theo giờ trống, lịch sử đặt lịch</span><span class="en">Group class booking, 1:1 by coach or by free hour, booking history</span></li>
-        <li><span class="vi">Check-in bằng mã QR, gói tập, voucher, tặng gói</span><span class="en">QR check-in, packages, vouchers, gifting a package</span></li>
-        <li><span class="vi">Web CRM: lịch kéo thả, hợp đồng và bản in, báo cáo doanh thu và giữ chân khách, xuất Excel</span><span class="en">Web CRM: drag and drop schedule, contracts and printouts, revenue and retention reports, Excel export</span></li>
-        <li><span class="vi">Thông báo đẩy (FCM). Hot Updater: sửa lỗi JavaScript tới máy khách không cần chờ duyệt store, đổi native thì vẫn nộp store</span><span class="en">Push notifications (FCM). Hot Updater: JavaScript fixes reach users without waiting for store review; native changes still go through the stores</span></li>
-        <li><span class="vi">Chạy staging và production trên Google Cloud Run, Cloud SQL</span><span class="en">Staging and production on Google Cloud Run and Cloud SQL</span></li>
-      </ul>
-    </article>
-
-    <div class="grid3">
-      <article class="card sm reveal">
-        <div class="head">
-          <img class="icon" src="assets/icons/iaarena.png" width="56" height="56" alt="Icon IA Arena" loading="lazy">
-          <div><h3>IA Arena</h3><p class="kicker">iOS · Android · Web</p></div>
-        </div>
-        <p><span class="vi">Kết nối cá nhân, chuyên gia và doanh nghiệp quanh AI. Hồ sơ mentor, yêu cầu buổi tư vấn, lịch đề xuất khung giờ, hội thoại realtime, thanh toán Stripe và Stripe Connect.</span><span class="en">Connects individuals, experts and companies around AI. Mentor profiles, session requests, a calendar with slot proposals, realtime conversations, Stripe and Stripe Connect payments.</span></p>
-        <ul class="chips-row"><li class="tag">React Native</li><li class="tag">React</li><li class="tag">Stripe</li><li class="tag">Pusher</li></ul>
-        <div class="links"><a class="link" href="https://iaarena.fr" target="_blank" rel="noopener">iaarena.fr →</a></div>
-      </article>
-      <article class="card sm reveal">
-        <div class="head">
-          <img class="icon" src="assets/icons/filgood.png" width="56" height="56" alt="Icon Filgood" loading="lazy">
-          <div><h3>Filgood</h3><p class="kicker">iOS · Android</p></div>
-        </div>
-        <p><span class="vi">Chợ mua bán len sợi, tiếng Anh và tiếng Pháp. Đơn hàng có dòng thời gian trạng thái cho người mua và người bán, thanh toán Stripe, tranh chấp có ảnh, chat realtime.</span><span class="en">A marketplace for yarn, in English and French. Orders with a status timeline for buyer and seller, Stripe payments, disputes with photos, realtime chat.</span></p>
-        <ul class="chips-row"><li class="tag">React Native</li><li class="tag">Stripe</li><li class="tag">Pusher</li></ul>
-        <div class="links">
-          <a class="link" href="https://apps.apple.com/fr/app/filgood/id6763187623" target="_blank" rel="noopener">App Store →</a>
-          <a class="link" href="https://play.google.com/store/apps/details?id=com.filgood" target="_blank" rel="noopener">Google Play →</a>
+        <div class="feat-stats"><div class="stat-t"><b>90</b><span><span class="vi">màn hình trong một app cho hội viên, coach, lễ tân</span><span class="en">screens in one app for members, coaches and reception</span></span></div><div class="stat-t"><b>600+</b><span><span class="vi">route API trên Node.js và PostgreSQL</span><span class="en">API route handlers on Node.js and PostgreSQL</span></span></div><div class="stat-t"><b>332</b><span><span class="vi">file migration PostgreSQL</span><span class="en">PostgreSQL migration files</span></span></div><div class="stat-t"><b>850+</b><span><span class="vi">file test cho API và app</span><span class="en">test files across the API and the app</span></span></div></div>
+        <div class="feat-feats">
+          <h4 class="feat-feats-title"><span class="vi">Toàn bộ chức năng của hệ thống</span><span class="en">Everything the system does</span></h4>
+          <p class="feat-feats-note"><span class="vi">Chia theo từng phần của hệ thống. Chỉ ghi những gì đã có trong code.</span><span class="en">Split by part of the system. Only what exists in the code is listed.</span></p>
+<div class="fg"><h4><i class="ph ph-device-mobile"></i><span class="vi">App hội viên</span><span class="en">Member app</span></h4><ul class="points"><li><span class="vi">Trang chủ: gói còn bao nhiêu buổi, sắp hết hạn, lớp tuần này, lịch sắp tới</span><span class="en">Home: sessions left per package, expiring soon, this week's classes, upcoming bookings</span></li><li><span class="vi">Đặt lớp nhóm theo ngày, lịch tuần dạng poster, vào hàng chờ có thứ tự</span><span class="en">Group classes by day, a poster-style weekly schedule, a waitlist with queue position</span></li><li><span class="vi">Đặt 1:1 theo coach hoặc theo giờ trống, nhóm nhỏ 1:2 và 1:3, chờ coach xác nhận</span><span class="en">1:1 by coach or free time slot, small groups of 2 or 3, pending until the coach confirms</span></li><li><span class="vi">Đặt cùng bạn bè bằng vé của mình, xem trước số vé sẽ bị trừ</span><span class="en">Book with friends using your own tickets, with a preview of the tickets deducted</span></li><li><span class="vi">Chặn đặt khi gói hết hạn, hết buổi hoặc chưa thanh toán, kèm lý do</span><span class="en">Blocks booking when a package is expired, used up or unpaid, and says why</span></li><li><span class="vi">Check-in bằng mã QR tự đổi, lịch sử check-in (NFC, lễ tân, QR) và buổi bị trừ</span><span class="en">Check-in with a self-rotating QR code, history by method (NFC, reception, QR) and sessions deducted</span></li><li><span class="vi">Gói tập cá nhân và công ty, lịch sử mua</span><span class="en">Personal and corporate packages, purchase history</span></li><li><span class="vi">Đổi nhiều voucher cùng lúc, mỗi mã có kết quả riêng</span><span class="en">Redeem several vouchers at once, one result per code</span></li><li><span class="vi">Tặng vé: gửi, hủy, nhận qua link mời ngay cả khi chưa có tài khoản</span><span class="en">Gift tickets: send, cancel, and accept through an invite link even without an account</span></li><li><span class="vi">Giờ tự tập (open gym), tối đa một khung mỗi ngày</span><span class="en">Open gym slots, one per day</span></li><li><span class="vi">Chương trình tập, ghi từng set, kết quả buổi tập kèm ảnh, chỉ số InBody</span><span class="en">Training plans, set-by-set logging, workout results with photos, InBody metrics</span></li><li><span class="vi">Đánh giá buổi tập bằng sao, chữ và ảnh trong 7 ngày</span><span class="en">Session reviews with stars, text and photos within 7 days</span></li><li><span class="vi">Thông báo đẩy, hộp thư, tiếng Việt và tiếng Anh, yêu cầu xóa tài khoản</span><span class="en">Push notifications, inbox, Vietnamese and English, account deletion request</span></li></ul></div>
+<div class="fg"><h4><i class="ph ph-barbell"></i><span class="vi">App coach</span><span class="en">Coach app</span></h4><ul class="points"><li><span class="vi">Hôm nay: các buổi trong ngày và cổng chặn buổi đang chờ xác nhận</span><span class="en">Today: the day's sessions and a gate for sessions awaiting confirmation</span></li><li><span class="vi">Lịch tuần của hai cơ sở, khóa giờ nghỉ có kiểm tra trùng</span><span class="en">Weekly schedule for both sites, blocked time with a clash check</span></li><li><span class="vi">Xác nhận hoặc từ chối buổi 1:1 (bắt buộc lý do), hủy buổi, xin duyệt hủy</span><span class="en">Confirm or reject 1:1 sessions (reason required), cancel, request cancellation approval</span></li><li><span class="vi">Đặt lịch thay khách: lưới giờ theo sức chứa, gói và hình thức thanh toán</span><span class="en">Book on behalf of a client: capacity-aware hour grid, package and payment method</span></li><li><span class="vi">Danh sách lớp: đã check-in, hàng chờ, vắng, khách đi cùng, gói sắp hết</span><span class="en">Class roster: checked in, waitlist, absent, guests, packages running out</span></li><li><span class="vi">Ảnh bảng, ảnh lớp, ghi chú buổi; phiếu trị liệu có chữ ký và ảnh trước sau</span><span class="en">Whiteboard and class photos, session notes; treatment record with signature and before and after photos</span></li><li><span class="vi">Soạn kế hoạch, bài tập (superset, vòng), bài đánh giá thể lực, thư viện mẫu</span><span class="en">Plan, workout (supersets, rounds) and assessment builders, template library</span></li><li><span class="vi">Tiến độ từng khách, nhập kết quả lớp, kế hoạch ngày mai</span><span class="en">Per-client progress, class results, tomorrow's plan</span></li><li><span class="vi">Chỉ số kinh doanh: số buổi, doanh thu theo dịch vụ, khách mới lên hợp đồng</span><span class="en">Business metrics: shows, revenue by service, new customers converting to contracts</span></li><li><span class="vi">Chuyển qua lại giữa chế độ coach và hội viên</span><span class="en">Switch between coach and member mode</span></li></ul></div>
+<div class="fg"><h4><i class="ph ph-qr-code"></i><span class="vi">Lễ tân và check-in</span><span class="en">Reception and check-in</span></h4><ul class="points"><li><span class="vi">Quét QR của hội viên bằng camera, có đèn pin</span><span class="en">Scan the member's QR with the camera, with torch</span></li><li><span class="vi">Khoảng mười kết quả có hướng dẫn: đã trừ buổi, đã check-in, chọn gói, quá sớm, chưa đặt, chưa thanh toán, hàng chờ</span><span class="en">About ten guided outcomes: session deducted, already checked in, choose a package, too early, not booked, unpaid, waitlist</span></li><li><span class="vi">Cho vào hoặc từ chối khách trong hàng chờ</span><span class="en">Admit or decline waitlisted members</span></li><li><span class="vi">Check-in tại quầy bằng NFC và passkey (WebAuthn), mã OTP Zalo hoặc email dự phòng</span><span class="en">Desk check-in with NFC and passkey (WebAuthn), Zalo or email OTP as a fallback</span></li><li><span class="vi">Ba đường check-in cùng về một hàm trừ buổi hoặc đưa vào hàng chờ xử lý</span><span class="en">Three check-in paths converge on one function that deducts a session or queues the case</span></li><li><span class="vi">Hàng chờ check-in chưa rõ cho lễ tân quyết định, hoàn tác và hoàn buổi</span><span class="en">A queue of unclear check-ins for reception to decide, with undo and refund</span></li><li><span class="vi">Mã OTP cấp tại quầy cho số điện thoại không có Zalo</span><span class="en">Desk-issued OTP for phone numbers without Zalo</span></li></ul></div>
+<div class="fg"><h4><i class="ph ph-shield-check"></i><span class="vi">Quy tắc booking trên server</span><span class="en">Booking rules on the server</span></h4><ul class="points"><li><span class="vi">Giờ mở đặt: 4 giờ trước giờ học, lớp sáng mở từ 18:00 hôm trước, khóa danh sách sau khi lớp bắt đầu 20 phút</span><span class="en">Booking window: 4 hours before class, morning classes open at 18:00 the day before, roster locks 20 minutes after start</span></li><li><span class="vi">Hủy lớp bị chặn trong 30 phút cuối; hủy 1:1 sát giờ được đánh dấu là hủy muộn</span><span class="en">Class cancel blocked in the last 30 minutes; late 1:1 cancels are flagged</span></li><li><span class="vi">Sức chứa lớp có hàng chờ; giường, máy, massage tính theo chi nhánh và dịch vụ (quét theo khoảng thời gian, hai buổi liền nhau không bị tính trùng)</span><span class="en">Class capacity with a waitlist; beds, machines and massage per site and service (an interval sweep, so back-to-back sessions are not double counted)</span></li><li><span class="vi">Coach không bị xếp trùng giờ, khách không giữ hai buổi chồng nhau</span><span class="en">A coach is never double booked and a customer never holds two overlapping sessions</span></li><li><span class="vi">Một quy tắc kiểm gói dùng chung cho 6 cửa: app, đặt tại quầy, ghim gói, kiosk, check-in tại quầy, hiển thị gói</span><span class="en">One package rule shared by 6 entry points: app, desk booking, pinned package, kiosk, desk check-in, package display</span></li><li><span class="vi">Khóa tư vấn Postgres (advisory lock) theo chi nhánh và ngày, coach, khách, gói để không đặt trùng khi nhiều người bấm cùng lúc</span><span class="en">Postgres advisory locks per site and day, coach, customer and package, so concurrent clicks cannot double book</span></li><li><span class="vi">Bốn cửa vào dùng chung bộ kiểm tra: app, quầy, trang web công khai, bot Zalo</span><span class="en">Four entry points share the same checks: app, desk, public web page, Zalo bot</span></li><li><span class="vi">Cơ chế phạt hủy muộn (3 lần trong 30 ngày trừ 1 buổi) và các công tắc quy tắc bật tắt từ màn CRM, không cần deploy</span><span class="en">A late-cancel penalty (3 in 30 days deducts a session) and rule switches toggled from a CRM screen, no deploy needed</span></li></ul></div>
+<div class="fg"><h4><i class="ph ph-file-text"></i><span class="vi">Hợp đồng, gói, voucher</span><span class="en">Contracts, packages, vouchers</span></h4><ul class="points"><li><span class="vi">Hợp đồng: tạo, sửa, xóa mềm và khôi phục; một sale chính và tối đa 4 sale hỗ trợ</span><span class="en">Contracts: create, edit, soft delete and restore; one main sales rep and up to 4 supporting reps</span></li><li><span class="vi">Sổ thanh toán, yêu cầu thanh toán bằng mã VietQR, webhook ngân hàng ghi nhận tiền về</span><span class="en">Payment ledger, payment requests with a VietQR code, a bank webhook that records money arriving</span></li><li><span class="vi">Kích hoạt hợp đồng khi đã thanh toán đủ, có bước trả lại để bổ sung thông tin</span><span class="en">Contract activation once fully paid, with a bounce-back step for missing information</span></li><li><span class="vi">Duyệt giảm giá theo hạn mức từng kỳ và bậc CEO, duyệt chuyển gói và chuyển nhượng</span><span class="en">Discount approval with a per-period quota and a CEO tier, package change and transfer approvals</span></li><li><span class="vi">Danh mục gói, khuyến mãi, lịch sử đổi gói, điều kiện tập thử</span><span class="en">Package catalogue, promotions, change history, trial eligibility</span></li><li><span class="vi">Công ty: danh sách nhân viên, link đăng ký riêng, quỹ chung và báo cáo sử dụng</span><span class="en">Corporate: employee roster, a signup link per company, a shared fund and usage report</span></li><li><span class="vi">Voucher: chiến dịch, mã nhập tay hoặc nhập file, nhận mã bằng OTP, báo cáo chuyển đổi</span><span class="en">Vouchers: campaigns, manual or imported codes, OTP claim, conversion reports</span></li><li><span class="vi">Tặng vé: giữ tối đa 7 ngày, nhận qua điều khoản và giấy tờ lưu kín, tự trả vé khi hết hạn, có công tắc tắt khẩn</span><span class="en">Gift tickets: held up to 7 days, accepted with terms and a privately stored ID, returned automatically on expiry, with a kill switch</span></li></ul></div>
+<div class="fg"><h4><i class="ph ph-calendar-check"></i><span class="vi">Web CRM: lịch, giường, check-in</span><span class="en">Web CRM: schedule, beds, check-in</span></h4><ul class="points"><li><span class="vi">Lịch công ty: tuần của hai cơ sở, lọc theo nhóm dịch vụ, tạo lớp lặp hàng tuần, nhập lớp bằng CSV có chạy thử</span><span class="en">Company calendar: weekly view of both sites, filters by service group, weekly repeat classes, CSV class import with a dry run</span></li><li><span class="vi">Bảng giường kéo thả, gợi ý giường cho buổi đang chờ, cảnh báo trùng mềm</span><span class="en">A drag and drop bed board, bed suggestions for pending sessions, soft overlap warnings</span></li><li><span class="vi">Đặt lịch thay khách từ quầy, marketing, coach, CSKH, dùng chung module giờ đặt và sức chứa</span><span class="en">Book on behalf of customers from desk, marketing, coach and support screens, sharing one booking hours and capacity module</span></li><li><span class="vi">Màn xác nhận buổi tập: trạng thái từng khung, đổi giờ hoặc coach, hủy</span><span class="en">Confirm shows: per-slot status, reschedule or change coach, cancel</span></li><li><span class="vi">Hàng chờ lớp: cho vào, từ chối, xóa; khách đi cùng</span><span class="en">Class waitlist: admit, decline, remove; guest bookings</span></li><li><span class="vi">Check-in thủ công, hoàn tác và hoàn buổi, nhập file, xử lý check-in chờ (chọn gói hoặc tập tự do)</span><span class="en">Manual check-in, undo and refund, file import, resolving pending check-ins (choose a package or free gym)</span></li><li><span class="vi">Duyệt lịch máy CNC, đặt bồn đá có hạn mức, hàng chờ duyệt xóa buổi của coach</span><span class="en">CNC machine schedule approval, ice-bath booking with quotas, an approval queue for coach slot deletions</span></li><li><span class="vi">Khách hàng: danh sách và chi tiết, ghi chú, lịch sử check-in, hợp đồng, xóa mềm; số điện thoại bị che, chỉ xem khi nêu lý do</span><span class="en">Customers: list and detail, notes, check-in history, contracts, soft delete; phone numbers masked, revealed only with a reason</span></li><li><span class="vi">Hợp đồng: kích hoạt khi quầy xác nhận đã thu tiền, in biên lai và phiếu đăng ký dịch vụ</span><span class="en">Contracts: activation once the desk confirms cash received, printable receipts and service registration forms</span></li></ul></div>
+<div class="fg"><h4><i class="ph ph-chart-line-up"></i><span class="vi">Web CRM: báo cáo và vận hành</span><span class="en">Web CRM: reports and operations</span></h4><ul class="points"><li><span class="vi">Dashboard bán hàng 12 trang: doanh thu, khách mới, tỷ lệ đến lớp, tỷ lệ chốt, giữ chân (cohort, CLV), so sánh tháng, chế độ theo nhóm</span><span class="en">A 12-page sales dashboard: revenue, new customers, show rate, close rate, retention (cohort, CLV), month compare, team mode</span></li><li><span class="vi">Trung tâm báo cáo 29 tab: sổ bán hàng, sổ thanh toán, giảm giá, gói chưa dùng, doanh thu theo nguồn, buổi của coach, lịch lớp</span><span class="en">A reports hub with 29 tabs: sales and payment ledgers, discounts, unused packages, revenue by source, coach shows, class schedule</span></li><li><span class="vi">Xuất Excel và CSV theo quyền, tên cột theo ngôn ngữ giao diện</span><span class="en">Excel and CSV export gated by permission, following the UI language</span></li><li><span class="vi">Kiểm tra chất lượng dữ liệu và đối soát, hàng chờ đồng bộ thử lại</span><span class="en">Data quality audit, reconciliation and a retry queue for sync</span></li><li><span class="vi">Marketing: giữ chỗ từ trang landing quảng cáo có đếm ngược theo ca, gửi thông báo đẩy theo đối tượng, bảng đánh giá Google</span><span class="en">Marketing: holds from an ad landing page with a shift-based countdown, audience-targeted push broadcasts, a Google review dashboard</span></li><li><span class="vi">Đào tạo: kế hoạch, mẫu, chương trình nhiều tuần, thư viện bài tập, chữ ký điện tử của kỹ thuật viên</span><span class="en">Training: plans, templates, multi-week programs, an exercise library, technician e-signature</span></li><li><span class="vi">Công ty khách hàng: danh sách nhân viên, quỹ chung, điều chỉnh số dư, báo cáo sử dụng</span><span class="en">Corporate clients: employee roster, shared pool, balance adjustments, usage report</span></li><li><span class="vi">17 vai trò: menu theo vai trò, khóa theo chi nhánh, tài khoản chỉ xem, màn quản lý tài khoản nhân viên</span><span class="en">17 roles: role-driven menus, branch locking, view-only accounts, a staff accounts screen</span></li><li><span class="vi">Tiếng Việt và tiếng Anh, lưu theo tài khoản</span><span class="en">Vietnamese and English, saved per account</span></li></ul></div>
+<div class="fg"><h4><i class="ph ph-device-mobile-camera"></i><span class="vi">Web khách và trang công khai</span><span class="en">Customer web and public pages</span></h4><ul class="points"><li><span class="vi">Web cho điện thoại có phiên riêng, đăng nhập bằng mật khẩu hoặc OTP Zalo, đặt lại mật khẩu</span><span class="en">A phone-first web client with its own session, password or Zalo OTP sign-in, password reset</span></li><li><span class="vi">Trang chủ: buổi sắp tới, giờ tự tập, poster lớp trong tuần</span><span class="en">Home: upcoming sessions, open gym, the weekly class poster</span></li><li><span class="vi">Đặt lớp nhóm lọc theo gói, cơ sở, ngày; đặt 1:1 chọn coach theo lịch trống; hủy kèm cảnh báo hủy muộn</span><span class="en">Group classes filtered by package, site and day; 1:1 with a coach picker and availability; cancel with a late-cancel warning</span></li><li><span class="vi">Check-in theo ngày, tuần, tháng và mã QR dự phòng</span><span class="en">Check-in by day, week and month, plus a backup QR code</span></li><li><span class="vi">Chương trình tập: ghi từng set, mô tả bài tập, chấm sao khi xong</span><span class="en">Training: per-set logging, exercise descriptions, a star rating on completion</span></li><li><span class="vi">Hồ sơ: gói và hạn dùng, lịch sử đặt lịch và check-in, thông báo, tài liệu</span><span class="en">Profile: packages and expiry, booking and check-in history, notifications, documents</span></li><li><span class="vi">Tặng vé 3 bước, nhận vé có điều khoản và giấy tờ; đổi voucher; xóa tài khoản</span><span class="en">Gift tickets in 3 steps, receiving with terms and ID; voucher redeem; account deletion</span></li><li><span class="vi">Trang ưu đãi công khai: OTP, chọn lịch, đặt massage, đánh giá</span><span class="en">Public offer pages: OTP, scheduling, a massage booking, a review</span></li><li><span class="vi">Trang check-in tại quầy: chạm NFC, Face ID hoặc vân tay (WebAuthn), OTP Zalo dự phòng, service worker lưu đệm</span><span class="en">Desk check-in page: NFC tap, Face ID or fingerprint (WebAuthn), Zalo OTP fallback, a service worker cache</span></li></ul></div>
+<div class="fg"><h4><i class="ph ph-gear-six"></i><span class="vi">Nền tảng, bảo mật, vận hành</span><span class="en">Platform, security, operations</span></h4><ul class="points"><li><span class="vi">Firebase Auth, phân quyền theo vai trò và chi nhánh ở middleware, token nhân viên có cổng thu hồi</span><span class="en">Firebase Auth, role and branch access control in middleware, a revocation gate for staff tokens</span></li><li><span class="vi">Số điện thoại và CCCD bị che trong mọi phản hồi API theo vai trò; ngoại lệ có ghi log, chặn ghi lại giá trị đã che</span><span class="en">Phone and ID numbers masked in every API response by role; exceptions are logged and masked values are rejected on writes</span></li><li><span class="vi">Thông báo đẩy FCM cho khách và nhân viên: nhắc buổi, nhắc đánh giá, nhắc kết quả, nội dung theo ngôn ngữ</span><span class="en">FCM push for customers and staff: session, review and result reminders, localised text</span></li><li><span class="vi">OTP qua Zalo ZNS và email, bot đặt lịch Zalo có chữ ký HMAC</span><span class="en">OTP over Zalo ZNS and email, a Zalo booking bot with HMAC signatures</span></li><li><span class="vi">14 job Cloud Scheduler chạy lặp lại an toàn: nhắc buổi, hết hạn giữ chỗ, hết hạn vé tặng, tự kích hoạt gói quá hạn, đối soát lịch</span><span class="en">14 idempotent Cloud Scheduler jobs: reminders, hold expiry, gift expiry, overdue package activation, schedule reconcile</span></li><li><span class="vi">Log JSON có ngữ cảnh và che khóa nhạy cảm, bảng audit, mã request trong lỗi 5xx</span><span class="en">Structured JSON logs with context and key redaction, audit tables, a request id in 5xx errors</span></li><li><span class="vi">Google Cloud (Cloud Run, Cloud SQL, Secret Manager, Cloud Scheduler), staging và production tách project, deploy kiểm tra migration trước; CI/CD bằng GitHub Actions; ngoài ra tự dựng VPS (xem phần DevOps)</span><span class="en">Google Cloud (Cloud Run, Cloud SQL, Secret Manager, Cloud Scheduler), separate staging and production projects, deploys verify migrations first; CI/CD with GitHub Actions; plus self-built VPS setups (see DevOps)</span></li><li><span class="vi">Hot Updater: cập nhật OTA, cổng bắt cập nhật bản store, tự quay về bản tốt gần nhất</span><span class="en">Hot Updater: OTA updates, a forced store-update gate, rollback to the last good bundle</span></li><li><span class="vi">Axios làm mới token một lần, X-Request-Id để lần vết, đồng bộ ngôn ngữ theo tài khoản, kiểm thử vi và en song song</span><span class="en">A single-flight token refresh, an X-Request-Id for tracing, per-account language sync, vi and en parity tests</span></li></ul></div>
         </div>
       </article>
-      <article class="card sm reveal">
-        <div class="head">
-          <div><h3><span class="vi">App lịch trình du lịch</span><span class="en">Travel itinerary app</span></h3><p class="kicker">CFC Technology · iOS · Android</p></div>
-        </div>
-        <p><span class="vi">Lập lịch trình cho các vùng du lịch ở Nhật: lịch theo ngày, sự kiện kéo thả, đồng bộ lịch điện thoại, tuyến đường bằng ô tô hoặc phương tiện công cộng. Một codebase tạo app riêng cho từng vùng. Giao diện tiếng Nhật và tiếng Việt.</span><span class="en">An itinerary planner for tourist areas in Japan: a day schedule, drag and drop events, phone calendar sync, routes by car or public transport. One codebase builds a separate app for each area. Japanese and Vietnamese interface.</span></p>
-        <ul class="chips-row"><li class="tag">React Native</li><li class="tag">Maps</li><li class="tag">FCM</li></ul>
+
+      <article class="panel big preveal" data-tilt style="--c:#aa03ce;--icon:url(assets/icons/iaarena.png);--i:0">
+        <div class="p-top"><img class="app-icon" src="assets/icons/iaarena.png" width="108" height="108" alt="IA Arena app icon"><div class="platform">iOS, Android, Web</div></div>
+        <h3>IA Arena</h3>
+        <p class="desc"><span class="vi">Kết nối cá nhân, chuyên gia và doanh nghiệp quanh AI. Hồ sơ mentor, yêu cầu buổi tư vấn, lịch đề xuất khung giờ, hội thoại realtime, thanh toán Stripe và Stripe Connect.</span><span class="en">Connects individuals, experts and companies around AI. Mentor profiles, session requests, a calendar with slot proposals, realtime conversations, Stripe and Stripe Connect payments.</span></p>
+        <div class="foot"><div class="chips"><span class="chip">React Native</span><span class="chip">React</span><span class="chip">Stripe</span><span class="chip">Pusher</span></div>
+          <div class="btns"><a class="btn ghost sm" href="https://iaarena.fr" target="_blank" rel="noopener"><i class="ph-fill ph-arrow-up-right"></i>iaarena.fr</a></div></div>
+      </article>
+
+      <article class="panel big preveal" data-tilt style="--c:#b5d07f;--icon:url(assets/icons/filgood.png);--i:1">
+        <div class="p-top"><img class="app-icon" src="assets/icons/filgood.png" width="108" height="108" alt="Filgood app icon"><div class="platform">iOS, Android</div></div>
+        <h3>Filgood</h3>
+        <p class="desc"><span class="vi">Chợ mua bán len sợi, tiếng Anh và tiếng Pháp. Đơn hàng có dòng thời gian trạng thái cho người mua và người bán, thanh toán Stripe, tranh chấp có ảnh, chat realtime.</span><span class="en">A marketplace for yarn, in English and French. Orders with a status timeline for buyer and seller, Stripe payments, disputes with photos, realtime chat.</span></p>
+        <div class="foot"><div class="chips"><span class="chip">React Native</span><span class="chip">Stripe</span><span class="chip">Pusher</span></div>
+          <div class="btns"><a class="btn ghost sm" href="https://apps.apple.com/fr/app/filgood/id6763187623" target="_blank" rel="noopener"><i class="ph-fill ph-apple-logo"></i>App Store</a><a class="btn ghost sm" href="https://play.google.com/store/apps/details?id=com.filgood" target="_blank" rel="noopener"><i class="ph-fill ph-google-play-logo"></i>Google Play</a></div></div>
+      </article>
+
+      <article class="panel big noicon wide-md preveal" data-tilt style="--c:#0b7a53;--i:2">
+        <div class="p-top"><div class="app-icon glyph" aria-hidden="true"><i class="ph ph-map-trifold"></i></div><div class="platform">iOS, Android</div></div>
+        <h3><span class="vi">App lịch trình du lịch</span><span class="en">Travel itinerary app</span></h3>
+        <p class="org">CFC Technology</p>
+        <p class="desc"><span class="vi">Lập lịch trình cho các vùng du lịch ở Nhật: lịch theo ngày, sự kiện kéo thả, đồng bộ lịch điện thoại, tuyến đường bằng ô tô hoặc phương tiện công cộng. Một codebase tạo app riêng cho từng vùng. Giao diện tiếng Nhật và tiếng Việt.</span><span class="en">An itinerary planner for tourist areas in Japan: a day schedule, drag and drop events, phone calendar sync, routes by car or public transport. One codebase builds a separate app for each area. Japanese and Vietnamese interface.</span></p>
+        <div class="foot"><div class="chips"><span class="chip">React Native</span><span class="chip">Maps</span><span class="chip">FCM</span></div></div>
+      </article>
+
+      <article class="panel sm preveal" data-tilt style="--c:#43aef8;--icon:url(assets/icons/visto.png);--i:0">
+        <div class="p-top"><img class="app-icon" src="assets/icons/visto.png" width="108" height="108" alt="Visto app icon"><div class="platform">iOS, Android</div></div>
+        <h3>Visto</h3>
+        <p class="desc"><span class="vi">Mạng xã hội theo vị trí: bảng tin, story, album, chat và video ngắn. Tiếng Anh và tiếng Pháp.</span><span class="en">A location-based social app: feed, stories, albums, chat and short videos. English and French.</span></p>
+        <div class="foot"><div class="chips"><span class="chip">React Native</span><span class="chip">Pusher</span><span class="chip">FFmpeg</span></div>
+          <div class="btns"><a class="btn ghost sm" href="https://apps.apple.com/fr/app/visto/id6762424061" target="_blank" rel="noopener"><i class="ph-fill ph-apple-logo"></i>App Store</a><a class="btn ghost sm" href="https://play.google.com/store/apps/details?id=com.visto.fr" target="_blank" rel="noopener"><i class="ph-fill ph-google-play-logo"></i>Google Play</a></div></div>
+      </article>
+
+      <article class="panel sm preveal" data-tilt style="--c:#dd5601;--icon:url(assets/icons/pace.png);--i:1">
+        <div class="p-top"><img class="app-icon" src="assets/icons/pace.png" width="108" height="108" alt="Pace Training app icon"><div class="platform">iOS, Android</div></div>
+        <h3>Pace Training</h3>
+        <p class="desc"><span class="vi">Ứng dụng huấn luyện thể hình: chương trình tập, theo dõi buổi tập và chạy bộ, chế độ huấn luyện viên, thử thách cộng đồng.</span><span class="en">A fitness coaching app: training programs, workout and run tracking, a coach mode, community challenges.</span></p>
+        <div class="foot"><div class="chips"><span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">FastAPI</span><span class="chip">Supabase</span></div>
+          <div class="btns"><a class="btn ghost sm" href="https://apps.apple.com/app/id6753975461" target="_blank" rel="noopener"><i class="ph-fill ph-apple-logo"></i>App Store</a><a class="btn ghost sm" href="https://play.google.com/store/apps/details?id=app.pace.training" target="_blank" rel="noopener"><i class="ph-fill ph-google-play-logo"></i>Google Play</a></div></div>
+      </article>
+
+      <article class="panel sm preveal" data-tilt style="--c:#f06e41;--icon:url(assets/icons/mobileland.png);--i:2">
+        <div class="p-top"><img class="app-icon" src="assets/icons/mobileland.png" width="108" height="108" alt="Mobile Land app icon"><div class="platform">iOS, Android</div></div>
+        <h3>Mobile Land</h3>
+        <p class="desc"><span class="vi">Bản đồ quy hoạch và bất động sản Việt Nam: lớp quy hoạch, giá đất, đăng tin kèm ảnh, video và chat AI tra cứu thửa đất.</span><span class="en">A planning and real estate map for Vietnam: planning layers, land prices, listings with photos and video, and an AI chat for parcel lookup.</span></p>
+        <div class="foot"><div class="chips"><span class="chip">React Native</span><span class="chip">Mapbox</span><span class="chip">MobX</span></div>
+          <div class="btns"><a class="btn ghost sm" href="https://apps.apple.com/app/id6743050577" target="_blank" rel="noopener"><i class="ph-fill ph-apple-logo"></i>App Store</a><a class="btn ghost sm" href="https://play.google.com/store/apps/details?id=com.mobile_land" target="_blank" rel="noopener"><i class="ph-fill ph-google-play-logo"></i>Google Play</a></div></div>
+      </article>
+
+      <article class="panel sm preveal" data-tilt style="--c:#2f78ee;--icon:url(assets/icons/biver.png);--i:3">
+        <div class="p-top"><img class="app-icon" src="assets/icons/biver.png" width="108" height="108" alt="Biver app icon"><div class="platform">iOS, Android</div></div>
+        <h3>Biver</h3>
+        <p class="desc"><span class="vi">Ứng dụng gọi thợ sửa chữa nhà: khách đăng việc, thợ nhận việc, chat trực tiếp. Mình làm phần chat và các màn quản lý công việc.</span><span class="en">A home repair app: customers post jobs, technicians accept them, live chat. I built the chat and the job management screens.</span></p>
+        <div class="foot"><div class="chips"><span class="chip">React Native</span><span class="chip">Chat</span></div>
+          <div class="btns"><a class="btn ghost sm" href="https://apps.apple.com/vn/app/id6749237039" target="_blank" rel="noopener"><i class="ph-fill ph-apple-logo"></i>App Store</a><a class="btn ghost sm" href="https://play.google.com/store/apps/details?id=com.biver.client.app" target="_blank" rel="noopener"><i class="ph-fill ph-google-play-logo"></i>Google Play</a></div></div>
       </article>
     </div>
-  </div>
-</section>
-
-<!-- ----- rules ----- -->
-<section class="sec" id="rules">
-  <div class="wrap">
-    <p class="eyebrow"><span class="vi">Từ ActiveFox</span><span class="en">From ActiveFox</span></p>
-    <h2 class="h2 reveal"><span class="vi">Quy tắc booking chạy trên server</span><span class="en">Booking rules enforced on the server</span></h2>
-    <p class="lead reveal">
-      <span class="vi">Màn hình chỉ phản chiếu quy tắc. Nếu chỉ chặn ở giao diện, ai gọi thẳng API vẫn đặt được. Các quy tắc dưới đây có thật trong hệ thống.</span>
-      <span class="en">The screen only mirrors the rules. If you block only in the UI, anyone calling the API directly can still book. These rules exist in the real system.</span>
-    </p>
-    <div class="rules">
-      <div class="rule reveal"><h3><span class="vi">Giờ mở đặt</span><span class="en">Booking window</span></h3><p><span class="vi">Lớp chỉ mở đặt trước giờ bắt đầu vài giờ, và ngừng nhận sau khi lớp bắt đầu một lúc.</span><span class="en">A class opens a few hours before it starts and stops taking bookings shortly after it begins.</span></p></div>
-      <div class="rule reveal"><h3><span class="vi">Hạn hủy</span><span class="en">Cancellation</span></h3><p><span class="vi">Hội viên hủy được đến 30 phút trước giờ. Hủy muộn nhiều lần được ghi nhận.</span><span class="en">Members can cancel until 30 minutes before. Repeated late cancellations are counted.</span></p></div>
-      <div class="rule reveal"><h3><span class="vi">Sức chứa</span><span class="en">Capacity</span></h3><p><span class="vi">Lớp, giường và máy đều có trần số chỗ. Hết chỗ thì API từ chối, kể cả khi gọi thẳng.</span><span class="en">Classes, beds and machines all have a seat limit. When full, the API refuses, even when called directly.</span></p></div>
-      <div class="rule reveal"><h3><span class="vi">Không trùng giờ</span><span class="en">No overlaps</span></h3><p><span class="vi">Một coach hoặc một hội viên không bị xếp hai buổi chồng giờ.</span><span class="en">A coach or a member is never booked into two overlapping sessions.</span></p></div>
-      <div class="rule reveal"><h3><span class="vi">Gói còn buổi</span><span class="en">Package with sessions left</span></h3><p><span class="vi">Đặt lịch cần gói còn buổi và hợp đồng đã thanh toán đủ.</span><span class="en">Booking needs a package with sessions left and a fully paid contract.</span></p></div>
-      <div class="rule reveal"><h3><span class="vi">Phân quyền</span><span class="en">Access control</span></h3><p><span class="vi">Mỗi API kiểm đăng nhập và vai trò. Số điện thoại và CCCD của khách bị che ngay ở API với đa số vai trò nhân viên.</span><span class="en">Each API checks sign-in and role. Customer phone and ID numbers are masked in the API itself for most staff roles.</span></p></div>
+    <div class="nda reveal" style="--i:0">
+      <div class="ic"><i class="ph ph-stack"></i></div>
+      <div><b><span class="vi">Ngoài ra</span><span class="en">Also</span></b>
+      <p><span class="vi">Partielo (soạn đề PDF và tạo bài tập có AI), Happivents (chia sẻ ảnh và video), một ứng dụng chạy bộ và một ứng dụng điểm đến du lịch.</span><span class="en">Partielo (an AI-powered PDF sheet editor and exercise generator), Happivents (image and video sharing), a running app and a tourist destination app.</span></p></div>
     </div>
   </div>
 </section>
 
-<!-- ----- payments ----- -->
-<section class="sec" id="payments">
+<!-- ================= BOOKING RULES ================= -->
+<section class="pad" id="rules">
   <div class="wrap">
-    <p class="eyebrow"><span class="vi">Thanh toán</span><span class="en">Payments</span></p>
-    <h2 class="h2 reveal"><span class="vi">Luồng thanh toán mình sẽ dùng cho VNPay, MoMo, ZaloPay</span><span class="en">The payment flow I would use for VNPay, MoMo, ZaloPay</span></h2>
-    <p class="lead reveal">
-      <span class="vi">Đã làm: Stripe (thẻ, Stripe Connect) và mua trong ứng dụng. Ba cổng của Việt Nam theo cùng một mô hình. Mình chưa tích hợp ba cổng này trong dự án thật, đây là cách mình sẽ làm.</span>
-      <span class="en">Done: Stripe (cards, Stripe Connect) and in-app purchases. The three Vietnamese gateways follow the same model. I have not integrated these three in a real project yet; this is how I would do it.</span>
-    </p>
-    <ol class="flow">
-      <li class="reveal"><b><span class="vi">Tạo đơn</span><span class="en">Create order</span></b><span><span class="vi">Server tính tiền, lưu đơn ở trạng thái chờ.</span><span class="en">The server computes the amount and stores the order as pending.</span></span></li>
-      <li class="reveal"><b><span class="vi">Sang cổng</span><span class="en">Go to gateway</span></b><span><span class="vi">Trả link thanh toán cho app hoặc web.</span><span class="en">Return the payment link to the app or web.</span></span></li>
-      <li class="reveal"><b><span class="vi">Nhận IPN</span><span class="en">Receive IPN</span></b><span><span class="vi">Kiểm chữ ký, đúng số tiền, bỏ qua lần gọi lặp theo mã giao dịch.</span><span class="en">Verify the signature and the amount, ignore repeated calls by transaction id.</span></span></li>
-      <li class="reveal"><b><span class="vi">Đã thanh toán</span><span class="en">Paid</span></b><span><span class="vi">Chỉ khi tiền về mới đổi trạng thái và dùng mã giảm giá.</span><span class="en">Only when money arrives: change the status and consume the voucher.</span></span></li>
-      <li class="reveal"><b><span class="vi">Kích hoạt</span><span class="en">Fulfil</span></b><span><span class="vi">Tạo gói hoặc đặt chỗ, ghi lỗi để xử lý lại nếu thất bại.</span><span class="en">Create the package or booking; record failures so they can be retried.</span></span></li>
-    </ol>
+    <h2 class="title split"><span class="vi">Quy tắc booking chạy trên server.</span><span class="en">Booking rules enforced on the server.</span></h2>
+    <p class="lead reveal" style="--i:1"><span class="vi">Màn hình chỉ phản chiếu quy tắc. Nếu chỉ chặn ở giao diện, ai gọi thẳng API vẫn đặt được. Các quy tắc dưới đây có thật trong ActiveFox.</span><span class="en">The screen only mirrors the rules. If you block only in the UI, anyone calling the API directly can still book. These rules exist in the real ActiveFox system.</span></p>
+    <div class="caps">
+      <article class="cp c1 reveal" data-tilt style="--i:0"><div class="ic"><i class="ph ph-clock"></i></div><i class="ph ph-clock wm" aria-hidden="true"></i>
+        <h3><span class="vi">Giờ mở đặt</span><span class="en">Booking window</span></h3>
+        <p><span class="vi">Lớp mở đặt 4 giờ trước giờ học (lớp sáng mở từ 18:00 hôm trước) và khóa danh sách 20 phút sau khi lớp bắt đầu.</span><span class="en">A class opens 4 hours before it starts (morning classes open at 18:00 the day before) and the roster locks 20 minutes after it begins.</span></p></article>
+      <article class="cp c2 reveal" data-tilt style="--i:1"><div class="ic"><i class="ph ph-calendar-x"></i></div><i class="ph ph-calendar-x wm" aria-hidden="true"></i>
+        <h3><span class="vi">Hạn hủy</span><span class="en">Cancellation</span></h3>
+        <p><span class="vi">Hủy lớp bị chặn trong 30 phút cuối, hủy 1:1 sát giờ bị đánh dấu muộn. Có cơ chế phạt hủy muộn, bật tắt từ màn CRM.</span><span class="en">Class cancels are blocked in the last 30 minutes and late 1:1 cancels are flagged. A late-cancel penalty exists, toggled from a CRM screen.</span></p></article>
+      <article class="cp c3 reveal" data-tilt style="--i:2"><div class="ic"><i class="ph ph-users-three"></i></div><i class="ph ph-users-three wm" aria-hidden="true"></i>
+        <h3><span class="vi">Sức chứa</span><span class="en">Capacity</span></h3>
+        <p><span class="vi">Lớp, giường và máy đều có trần số chỗ, tính theo khoảng thời gian chồng nhau. Hết chỗ thì API từ chối, kể cả khi gọi thẳng.</span><span class="en">Classes, beds and machines all have a seat limit, computed over overlapping time intervals. When full, the API refuses, even when called directly.</span></p></article>
+      <article class="cp c4 reveal" data-tilt style="--i:0"><div class="ic"><i class="ph ph-intersect"></i></div><i class="ph ph-intersect wm" aria-hidden="true"></i>
+        <h3><span class="vi">Không trùng giờ</span><span class="en">No overlaps</span></h3>
+        <p><span class="vi">Một coach hoặc một hội viên không bị xếp hai buổi chồng giờ.</span><span class="en">A coach or a member is never booked into two overlapping sessions.</span></p></article>
+      <article class="cp c5 reveal" data-tilt style="--i:1"><div class="ic"><i class="ph ph-ticket"></i></div><i class="ph ph-ticket wm" aria-hidden="true"></i>
+        <h3><span class="vi">Gói còn buổi</span><span class="en">Package with sessions left</span></h3>
+        <p><span class="vi">Đặt lịch cần gói còn buổi và hợp đồng đã thanh toán đủ.</span><span class="en">Booking needs a package with sessions left and a fully paid contract.</span></p></article>
+      <article class="cp c6 reveal" data-tilt style="--i:2"><div class="ic"><i class="ph ph-shield-check"></i></div><i class="ph ph-shield-check wm" aria-hidden="true"></i>
+        <h3><span class="vi">Phân quyền</span><span class="en">Access control</span></h3>
+        <p><span class="vi">Mỗi API kiểm đăng nhập và vai trò. Số điện thoại và CCCD của khách bị che ngay trong phản hồi API với mọi vai trò trừ cấp trưởng.</span><span class="en">Each API checks sign-in and role. Customer phone and ID numbers are masked in the API response for every role except the head roles.</span></p></article>
+    </div>
   </div>
 </section>
 
-<!-- ----- claude code ----- -->
-<section class="sec" id="claude">
+<!-- ================= CLAUDE CODE ================= -->
+<section class="pad nt" id="claude">
   <div class="wrap">
-    <p class="eyebrow">Claude Code</p>
-    <h2 class="h2 reveal"><span class="vi">Cách mình làm việc với Claude Code</span><span class="en">How I work with Claude Code</span></h2>
-    <p class="lead reveal">
-      <span class="vi">AI viết nhanh, mình chịu trách nhiệm về chất lượng. Quy trình dưới đây là cách làm trong workspace ActiveFox (API, CRM, app).</span>
-      <span class="en">AI writes fast, I am responsible for quality. This is the process used in the ActiveFox workspace (API, CRM, app).</span>
-    </p>
-    <div class="cc">
-      <ol class="steps">
-        <li class="reveal"><div><b><span class="vi">Thiết kế trước</span><span class="en">Design first</span></b><span><span class="vi">Vẽ màn hình trên Figma và duyệt xong mới code. Claude Code đọc thiết kế qua Figma MCP.</span><span class="en">Screens are drawn in Figma and approved before coding. Claude Code reads the design through the Figma MCP.</span></span></div></li>
-        <li class="reveal"><div><b><span class="vi">Dữ liệu và API</span><span class="en">Data and API</span></b><span><span class="vi">Migration PostgreSQL và endpoint làm trước, dữ liệu đi từ API, không mock.</span><span class="en">PostgreSQL migrations and endpoints come first; data comes from the API, no mocks.</span></span></div></li>
-        <li class="reveal"><div><b><span class="vi">Code kèm test</span><span class="en">Code with tests</span></b><span><span class="vi">Viết test cùng lúc (Vitest, Jest). Một thay đổi thường chạm cả API, CRM và app, nên dò theo tên trường ở cả ba.</span><span class="en">Tests are written alongside (Vitest, Jest). One change often touches the API, CRM and app, so fields are traced across all three.</span></span></div></li>
-        <li class="reveal"><div><b><span class="vi">Agent review</span><span class="en">Agent review</span></b><span><span class="vi">Subagent bảo mật, cơ sở dữ liệu, code và bắt lỗi nuốt im lặng đọc lại thay đổi trước khi merge.</span><span class="en">Security, database, code and silent-failure subagents read the change before it is merged.</span></span></div></li>
-        <li class="reveal"><div><b><span class="vi">Chạy thật trên staging</span><span class="en">Run for real on staging</span></b><span><span class="vi">Playwright mở Chrome thật trên staging. Production chỉ đọc khi test, deploy làm tay.</span><span class="en">Playwright drives a real Chrome on staging. Production is read-only while testing, and deploys are done by hand.</span></span></div></li>
-      </ol>
-      <pre class="tree reveal" aria-label="Claude Code setup"><b>AGENTS.md</b>          <i>luật chung / shared rules</i>
-<b>CLAUDE.md</b>          <i>luật từng repo / per repo</i>
+    <div class="tech-block">
+      <h2 class="title split">Claude Code</h2>
+      <p class="lead reveal" style="--i:1"><span class="vi">AI viết nhanh, mình chịu trách nhiệm về chất lượng. Quy trình dưới đây là cách làm trong workspace ActiveFox (API, CRM, app).</span><span class="en">AI writes fast, I am responsible for quality. This is the process used in the ActiveFox workspace (API, CRM, app).</span></p>
+      <div class="stack">
+        <div class="acc reveal" style="--i:1">
+          <div class="acc-item open">
+            <button class="acc-head" type="button" aria-expanded="true"><span class="mono-ic">1</span><span class="acc-title"><b><span class="vi">Thiết kế trước</span><span class="en">Design first</span></b></span><span class="acc-plus"><i class="ph ph-caret-down"></i></span></button>
+            <div class="acc-body"><div><div class="acc-inner"><p class="acc-answer"><span class="vi">Vẽ màn hình trên Figma và duyệt xong mới code. Claude Code đọc thiết kế qua Figma MCP.</span><span class="en">Screens are drawn in Figma and approved before coding. Claude Code reads the design through the Figma MCP.</span></p></div></div></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-head" type="button" aria-expanded="false"><span class="mono-ic">2</span><span class="acc-title"><b><span class="vi">Dữ liệu và API</span><span class="en">Data and API</span></b></span><span class="acc-plus"><i class="ph ph-caret-down"></i></span></button>
+            <div class="acc-body"><div><div class="acc-inner"><p class="acc-answer"><span class="vi">Migration PostgreSQL và endpoint làm trước, dữ liệu đi từ API, không mock.</span><span class="en">PostgreSQL migrations and endpoints come first; data comes from the API, no mocks.</span></p></div></div></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-head" type="button" aria-expanded="false"><span class="mono-ic">3</span><span class="acc-title"><b><span class="vi">Code kèm test</span><span class="en">Code with tests</span></b></span><span class="acc-plus"><i class="ph ph-caret-down"></i></span></button>
+            <div class="acc-body"><div><div class="acc-inner"><p class="acc-answer"><span class="vi">Viết test cùng lúc (Vitest, Jest). Một thay đổi thường chạm cả API, CRM và app, nên dò theo tên trường ở cả ba.</span><span class="en">Tests are written alongside (Vitest, Jest). One change often touches the API, CRM and app, so fields are traced across all three.</span></p></div></div></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-head" type="button" aria-expanded="false"><span class="mono-ic">4</span><span class="acc-title"><b><span class="vi">Agent review</span><span class="en">Agent review</span></b></span><span class="acc-plus"><i class="ph ph-caret-down"></i></span></button>
+            <div class="acc-body"><div><div class="acc-inner"><p class="acc-answer"><span class="vi">Subagent bảo mật, cơ sở dữ liệu, code và bắt lỗi nuốt im lặng đọc lại thay đổi trước khi merge.</span><span class="en">Security, database, code and silent-failure subagents read the change before it is merged.</span></p></div></div></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-head" type="button" aria-expanded="false"><span class="mono-ic">5</span><span class="acc-title"><b><span class="vi">Chạy thật trên staging</span><span class="en">Run for real on staging</span></b></span><span class="acc-plus"><i class="ph ph-caret-down"></i></span></button>
+            <div class="acc-body"><div><div class="acc-inner"><p class="acc-answer"><span class="vi">Playwright mở Chrome thật trên staging. Production chỉ đọc khi test, deploy làm tay.</span><span class="en">Playwright drives a real Chrome on staging. Production is read-only while testing, and deploys are done by hand.</span></p></div></div></div>
+          </div>
+        </div>
+        <pre class="tree reveal" style="--i:2" aria-label="Claude Code setup"><b>AGENTS.md</b>          <i><span class="vi">luật chung</span><span class="en">shared rules</span></i>
+<b>CLAUDE.md</b>          <i><span class="vi">luật từng repo</span><span class="en">per repo</span></i>
 <b>.mcp.json</b>          <i>Figma MCP</i>
 <b>.claude/</b>
-  rules/           <i>luật chi tiết / detailed rules</i>
+  rules/           <i><span class="vi">luật chi tiết</span><span class="en">detailed rules</span></i>
   skills/
     tdd-workflow
     api-design
@@ -429,441 +806,242 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: .9rem; text-align
     database-reviewer
     code-reviewer
     silent-failure-hunter</pre>
-    </div>
-  </div>
-</section>
-
-<!-- ----- more projects ----- -->
-<section class="sec" id="more">
-  <div class="wrap">
-    <p class="eyebrow"><span class="vi">Thêm dự án</span><span class="en">More work</span></p>
-    <h2 class="h2 reveal"><span class="vi">Các ứng dụng và website khác</span><span class="en">Other apps and websites</span></h2>
-
-    <h3 class="sub-h"><span class="vi">Ứng dụng</span><span class="en">Apps</span></h3>
-    <div class="grid4">
-      <article class="card sm reveal">
-        <div class="head"><img class="icon" src="assets/icons/visto.png" width="56" height="56" alt="Icon Visto" loading="lazy"><div><h3>Visto</h3><p class="kicker">iOS · Android</p></div></div>
-        <p><span class="vi">Mạng xã hội theo vị trí: bảng tin, story, album, chat và video ngắn. Tiếng Anh và tiếng Pháp.</span><span class="en">A location-based social app: feed, stories, albums, chat and short videos. English and French.</span></p>
-        <ul class="chips-row"><li class="tag">React Native</li><li class="tag">Pusher</li><li class="tag">FFmpeg</li></ul>
-        <div class="links"><a class="link" href="https://apps.apple.com/fr/app/visto/id6762424061" target="_blank" rel="noopener">App Store →</a><a class="link" href="https://play.google.com/store/apps/details?id=com.visto.fr" target="_blank" rel="noopener">Google Play →</a></div>
-      </article>
-      <article class="card sm reveal">
-        <div class="head"><img class="icon" src="assets/icons/pace.png" width="56" height="56" alt="Icon Pace Training" loading="lazy"><div><h3>Pace Training</h3><p class="kicker">iOS · Android</p></div></div>
-        <p><span class="vi">Ứng dụng huấn luyện thể hình: chương trình tập, theo dõi buổi tập và chạy bộ, chế độ huấn luyện viên, thử thách cộng đồng.</span><span class="en">A fitness coaching app: training programs, workout and run tracking, a coach mode, community challenges.</span></p>
-        <ul class="chips-row"><li class="tag">React Native</li><li class="tag">Expo</li><li class="tag">FastAPI</li><li class="tag">Supabase</li></ul>
-        <div class="links"><a class="link" href="https://apps.apple.com/app/id6753975461" target="_blank" rel="noopener">App Store →</a><a class="link" href="https://play.google.com/store/apps/details?id=app.pace.training" target="_blank" rel="noopener">Google Play →</a></div>
-      </article>
-      <article class="card sm reveal">
-        <div class="head"><img class="icon" src="assets/icons/mobileland.png" width="56" height="56" alt="Icon Mobile Land" loading="lazy"><div><h3>Mobile Land</h3><p class="kicker">iOS · Android</p></div></div>
-        <p><span class="vi">Bản đồ quy hoạch và bất động sản Việt Nam: lớp quy hoạch, giá đất, đăng tin kèm ảnh, video và chat AI tra cứu thửa đất.</span><span class="en">A planning and real estate map for Vietnam: planning layers, land prices, listings with photos and video, and an AI chat for parcel lookup.</span></p>
-        <ul class="chips-row"><li class="tag">React Native</li><li class="tag">Mapbox</li><li class="tag">MobX</li></ul>
-        <div class="links"><a class="link" href="https://apps.apple.com/app/id6743050577" target="_blank" rel="noopener">App Store →</a><a class="link" href="https://play.google.com/store/apps/details?id=com.mobile_land" target="_blank" rel="noopener">Google Play →</a></div>
-      </article>
-      <article class="card sm reveal">
-        <div class="head"><img class="icon" src="assets/icons/biver.png" width="56" height="56" alt="Icon Biver" loading="lazy"><div><h3>Biver</h3><p class="kicker">iOS · Android</p></div></div>
-        <p><span class="vi">Ứng dụng gọi thợ sửa chữa nhà: khách đăng việc, thợ nhận việc, chat trực tiếp. Mình làm phần chat và các màn quản lý công việc.</span><span class="en">A home repair app: customers post jobs, technicians accept them, live chat. I built the chat and the job management screens.</span></p>
-        <ul class="chips-row"><li class="tag">React Native</li><li class="tag">Chat</li></ul>
-        <div class="links"><a class="link" href="https://apps.apple.com/vn/app/id6749237039" target="_blank" rel="noopener">App Store →</a><a class="link" href="https://play.google.com/store/apps/details?id=com.biver.client.app" target="_blank" rel="noopener">Google Play →</a></div>
-      </article>
-    </div>
-    <p class="more-line"><span class="vi">Ngoài ra: Partielo (soạn đề PDF và tạo bài tập có AI), Happivents (chia sẻ ảnh và video), một ứng dụng chạy bộ và một ứng dụng điểm đến du lịch.</span><span class="en">Also: Partielo (an AI-powered PDF sheet editor and exercise generator), Happivents (image and video sharing), a running app and a tourist destination app.</span></p>
-
-    <h3 class="sub-h"><span class="vi">Website và web app</span><span class="en">Websites and web apps</span></h3>
-    <div class="grid3">
-      <article class="card site reveal">
-        <img class="shot contain" src="assets/sites/metaforma-sq.jpg" width="1000" height="1100" alt="Trang chủ Metaforma" loading="lazy">
-        <div class="body"><h3>Metaforma</h3>
-          <p><span class="vi">Nền tảng AI dựng sẵn cả doanh nghiệp online trong vài phút: website, phễu bán hàng, email, webinar, cộng đồng và đặt lịch hẹn. Giao diện tiếng Pháp.</span><span class="en">An AI platform that builds a whole online business in minutes: website, sales funnel, email, webinars, community and appointment booking. French interface.</span></p>
-          <ul class="chips-row"><li class="tag">AI SaaS</li><li class="tag">React</li><li class="tag">Nx</li></ul>
-          <div class="links"><a class="link" href="https://metaforma.io" target="_blank" rel="noopener">metaforma.io →</a></div></div>
-      </article>
-      <article class="card site reveal">
-        <img class="shot" src="assets/sites/activefox-hero.jpg" width="1440" height="900" alt="Trang chủ website Active Fox" loading="lazy">
-        <div class="body"><h3>Active Fox</h3>
-          <p><span class="vi">Website tổ hợp tập luyện và phục hồi tại TP.HCM: dịch vụ, lịch tập, huấn luyện viên, blog và đăng ký tập thử.</span><span class="en">Website of a training and recovery studio in Ho Chi Minh City: services, schedule, coaches, blog and trial sign-up.</span></p>
-          <ul class="chips-row"><li class="tag">Fitness</li><li class="tag"><span class="vi">Đa trang</span><span class="en">Multi-page</span></li></ul>
-          <div class="links"><a class="link" href="https://activefox.vn" target="_blank" rel="noopener">activefox.vn →</a></div></div>
-      </article>
-      <article class="card site reveal">
-        <img class="shot" src="assets/sites/pace-home.jpg" width="1440" height="900" alt="Trang chủ website Pace" loading="lazy">
-        <div class="body"><h3>Pace</h3>
-          <p><span class="vi">Nền tảng tất cả trong một cho doanh nghiệp wellness: quản lý khách hàng, vận hành, marketing, đặt lịch và huấn luyện. Có bản tiếng Anh và tiếng Việt.</span><span class="en">An all-in-one platform for wellness businesses: customers, operations, marketing, booking and coaching. English and Vietnamese versions.</span></p>
-          <ul class="chips-row"><li class="tag">SaaS</li><li class="tag"><span class="vi">Song ngữ</span><span class="en">Bilingual</span></li></ul>
-          <div class="links"><a class="link" href="https://pace.training" target="_blank" rel="noopener">pace.training →</a></div></div>
-      </article>
-      <article class="card site reveal">
-        <img class="shot" src="assets/sites/roar-home.jpg" width="1440" height="900" alt="Màn hình web CRM Roar Gym" loading="lazy">
-        <div class="body"><h3>Roar Gym</h3>
-          <p><span class="vi">Web CRM vận hành phòng gym: lớp tập, huấn luyện, gói hội viên và check-in, đăng nhập bằng mã nhân viên. Bản demo.</span><span class="en">A web CRM for running a gym: classes, coaching, membership packages and check-in, staff code sign-in. A demo.</span></p>
-          <ul class="chips-row"><li class="tag">Web CRM</li><li class="tag">Demo</li></ul>
-          <div class="links"><a class="link" href="https://roar-gym-demo.web.app" target="_blank" rel="noopener">roar-gym-demo.web.app →</a></div></div>
-      </article>
-      <article class="card site reveal">
-        <img class="shot" src="assets/sites/kohaku-home.jpg" width="1440" height="900" alt="Landing page Kohaku Ramen và Udon" loading="lazy">
-        <div class="body"><h3>Kohaku Ramen &amp; Udon</h3>
-          <p><span class="vi">Landing page nhượng quyền chuỗi ramen và udon: mô hình kinh doanh, thực đơn, quyền lợi, quy trình hợp tác và form đăng ký tư vấn.</span><span class="en">A franchise landing page for a ramen and udon chain: business model, menu, benefits, onboarding steps and a consultation form.</span></p>
-          <ul class="chips-row"><li class="tag">Landing page</li><li class="tag"><span class="vi">Nhượng quyền</span><span class="en">Franchise</span></li></ul>
-          <div class="links"><a class="link" href="https://kohaku-nhuongquyen.pages.dev/" target="_blank" rel="noopener">kohaku-nhuongquyen.pages.dev →</a></div></div>
-      </article>
-      <article class="card site reveal">
-        <img class="shot" src="assets/sites/zoom-home.jpg" width="1440" height="900" alt="Trang chủ Zoom Event và Media" loading="lazy">
-        <div class="body"><h3>Zoom Event &amp; Media</h3>
-          <p><span class="vi">Website nhà tổ chức sự kiện, concert và phim trường, có bộ lọc dự án, trang chi tiết và bản VN/EN.</span><span class="en">Website of an event, concert and film studio organizer, with a project filter, detail pages and VN/EN versions.</span></p>
-          <ul class="chips-row"><li class="tag">Event</li><li class="tag"><span class="vi">Song ngữ</span><span class="en">Bilingual</span></li></ul>
-          <div class="links"><a class="link" href="https://zoomevent.asia" target="_blank" rel="noopener">zoomevent.asia →</a></div></div>
-      </article>
-      <article class="card site wide reveal">
-        <img class="shot" src="assets/sites/mlab-home.jpg" width="1440" height="900" alt="Trang chủ Mlab Global" loading="lazy">
-        <div class="body"><h3>Mlab Global</h3>
-          <p><span class="vi">Website agency marketing cho Startup và SME: dịch vụ, dự án, TVC và form nhận tư vấn.</span><span class="en">Website of a marketing agency for startups and SMEs: services, projects, TVC and a consultation form.</span></p>
-          <ul class="chips-row"><li class="tag">Agency</li><li class="tag">Motion</li></ul>
-          <div class="links"><a class="link" href="https://www.mlabglobal.vn" target="_blank" rel="noopener">mlabglobal.vn →</a></div></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ----- contact ----- -->
-<section class="sec" id="contact">
-  <div class="wrap">
-    <div class="contact reveal">
-      <p class="eyebrow"><span class="vi">Liên hệ</span><span class="en">Contact</span></p>
-      <h2 class="h2"><span class="vi">Cùng làm hệ thống booking tiếp theo</span><span class="en">Let's build the next booking system</span></h2>
-      <p class="lead"><span class="vi">Mình sống tại Đà Nẵng, sẵn sàng gặp trực tiếp khi cần. Gửi email hoặc xem CV.</span><span class="en">I live in Da Nang and can meet in person when needed. Send an email or read my CV.</span></p>
-      <div class="cta">
-        <a class="btn accent" id="mailBtn" href="mailto:duan.dev.it@gmail.com?subject=%5BWeb%2FApp%20Developer%20-%20Booking%5D%20-%20L%C3%AA%20V%C4%83n%20Du%E1%BA%A9n">duan.dev.it@gmail.com</a>
-        <a class="btn ghost" href="le-van-duan-cv.pdf" target="_blank" rel="noopener"><span class="vi">Xem CV (PDF)</span><span class="en">Read CV (PDF)</span></a>
-        <a class="btn ghost" href="https://github.com/levanduandut" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ================= DEVOPS ================= -->
+<section class="pad nt" id="devops">
+  <div class="wrap">
+    <h2 class="title split"><span class="vi">DevOps: tự dựng và vận hành hạ tầng.</span><span class="en">DevOps: I set up and run the infrastructure.</span></h2>
+    <p class="lead reveal" style="--i:1"><span class="vi">Ngoài Google Cloud Run ở ActiveFox, mình còn tự dựng và vận hành máy chủ Linux (VPS) cho một dự án khách hàng, từ máy trắng đến khi chạy thật.</span><span class="en">Besides Google Cloud Run at ActiveFox, I also set up and run a Linux server (VPS) for a client project, from a blank machine to production.</span></p>
+    <div class="caps">
+      <article class="cp c1 reveal" data-tilt style="--i:0"><div class="ic"><i class="ph ph-hard-drives"></i></div><i class="ph ph-hard-drives wm" aria-hidden="true"></i>
+        <h3><span class="vi">Tự dựng VPS</span><span class="en">Server setup</span></h3>
+        <p><span class="vi">Ubuntu mới thành máy chủ chạy thật bằng một script chạy lại được: cài Docker, tường lửa có giới hạn tốc độ SSH, tự cập nhật bản vá bảo mật, swap, tham số kernel chống SYN flood.</span><span class="en">A fresh Ubuntu becomes a production server with one re-runnable script: Docker, a firewall with SSH rate limiting, automatic security patches, swap, kernel settings against SYN floods.</span></p></article>
+      <article class="cp c2 reveal" data-tilt style="--i:1"><div class="ic"><i class="ph ph-lock-key"></i></div><i class="ph ph-lock-key wm" aria-hidden="true"></i>
+        <h3><span class="vi">Siết bảo mật</span><span class="en">Hardening</span></h3>
+        <p><span class="vi">SSH chỉ đăng nhập bằng khóa, cấm root và mật khẩu. fail2ban khóa IP dò mật khẩu và dò quét website, các đường dò quen thuộc bị chặn ngay tại cổng.</span><span class="en">SSH by key only, no root and no passwords. fail2ban bans IPs that guess passwords or scan the site, and common probe paths are rejected at the edge.</span></p></article>
+      <article class="cp c3 reveal" data-tilt style="--i:2"><div class="ic"><i class="ph ph-cube"></i></div><i class="ph ph-cube wm" aria-hidden="true"></i>
+        <h3><span class="vi">Container và HTTPS</span><span class="en">Containers and HTTPS</span></h3>
+        <p><span class="vi">Docker Compose cho web, API và PostgreSQL. Caddy làm reverse proxy, tự xin và gia hạn chứng chỉ Let's Encrypt, nén, giới hạn kích thước và thời gian đọc để chống kết nối treo.</span><span class="en">Docker Compose for web, API and PostgreSQL. Caddy as reverse proxy, with automatic Let's Encrypt certificates, compression, and size and read-time limits against stalled connections.</span></p></article>
+      <article class="cp c4 reveal" data-tilt style="--i:0"><div class="ic"><i class="ph ph-arrows-clockwise"></i></div><i class="ph ph-arrows-clockwise wm" aria-hidden="true"></i>
+        <h3><span class="vi">Deploy và sao lưu</span><span class="en">Deploys and backups</span></h3>
+        <p><span class="vi">Script deploy build, chạy migration, khởi động lại và chờ container healthy. Sao lưu PostgreSQL và ảnh tải lên hằng ngày bằng cron, giữ 14 ngày, có thể đẩy bản sao ra ngoài VPS bằng rclone.</span><span class="en">A deploy script builds, runs migrations, restarts and waits for healthy containers. PostgreSQL and uploads are backed up daily by cron, kept for 14 days, and can be copied off the VPS with rclone.</span></p></article>
+      <article class="cp c5 reveal" data-tilt style="--i:1"><div class="ic"><i class="ph ph-cloud"></i></div><i class="ph ph-cloud wm" aria-hidden="true"></i>
+        <h3><span class="vi">Cloud và CI/CD</span><span class="en">Cloud and CI/CD</span></h3>
+        <p><span class="vi">Google Cloud Run, Cloud SQL, Secret Manager, Cloud Scheduler, Cloud Functions và Firebase Hosting nhiều site. GitHub Actions và Azure Pipelines cho CI/CD, staging tách khỏi production.</span><span class="en">Google Cloud Run, Cloud SQL, Secret Manager, Cloud Scheduler, Cloud Functions and multi-site Firebase Hosting. GitHub Actions and Azure Pipelines for CI/CD, with staging kept apart from production.</span></p></article>
+      <article class="cp c6 reveal" data-tilt style="--i:2"><div class="ic"><i class="ph ph-pulse"></i></div><i class="ph ph-pulse wm" aria-hidden="true"></i>
+        <h3><span class="vi">Quan sát và an toàn khi deploy</span><span class="en">Observability and safe deploys</span></h3>
+        <p><span class="vi">Log JSON che khóa nhạy cảm, mã request trong lỗi 5xx, deploy kiểm tra migration đã áp dụng, job theo lịch chạy lặp lại vẫn an toàn.</span><span class="en">JSON logs with key redaction, a request id in 5xx errors, deploys that verify migrations were applied, and scheduled jobs that are safe to repeat.</span></p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WEBSITES ================= -->
+<section class="pad nt" id="websites">
+  <div class="wrap">
+    <h2 class="title split"><span class="vi">Website và web app.</span><span class="en">Websites and web apps.</span></h2>
+    <p class="lead reveal" style="--i:1"><span class="vi">Năm website mình đã làm, từ nền tảng AI và web CRM đến landing page nhượng quyền.</span><span class="en">Five websites I worked on, from an AI platform and a web CRM to a franchise landing page.</span></p>
+
+    <div class="bento">
+      <article class="site s1 reveal" data-tilt style="--i:0">
+        <div class="shot"><img src="assets/sites/metaforma-sq.jpg" width="1000" height="1100" alt="Metaforma homepage" loading="lazy"></div>
+        <div class="body">
+          <h3>Metaforma</h3>
+          <p><span class="vi">Nền tảng AI dựng sẵn cả doanh nghiệp online trong vài phút: website, phễu bán hàng, email, webinar, cộng đồng và đặt lịch hẹn. Giao diện tiếng Pháp.</span><span class="en">An AI platform that builds a whole online business in minutes: website, sales funnel, email, webinars, community and appointment booking. French interface.</span></p>
+          <div class="row"><div class="chips"><span class="chip">AI SaaS</span><span class="chip">React</span><span class="chip">Nx</span></div><a class="more stretch" href="https://metaforma.io" target="_blank" rel="noopener">metaforma.io <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </article>
+      <article class="site s2 reveal" data-tilt style="--i:1">
+        <div class="shot"><img src="assets/sites/activefox-hero.jpg" width="1440" height="900" alt="Active Fox homepage" loading="lazy"></div>
+        <div class="body">
+          <h3>Active Fox</h3>
+          <p><span class="vi">Website tổ hợp tập luyện và phục hồi tại TP.HCM: dịch vụ, lịch tập, huấn luyện viên, blog và đăng ký tập thử.</span><span class="en">Website of a training and recovery studio in Ho Chi Minh City: services, schedule, coaches, blog and trial sign-up.</span></p>
+          <div class="row"><div class="chips"><span class="chip">Fitness</span><span class="chip"><span class="vi">Đa trang</span><span class="en">Multi-page</span></span></div><a class="more stretch" href="https://activefox.vn" target="_blank" rel="noopener">activefox.vn <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </article>
+      <article class="site s3 reveal" data-tilt style="--i:2">
+        <div class="shot"><img src="assets/sites/pace-home.jpg" width="1440" height="900" alt="Pace Training platform website" loading="lazy"></div>
+        <div class="body">
+          <h3>Pace</h3>
+          <p><span class="vi">Nền tảng tất cả trong một cho doanh nghiệp wellness: quản lý khách hàng, vận hành, marketing, đặt lịch và huấn luyện. Có bản tiếng Anh và tiếng Việt.</span><span class="en">An all-in-one platform for wellness businesses: customers, operations, marketing, booking and coaching. English and Vietnamese versions.</span></p>
+          <div class="row"><div class="chips"><span class="chip">SaaS</span><span class="chip"><span class="vi">Song ngữ</span><span class="en">Bilingual</span></span></div><a class="more stretch" href="https://pace.training" target="_blank" rel="noopener">pace.training <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </article>
+      <article class="site s4 reveal" data-tilt style="--i:0">
+        <div class="shot"><img src="assets/sites/roar-home.jpg" width="1440" height="900" alt="Roar Gym CRM sign-in page" loading="lazy"></div>
+        <div class="body">
+          <h3>Roar Gym</h3>
+          <p><span class="vi">Web CRM vận hành phòng gym: lớp tập, huấn luyện, gói hội viên và check-in, đăng nhập bằng mã nhân viên. Bản demo.</span><span class="en">A web CRM for running a gym: classes, coaching, membership packages and check-in, staff code sign-in. A demo.</span></p>
+          <div class="row"><div class="chips"><span class="chip">Web CRM</span><span class="chip">Demo</span></div><a class="more stretch" href="https://roar-gym-demo.web.app" target="_blank" rel="noopener">roar-gym-demo.web.app <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </article>
+      <article class="site s5 reveal" data-tilt style="--i:1">
+        <div class="shot"><img src="assets/sites/kohaku-home.jpg" width="1440" height="900" alt="Kohaku Ramen and Udon franchise landing page" loading="lazy"></div>
+        <div class="body">
+          <h3>Kohaku Ramen &amp; Udon</h3>
+          <p><span class="vi">Landing page nhượng quyền chuỗi ramen và udon: mô hình kinh doanh, thực đơn, quyền lợi, quy trình hợp tác và form đăng ký tư vấn.</span><span class="en">A franchise landing page for a ramen and udon chain: business model, menu, benefits, onboarding steps and a consultation form.</span></p>
+          <div class="row"><div class="chips"><span class="chip">Landing page</span><span class="chip"><span class="vi">Nhượng quyền</span><span class="en">Franchise</span></span></div><a class="more stretch" href="https://nhuongquyenthuonghieu.sol.com.vn/" target="_blank" rel="noopener">nhuongquyenthuonghieu.sol.com.vn <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="pad nt contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 class="split"><span class="vi">Cùng làm hệ&nbsp;thống booking tiếp theo?</span><span class="en">Let's build the next booking system.</span></h2>
+      <p class="lead reveal" style="--i:1"><span class="vi">Mình sống tại Đà Nẵng, sẵn sàng gặp trực tiếp khi cần. Gửi email hoặc xem CV.</span><span class="en">I live in Da Nang and can meet in person when needed. Send an email or read my CV.</span></p>
+    </div>
+    <div class="reach reveal" style="--i:1">
+      <a href="mailto:duan.dev.it@gmail.com?subject=%5BWeb%2FApp%20Developer%20-%20Booking%5D%20-%20L%C3%AA%20V%C4%83n%20Du%E1%BA%A9n" id="mailBtn"><span class="ic"><i class="ph ph-envelope-simple"></i></span><span><b>duan.dev.it@gmail.com</b><small>Email</small></span><i class="ph ph-arrow-up-right go"></i></a>
+      <a href="le-van-duan-cv.pdf" target="_blank" rel="noopener"><span class="ic"><i class="ph ph-file-pdf"></i></span><span><b><span class="vi">Xem CV (PDF)</span><span class="en">Read CV (PDF)</span></b><small><span class="vi">Hai trang, bản mới nhất</span><span class="en">Two pages, latest version</span></small></span><i class="ph ph-arrow-up-right go"></i></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span class="foot-brand"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14A874"/><stop offset="1" stop-color="#06573B"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lgf)"/><path d="M21 15v34h11a17 17 0 0 0 0-34z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><circle cx="51" cy="49" r="3.4" fill="#8FF0C4"/></svg><span class="vi">© 2026 Lê Văn Duẩn. Đà Nẵng, Việt Nam.</span><span class="en">© 2026 Le Van Duan. Da Nang, Viet Nam.</span></span><span><span class="vi">Full Stack Developer, hệ thống booking</span><span class="en">Full Stack Developer, booking systems</span></span></div>
+</footer>
+</div>
 </main>
 
-<footer><div class="wrap"><span class="vi">© 2026 Lê Văn Duẩn. Đà Nẵng, Việt Nam.</span><span class="en">© 2026 Le Van Duan. Da Nang, Viet Nam.</span></div></footer>
-
-<!-- ===== engine: pure functions, no DOM ===== -->
-<script id="engine">
-var Engine = (function () {
-  function rnd(key) {
-    var h = 2166136261;
-    for (var i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
-    return ((h >>> 0) % 10000) / 10000;
-  }
-  function pad(n) { return n < 10 ? '0' + n : '' + n; }
-  function hhmm(min) { return pad(Math.floor(min / 60)) + ':' + pad(min % 60); }
-
-  /* F&B: tables by size, a few free per slot, evening peak is busier */
-  var FNB_TABLES = { 2: 6, 4: 4, 6: 2 };
-  function tableType(p) { return p <= 2 ? 2 : (p <= 4 ? 4 : (p <= 6 ? 6 : 0)); }
-  function fnbSlots(dayKey, party, isToday, nowMin) {
-    var t = tableType(party), starts = [], out = [], m, i;
-    for (m = 11 * 60; m <= 13 * 60 + 30; m += 30) { starts.push(m); }
-    for (m = 17 * 60 + 30; m <= 21 * 60; m += 30) { starts.push(m); }
-    for (i = 0; i < starts.length; i++) {
-      var s = starts[i], free = 0, reason = null;
-      if (!t) { reason = 'big'; }
-      else {
-        var cap = FNB_TABLES[t], peak = (s >= 18 * 60 && s <= 20 * 60) ? 0.75 : 0.45;
-        free = Math.max(0, cap - Math.round(rnd(dayKey + '|' + s + '|' + t) * cap * peak * 1.6));
-        if (isToday && s < nowMin + 60) { reason = 'past'; }
-        else if (free === 0) { reason = 'full'; }
-      }
-      out.push({ start: s, label: hhmm(s), free: free, reason: reason, ok: !reason });
-    }
-    return out;
-  }
-
-  /* Hotel: rooms per type, every night of the stay must have a free room */
-  var ROOMS = { std: { n: 5, cap: 2, price: 650000 }, dlx: { n: 3, cap: 3, price: 950000 }, ste: { n: 2, cap: 4, price: 1600000 } };
-  function roomLeft(dayKey, type) {
-    var r = ROOMS[type], taken = Math.round(rnd(dayKey + '|' + type) * r.n * 1.1);
-    return Math.max(0, r.n - taken);
-  }
-  function hotelCheck(keys, type, guests) {
-    var r = ROOMS[type], errs = [], i;
-    if (!keys.length) { return { ok: false, errs: [{ code: 'range' }], nights: 0, total: 0 }; }
-    if (guests > r.cap) { errs.push({ code: 'guests', cap: r.cap }); }
-    for (i = 0; i < keys.length; i++) { if (roomLeft(keys[i], type) === 0) { errs.push({ code: 'soldout', key: keys[i] }); } }
-    return { ok: errs.length === 0, errs: errs, nights: keys.length, total: keys.length * r.price };
-  }
-
-  /* Spa: therapists must be free for the whole service, and at most BEDS sessions run at once */
-  var SERVICES = [{ id: 'mas', min: 60, price: 450000 }, { id: 'fac', min: 45, price: 380000 }, { id: 'scr', min: 90, price: 650000 }];
-  var THER = ['An', 'Binh', 'Chi'];
-  var CELLS = 24, BEDS = 2;
-  function busy(dayKey, th, c) { return rnd(dayKey + '|' + th + '|' + c) < 0.32; }
-  function busyCount(dayKey, c) { var n = 0, i; for (i = 0; i < THER.length; i++) { if (busy(dayKey, THER[i], c)) { n++; } } return n; }
-  function spaSlots(dayKey, svc, th, isToday, nowMin) {
-    var k = Math.ceil(svc.min / 30), out = [], s, c, ti;
-    for (s = 0; s + k <= CELLS; s++) {
-      var reason = null, who = null, startMin = 9 * 60 + s * 30;
-      if (isToday && startMin < nowMin + 60) { reason = 'past'; }
-      else {
-        var cand = th === 'any' ? THER : [th], anyFree = false;
-        var bedsOk = true;
-        for (c = s; c < s + k; c++) { if (busyCount(dayKey, c) + 1 > BEDS) { bedsOk = false; break; } }
-        for (ti = 0; ti < cand.length && !who; ti++) {
-          var free = true;
-          for (c = s; c < s + k; c++) { if (busy(dayKey, cand[ti], c)) { free = false; break; } }
-          if (free) { anyFree = true; if (bedsOk) { who = cand[ti]; } }
-        }
-        if (!who) { reason = anyFree ? 'beds' : 'busy'; }
-      }
-      out.push({ cell: s, start: startMin, label: hhmm(startMin), end: hhmm(startMin + k * 30), who: who, reason: reason, ok: !reason });
-    }
-    return out;
-  }
-
-  /* cancellation: free until N hours before the start */
-  var CUTOFF_H = { fnb: 2, hotel: 48, spa: 4 };
-  function cancelInfo(mode, startMs, nowMs) {
-    var h = CUTOFF_H[mode];
-    return { hours: h, cutoff: startMs - h * 3600000, free: (startMs - nowMs) >= h * 3600000 };
-  }
-  function code(seed) { return 'BK-' + Math.floor(rnd(seed) * 1e9).toString(36).toUpperCase().slice(0, 5); }
-
-  return { rnd: rnd, pad: pad, hhmm: hhmm, tableType: tableType, fnbSlots: fnbSlots, ROOMS: ROOMS, roomLeft: roomLeft,
-           hotelCheck: hotelCheck, SERVICES: SERVICES, THER: THER, BEDS: BEDS, CELLS: CELLS, busy: busy, busyCount: busyCount,
-           spaSlots: spaSlots, CUTOFF_H: CUTOFF_H, cancelInfo: cancelInfo, code: code };
-})();
-</script>
-
-<!-- ===== ui ===== -->
-<script id="ui">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1" defer></script>
+<script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+<script>
 (function () {
-  var E = Engine, pad = E.pad;
-  var S = { mode: 'fnb', day: 1, party: 2, slot: null, ci: null, co: null, room: 'std', guests: 2, svc: 0, th: 'any', cell: null, ticket: null };
-  var form = document.getElementById('form'), side = document.getElementById('side'), tabs = document.getElementById('tabs');
+  'use strict';
 
-  function lang() { return document.documentElement.lang === 'en' ? 'en' : 'vi'; }
-  function L(vi, en) { return lang() === 'en' ? en : vi; }
-  var WD = { vi: ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };
-  function dayOf(off) { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + off); return d; }
-  function key(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-  function dm(d) { return pad(d.getDate()) + '/' + pad(d.getMonth() + 1); }
-  function wd(d) { return WD[lang()][d.getDay()]; }
-  function money(n) { return n.toLocaleString(lang() === 'en' ? 'en-US' : 'vi-VN') + (lang() === 'en' ? ' VND' : 'đ'); }
-  function nowMin() { var n = new Date(); return n.getHours() * 60 + n.getMinutes(); }
-  function at(d, min) { return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, min).getTime(); }
-  function reasonText(r) {
-    return ({ past: L('Đã qua', 'Passed'), full: L('Hết bàn', 'Full'), big: L('Liên hệ', 'Call'), beds: L('Hết giường', 'No bed'), busy: L('Bận', 'Busy') })[r] || '';
-  }
-  var ROOM_NAME = { std: 'Standard', dlx: 'Deluxe', ste: 'Suite' };
-  var THER_NAME = { An: 'An', Binh: 'Bình', Chi: 'Chi' };
-  function svcName(i) { return [L('Massage toàn thân', 'Full body massage'), L('Chăm sóc da mặt', 'Facial'), L('Tẩy tế bào chết', 'Body scrub')][i]; }
+  var qs = function (s, r) { return (r || document).querySelector(s); };
+  var qsa = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var still = /[?&]still\b/.test(location.search);
 
-  function dayChips(n, sel, act) {
-    var h = '<div class="chips days" role="group">', i, d;
-    for (i = 0; i < n; i++) {
-      d = dayOf(i);
-      h += '<button type="button" class="chip' + (i === 0 ? ' today' : '') + '" data-act="' + act + '" data-v="' + i + '" aria-pressed="' + (i === sel) + '">' +
-           '<span class="c1">' + wd(d) + '</span><span class="c2">' + dm(d) + '</span></button>';
-    }
-    return h + '</div>';
+  // language toggle (remembers the choice, ?lang=en forces English)
+  var root = document.documentElement;
+  function setLang(l) {
+    root.lang = l;
+    try { localStorage.setItem('duan-lang', l); } catch (e) {}
   }
-  function stepper(act, val) {
-    return '<div class="stepper"><button type="button" data-act="' + act + '" data-v="-1" aria-label="' + L('Giảm', 'Less') + '">-</button><output>' + val +
-           '</output><button type="button" data-act="' + act + '" data-v="1" aria-label="' + L('Tăng', 'More') + '">+</button></div>';
-  }
+  var saved = null; try { saved = localStorage.getItem('duan-lang'); } catch (e) {}
+  setLang(/[?&]lang=en\b/.test(location.search) || saved === 'en' ? 'en' : 'vi');
+  qsa('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.l); }); });
 
-  /* ----- form ----- */
-  function renderForm() {
-    var h = '', i, d, sl;
-    if (S.mode === 'fnb') {
-      d = dayOf(S.day);
-      var slots = E.fnbSlots(key(d), S.party, S.day === 0, nowMin());
-      h += '<div class="fld"><span class="lbl">' + L('Ngày', 'Day') + '</span>' + dayChips(7, S.day, 'day') + '</div>';
-      h += '<div class="fld"><span class="lbl">' + L('Số khách', 'Guests') + '</span>' + stepper('party', S.party) + '</div>';
-      if (!E.tableType(S.party)) {
-        h += '<p class="note">' + L('Nhóm trên 6 người cần ghép bàn, nhà hàng sẽ xếp thủ công. Giảm số khách để thử đặt online.', 'Parties over 6 need joined tables, which the restaurant arranges by hand. Lower the party size to try online booking.') + '</p>';
-      } else {
-        var groups = [[L('Trưa', 'Lunch'), slots.slice(0, 6)], [L('Tối', 'Dinner'), slots.slice(6)]];
-        for (i = 0; i < groups.length; i++) {
-          h += '<div class="fld"><p class="grp">' + groups[i][0] + '</p><div class="slots">';
-          for (var j = 0; j < groups[i][1].length; j++) {
-            sl = groups[i][1][j];
-            h += '<button type="button" class="slot" data-act="slot" data-v="' + sl.start + '" aria-pressed="' + (S.slot === sl.start) + '"' + (sl.ok ? '' : ' disabled') + '><b>' + sl.label + '</b><span>' +
-                 (sl.ok ? L('Còn ' + sl.free + ' bàn', sl.free + ' left') : reasonText(sl.reason)) + '</span></button>';
-          }
-          h += '</div></div>';
-        }
-      }
-    } else if (S.mode === 'hotel') {
-      h += '<div class="fld"><span class="lbl">' + L('Nhận phòng, rồi chọn ngày trả phòng', 'Check-in, then pick the check-out day') + '</span><div class="chips days" role="group">';
-      for (i = 0; i < 14; i++) {
-        d = dayOf(i);
-        var cls = 'chip', sold = E.roomLeft(key(d), S.room) === 0;
-        if (S.ci !== null && S.co !== null && i > S.ci && i < S.co) { cls += ' in'; }
-        if (sold) { cls += ' soldout'; }
-        h += '<button type="button" class="' + cls + '" data-act="night" data-v="' + i + '" aria-pressed="' + (i === S.ci || i === S.co) + '"><span class="c1">' +
-             (sold ? L('Kín', 'Full') : wd(d)) + '</span><span class="c2">' + dm(d) + '</span></button>';
-      }
-      h += '</div></div>';
-      h += '<div class="fld"><span class="lbl">' + L('Loại phòng', 'Room type') + '</span><div class="chips cols3" role="group">';
-      for (var k in E.ROOMS) {
-        if (E.ROOMS.hasOwnProperty(k)) {
-          h += '<button type="button" class="chip opt" data-act="room" data-v="' + k + '" aria-pressed="' + (S.room === k) + '"><b>' + ROOM_NAME[k] + '</b><span>' + money(E.ROOMS[k].price) + L(' / đêm', ' / night') + '</span><span>' + L('Tối đa ' + E.ROOMS[k].cap + ' khách', 'Up to ' + E.ROOMS[k].cap + ' guests') + '</span></button>';
-        }
-      }
-      h += '</div></div>';
-      h += '<div class="fld"><span class="lbl">' + L('Số khách', 'Guests') + '</span>' + stepper('guests', S.guests) + '</div>';
-    } else {
-      d = dayOf(S.day);
-      var svc = E.SERVICES[S.svc], sp = E.spaSlots(key(d), svc, S.th, S.day === 0, nowMin());
-      h += '<div class="fld"><span class="lbl">' + L('Dịch vụ', 'Service') + '</span><div class="chips cols3" role="group">';
-      for (i = 0; i < E.SERVICES.length; i++) {
-        h += '<button type="button" class="chip opt" data-act="svc" data-v="' + i + '" aria-pressed="' + (S.svc === i) + '"><b>' + svcName(i) + '</b><span>' + E.SERVICES[i].min + L(' phút', ' min') + '</span><span>' + money(E.SERVICES[i].price) + '</span></button>';
-      }
-      h += '</div></div>';
-      h += '<div class="fld"><span class="lbl">' + L('Kỹ thuật viên', 'Therapist') + '</span><div class="chips cols4" role="group"><button type="button" class="chip" data-act="th" data-v="any" aria-pressed="' + (S.th === 'any') + '">' + L('Bất kỳ', 'Any') + '</button>';
-      for (i = 0; i < E.THER.length; i++) {
-        h += '<button type="button" class="chip" data-act="th" data-v="' + E.THER[i] + '" aria-pressed="' + (S.th === E.THER[i]) + '">' + THER_NAME[E.THER[i]] + '</button>';
-      }
-      h += '</div></div>';
-      h += '<div class="fld"><span class="lbl">' + L('Ngày', 'Day') + '</span>' + dayChips(7, S.day, 'day') + '</div>';
-      h += '<div class="fld"><span class="lbl">' + L('Giờ bắt đầu', 'Start time') + '</span><div class="slots">';
-      for (i = 0; i < sp.length; i++) {
-        sl = sp[i];
-        h += '<button type="button" class="slot" data-act="cell" data-v="' + sl.cell + '" aria-pressed="' + (S.cell === sl.cell) + '"' + (sl.ok ? '' : ' disabled') + '><b>' + sl.label + '</b><span>' + (sl.ok ? (S.th === 'any' ? THER_NAME[sl.who] : L('Còn trống', 'Free')) : reasonText(sl.reason)) + '</span></button>';
-      }
-      h += '</div></div>';
-    }
-    form.innerHTML = h;
-  }
-
-  /* ----- evaluate the current choice against the rules ----- */
-  function evaluate() {
-    var r = { ready: false, summary: [], checks: [], start: null, mode: S.mode }, d, i, sl;
-    if (S.mode === 'fnb') {
-      d = dayOf(S.day);
-      var slots = E.fnbSlots(key(d), S.party, S.day === 0, nowMin()), t = E.tableType(S.party);
-      for (i = 0; i < slots.length; i++) { if (slots[i].start === S.slot) { sl = slots[i]; } }
-      r.summary = [[L('Ngày', 'Day'), wd(d) + ' ' + dm(d)], [L('Số khách', 'Guests'), S.party], [L('Giờ', 'Time'), sl ? sl.label : '...']];
-      if (!t) { r.checks.push({ ok: false, t: L('Nhóm trên 6 người cần ghép bàn', 'Parties over 6 need joined tables') }); }
-      if (sl) {
-        r.checks.push({ ok: sl.reason !== 'past', t: L('Đặt trước ít nhất 60 phút', 'Booked at least 60 minutes ahead') });
-        r.checks.push({ ok: sl.free > 0, t: L('Còn ' + sl.free + ' bàn ' + t + ' chỗ', sl.free + (sl.free === 1 ? ' table' : ' tables') + ' for ' + t + ' left') });
-        r.ready = sl.ok; r.start = at(d, sl.start);
-      }
-    } else if (S.mode === 'hotel') {
-      r.summary = [[L('Phòng', 'Room'), ROOM_NAME[S.room]], [L('Số khách', 'Guests'), S.guests]];
-      if (S.ci !== null && S.co !== null) {
-        var keys = [], cd = dayOf(S.ci), od = dayOf(S.co);
-        for (i = S.ci; i < S.co; i++) { keys.push(key(dayOf(i))); }
-        var hc = E.hotelCheck(keys, S.room, S.guests), soldKeys = [], guestsBad = false;
-        for (i = 0; i < hc.errs.length; i++) { if (hc.errs[i].code === 'soldout') { soldKeys.push(hc.errs[i].key); } if (hc.errs[i].code === 'guests') { guestsBad = true; } }
-        r.summary.unshift([L('Nhận, trả phòng', 'Check-in, out'), dm(cd) + ' → ' + dm(od)]);
-        r.summary.push([L('Số đêm', 'Nights'), hc.nights], [L('Tổng', 'Total'), money(hc.total)]);
-        r.checks.push({ ok: !guestsBad, t: guestsBad ? L('Phòng này tối đa ' + E.ROOMS[S.room].cap + ' khách', 'This room sleeps up to ' + E.ROOMS[S.room].cap) : L('Số khách phù hợp loại phòng', 'Party size fits the room type') });
-        r.checks.push({ ok: soldKeys.length === 0, t: soldKeys.length ? L('Hết phòng đêm ' + soldKeys.map(function (k) { return k.slice(8) + '/' + k.slice(5, 7); }).join(', '), 'Sold out on ' + soldKeys.map(function (k) { return k.slice(8) + '/' + k.slice(5, 7); }).join(', ')) : L('Còn phòng cả ' + hc.nights + ' đêm', 'A room is free for all ' + hc.nights + ' nights') });
-        r.ready = hc.ok; r.start = at(cd, 14 * 60);
-      } else if (S.ci !== null) {
-        r.summary.unshift([L('Nhận phòng', 'Check-in'), dm(dayOf(S.ci))]);
-      }
-    } else {
-      d = dayOf(S.day);
-      var svc = E.SERVICES[S.svc], sp = E.spaSlots(key(d), svc, S.th, S.day === 0, nowMin());
-      for (i = 0; i < sp.length; i++) { if (sp[i].cell === S.cell) { sl = sp[i]; } }
-      r.summary = [[L('Dịch vụ', 'Service'), svcName(S.svc)], [L('Ngày', 'Day'), wd(d) + ' ' + dm(d)], [L('Giờ', 'Time'), sl ? sl.label + ' - ' + sl.end : '...'], [L('Giá', 'Price'), money(svc.price)]];
-      if (sl) {
-        r.checks.push({ ok: sl.reason !== 'past', t: L('Đặt trước ít nhất 60 phút', 'Booked at least 60 minutes ahead') });
-        r.checks.push({ ok: sl.reason !== 'busy', t: sl.ok ? L('Kỹ thuật viên ' + THER_NAME[sl.who] + ' rảnh đủ ' + svc.min + ' phút', 'Therapist ' + THER_NAME[sl.who] + ' is free for ' + svc.min + ' minutes') : L('Kỹ thuật viên đã có ca chồng giờ', 'The therapist has an overlapping session') });
-        r.checks.push({ ok: sl.reason !== 'beds', t: L('Còn giường (tối đa ' + E.BEDS + ' ca cùng lúc)', 'A bed is free (at most ' + E.BEDS + ' sessions at once)') });
-        r.ready = sl.ok; r.start = at(d, sl.start);
-        if (sl.ok) { r.summary.splice(3, 0, [L('Kỹ thuật viên', 'Therapist'), THER_NAME[sl.who]]); }
-      }
-    }
-    r.checks.push({ ok: true, t: L('Hủy miễn phí đến ' + E.CUTOFF_H[S.mode] + ' giờ trước giờ bắt đầu', 'Free cancellation until ' + E.CUTOFF_H[S.mode] + ' hours before the start') });
-    return r;
-  }
-
-  /* ----- side panel ----- */
-  function fmtWhen(ms) { var d = new Date(ms); return dm(d) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
-  function renderSide() {
-    var ev = evaluate(), h = '<h3>' + L('Tóm tắt', 'Summary') + '</h3><dl class="sum">', i;
-    for (i = 0; i < ev.summary.length; i++) { h += '<div><dt>' + ev.summary[i][0] + '</dt><dd>' + ev.summary[i][1] + '</dd></div>'; }
-    h += '</dl><h3>' + L('Kiểm tra quy tắc', 'Rules check') + '</h3><ul class="checks">';
-    for (i = 0; i < ev.checks.length; i++) { h += '<li class="' + (ev.checks[i].ok ? 'ok' : 'no') + '"><b>' + (ev.checks[i].ok ? L('Đạt', 'Pass') : L('Chặn', 'Block')) + '</b><span>' + ev.checks[i].t + '</span></li>'; }
-    h += '</ul>';
-    if (S.ticket) {
-      var T = S.ticket, ci = E.cancelInfo(T.mode, T.start, Date.now());
-      h += '<div class="ticket"><span class="code">' + T.code + '</span>';
-      if (T.cancelled === null) {
-        h += '<p>' + L('Đã đặt chỗ. ', 'Booked. ') + (ci.free ? L('Hủy miễn phí đến ' + fmtWhen(ci.cutoff) + '.', 'Free cancellation until ' + fmtWhen(ci.cutoff) + '.') : L('Đã quá hạn hủy miễn phí.', 'The free cancellation window has passed.')) + '</p>' +
-             '<div class="row"><button type="button" class="btn ghost" data-act="cancel">' + L('Hủy đặt chỗ', 'Cancel booking') + '</button></div>';
-      } else {
-        h += '<p>' + (T.cancelled === 'free' ? L('Đã hủy, không mất phí. Chỗ được trả lại cho khách khác.', 'Cancelled at no cost. The spot goes back to other guests.') : L('Hủy muộn: lượt hủy được ghi nhận vào lịch sử khách.', 'Late cancellation: it is recorded on the customer history.')) + '</p>' +
-             '<div class="row"><button type="button" class="btn ghost" data-act="again">' + L('Đặt lại', 'Book again') + '</button></div>';
-      }
-      h += '</div>';
-    } else {
-      h += '<button type="button" class="btn accent" data-act="confirm"' + (ev.ready ? '' : ' disabled') + '>' + L('Xác nhận đặt', 'Confirm booking') + '</button>';
-      if (!ev.ready && !ev.checks.some(function (c) { return !c.ok; })) { h += '<p class="note">' + L('Chọn đủ thông tin để chạy kiểm tra.', 'Pick the details to run the rules check.') + '</p>'; }
-    }
-    side.innerHTML = h;
-  }
-
-  function renderTabs() {
-    var b = tabs.querySelectorAll('.tab'), i;
-    for (i = 0; i < b.length; i++) { b[i].setAttribute('aria-selected', b[i].getAttribute('data-v') === S.mode ? 'true' : 'false'); }
-  }
-  function render() { renderTabs(); renderForm(); renderSide(); }
-
-  /* ----- actions ----- */
-  function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
-  function act(a, v) {
-    if (a === 'confirm') {
-      var ev = evaluate();
-      if (!ev.ready) { return; }
-      S.ticket = { code: E.code(S.mode + Date.now()), mode: S.mode, start: ev.start, cancelled: null };
-      renderSide(); return;
-    }
-    if (a === 'cancel') { S.ticket.cancelled = E.cancelInfo(S.ticket.mode, S.ticket.start, Date.now()).free ? 'free' : 'late'; renderSide(); return; }
-    if (a === 'again') { S.ticket = null; S.slot = null; S.cell = null; S.ci = null; S.co = null; render(); return; }
-    S.ticket = null;
-    if (a === 'mode') { S.mode = v; S.slot = null; S.cell = null; S.ci = null; S.co = null; }
-    else if (a === 'day') { S.day = +v; S.slot = null; S.cell = null; }
-    else if (a === 'party') { S.party = clamp(S.party + (+v), 1, 10); S.slot = null; }
-    else if (a === 'slot') { S.slot = +v; }
-    else if (a === 'night') {
-      var n = +v;
-      if (S.ci === null || S.co !== null || n <= S.ci) { S.ci = n; S.co = null; } else { S.co = n; }
-    }
-    else if (a === 'room') { S.room = v; }
-    else if (a === 'guests') { S.guests = clamp(S.guests + (+v), 1, 6); }
-    else if (a === 'svc') { S.svc = +v; S.cell = null; }
-    else if (a === 'th') { S.th = v; S.cell = null; }
-    else if (a === 'cell') { S.cell = +v; }
-    render();
-  }
-  document.getElementById('demoBox').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-act]');
-    if (!b || b.disabled) { return; }
-    act(b.getAttribute('data-act'), b.getAttribute('data-v'));
+  // marquee: hide logos that fail to load, duplicate once for a seamless loop
+  var track = qs('#techTrack');
+  track.addEventListener('error', function (e) { if (e.target && e.target.tagName === 'IMG') e.target.style.display = 'none'; }, true);
+  qsa('img', track).slice().forEach(function (img) {
+    if (img.complete && img.naturalWidth === 0) img.style.display = 'none';
+    var c = img.cloneNode(true); c.alt = ''; c.setAttribute('aria-hidden', 'true'); track.appendChild(c);
   });
 
-  /* ----- language toggle ----- */
-  var langBtn = document.getElementById('langBtn');
-  langBtn.addEventListener('click', function () {
-    var en = lang() === 'vi';
-    document.documentElement.lang = en ? 'en' : 'vi';
-    langBtn.textContent = en ? 'VI' : 'EN';
-    render();
+  // split titles into words for a masked word-by-word reveal
+  qsa('.split').forEach(function (h) {
+    var langs = qsa('.vi, .en', h);
+    if (!langs.length) langs = [h];
+    langs.forEach(function (lang) {
+      var words = lang.textContent.trim().split(/[ \t\r\n]+/);
+      lang.setAttribute('aria-label', words.join(' '));
+      lang.innerHTML = words.map(function (w, k) { return '<span class="w" aria-hidden="true"><i style="--k:' + k + '">' + w + '</i></span>'; }).join(' ');
+    });
   });
-  if (/[?&]lang=en/.test(location.search)) { document.documentElement.lang = 'en'; langBtn.textContent = 'VI'; }
 
-  /* ----- reveal on scroll (IntersectionObserver, no scroll listeners) ----- */
-  var items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
+  // reveal on view (IntersectionObserver, no scroll listener)
+  var items = qsa('.reveal, .split, .preveal');
+  if (reduce || still || !('IntersectionObserver' in window)) {
+    items.forEach(function (n) { n.classList.add('in'); });
+  } else {
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
-    }, { threshold: 0.05, rootMargin: '0px 0px -4% 0px' });
-    items.forEach(function (el) { io.observe(el); });
-  } else { items.forEach(function (el) { el.classList.add('in'); }); }
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: .01, rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (n) { io.observe(n); });
+  }
 
-  render();
+  // accordions
+  qsa('.acc-item').forEach(function (item) {
+    var btn = qs('.acc-head', item);
+    btn.addEventListener('click', function () {
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // chip index inside app cards, used to stagger their entrance
+  qsa('.panel .foot .chip').forEach(function (c) { c.style.setProperty('--ci', Array.prototype.indexOf.call(c.parentNode.children, c)); });
+
+  // hamburger menu (phones and small tablets)
+  (function () {
+    var nav = qs('.nav'), btn = qs('#menuBtn'); if (!nav || !btn) return;
+    function set(open) { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); set(!nav.classList.contains('open')); });
+    qsa('#navLinks a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+    document.addEventListener('click', function (e) { if (!nav.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 960) set(false); });
+  })();
+
+  // Lenis smooth scroll (falls back to native scrolling if the script is blocked)
+  if (!reduce && window.Lenis) {
+    var lenis = new Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });
+    var raf = function (t) { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+    qsa('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('href'), el = id.length > 1 ? qs(id) : null;
+        if (el) { e.preventDefault(); lenis.scrollTo(id === '#top' ? 0 : el, { offset: id === '#top' ? 0 : -96 }); }
+      });
+    });
+  }
+
+  if (reduce) return;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!fine) return;
+
+  // page background: soft light and highlighted grid follow the cursor
+  (function () {
+    var bg = qs('.page-bg'); if (!bg) return;
+    var tx = 0, ty = 0, queued = false;
+    window.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY; bg.classList.add('live');
+      if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; bg.style.setProperty('--mx', tx + 'px'); bg.style.setProperty('--my', ty + 'px'); }); }
+    }, { passive: true });
+  })();
+
+  // hero parallax: pointer drives CSS variables, layers move by their own factor
+  var hero = qs('#hero');
+  hero.addEventListener('pointermove', function (e) {
+    var r = hero.getBoundingClientRect();
+    hero.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+    hero.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+  });
+  hero.addEventListener('pointerleave', function () { hero.style.setProperty('--px', 0); hero.style.setProperty('--py', 0); });
+
+  // tilt + spotlight on cards
+  qsa('[data-tilt]').forEach(function (c) {
+    var strength = c.classList.contains('panel') ? 4 : 5;
+    c.addEventListener('pointermove', function (e) {
+      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--ry', ((x - .5) * strength).toFixed(2) + 'deg');
+      c.style.setProperty('--rx', ((.5 - y) * strength).toFixed(2) + 'deg');
+      c.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+      c.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+    });
+    c.addEventListener('pointerleave', function () { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+  });
+
+  // magnetic buttons
+  qsa('[data-magnet]').forEach(function (b) {
+    b.addEventListener('pointermove', function (e) {
+      var r = b.getBoundingClientRect();
+      b.style.setProperty('--mx', ((e.clientX - r.left - r.width / 2) * .22).toFixed(1) + 'px');
+      b.style.setProperty('--my', ((e.clientY - r.top - r.height / 2) * .3).toFixed(1) + 'px');
+    });
+    b.addEventListener('pointerleave', function () { b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); });
+  });
 })();
 </script>
 </body>
