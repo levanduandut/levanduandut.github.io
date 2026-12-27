@@ -414,7 +414,7 @@ h2.title { font-size: clamp(38px, 5.6vw, 84px); line-height: 1.04; letter-spacin
 .acc-answer { font-size: 16.5px; line-height: 1.65; color: var(--muted); max-width: 62ch; }
 
 /* ---------- websites bento ---------- */
-.bento { margin-top: 56px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto auto; gap: 22px; }
+.bento { margin-top: 56px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 22px; }
 .site {
   --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%;
   position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line);
@@ -436,7 +436,11 @@ h2.title { font-size: clamp(38px, 5.6vw, 84px); line-height: 1.04; letter-spacin
 .site p { margin-top: 8px; color: var(--muted); font-size: 16px; }
 .site .row { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .site .more { white-space: normal; overflow-wrap: anywhere; }
-.s1 { grid-column: 1 / 8; grid-row: 1 / 3; }
+.s0 { grid-column: 1 / -1; grid-row: 1; flex-direction: row; align-items: center; gap: 14px; }
+.site.s0 .shot { flex: 1.4 1 0; min-width: 0; min-height: 0; aspect-ratio: 16 / 10; }
+.site.s0 .body { flex: 1 1 0; min-width: 0; padding: 20px clamp(8px, 2vw, 28px); }
+.s0 h3 { font-size: clamp(28px, 3vw, 40px); }
+.s1 { grid-column: 1 / 8; grid-row: 2 / 4; }
 .s2 { grid-column: 8 / 13; }
 .s3 { grid-column: 8 / 13; }
 .s4 { grid-column: 1 / 7; }
@@ -495,7 +499,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   h1.display { font-size: clamp(30px, 8.2vw, 56px); }
   .stage { max-width: 640px; }
   .bento { grid-template-columns: 1fr; }
-  .s1, .s2, .s3, .s4, .s5 { grid-column: 1; grid-row: auto; }
+  .s0, .s1, .s2, .s3, .s4, .s5 { grid-column: 1; grid-row: auto; }
+  .s0 { flex-direction: column; align-items: stretch; gap: 0; }
+  .site.s0 .shot { flex: none; }
+  .site.s0 .body { padding: 20px 8px 8px; }
   .s1 .shot { flex: none; aspect-ratio: 1000 / 1100; min-height: 0; }
   .feat-main { flex-direction: column; }
   .feat-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -843,9 +850,17 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <section class="pad nt" id="websites">
   <div class="wrap">
     <h2 class="title split"><span class="vi">Website và web app.</span><span class="en">Websites and web apps.</span></h2>
-    <p class="lead reveal" style="--i:1"><span class="vi">Năm website mình đã làm, từ nền tảng AI và web CRM đến landing page nhượng quyền.</span><span class="en">Five websites I worked on, from an AI platform and a web CRM to a franchise landing page.</span></p>
+    <p class="lead reveal" style="--i:1"><span class="vi">Sáu website mình đã làm, từ web nhà hàng, nền tảng AI và web CRM đến landing page nhượng quyền.</span><span class="en">Six websites I worked on, from a restaurant site, an AI platform and a web CRM to a franchise landing page.</span></p>
 
     <div class="bento">
+      <article class="site s0 reveal" data-tilt style="--i:0">
+        <div class="shot"><img src="assets/sites/texas-home.jpg" width="1440" height="900" alt="Texas Roadhouse Vietnam homepage" loading="lazy"></div>
+        <div class="body">
+          <h3>Texas Roadhouse</h3>
+          <p><span class="vi">Website của nhà hàng steak Mỹ Texas Roadhouse tại Việt Nam, song ngữ Việt và Anh: video đầu trang, thực đơn kèm giá, câu chuyện thương hiệu, liên hệ và gọi đặt bàn. Xuất trang tĩnh, chạy trên Cloudflare Workers. Mình cũng dựng bản có CMS trên NestJS và PostgreSQL.</span><span class="en">The website of the American steakhouse Texas Roadhouse in Vietnam, in Vietnamese and English: a video hero, the menu with prices, the brand story, contact and call-to-book. Exported as static pages on Cloudflare Workers. I also built a version with a CMS on NestJS and PostgreSQL.</span></p>
+          <div class="row"><div class="chips"><span class="chip">Next.js</span><span class="chip">Tailwind CSS</span><span class="chip">Cloudflare Workers</span><span class="chip"><span class="vi">Song ngữ</span><span class="en">Bilingual</span></span></div><a class="more stretch" href="https://texasroadhousevn.com" target="_blank" rel="noopener">texasroadhousevn.com <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </article>
       <article class="site s1 reveal" data-tilt style="--i:0">
         <div class="shot"><img src="assets/sites/metaforma-sq.jpg" width="1000" height="1100" alt="Metaforma homepage" loading="lazy"></div>
         <div class="body">
