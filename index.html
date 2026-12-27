@@ -560,11 +560,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <header class="nav">
   <a class="brand" href="#top" aria-label="Lê Văn Duẩn"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14A874"/><stop offset="1" stop-color="#06573B"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lgn)"/><path d="M21 15v34h11a17 17 0 0 0 0-34z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><circle cx="51" cy="49" r="3.4" fill="#8FF0C4"/></svg><span class="vi">Lê Văn Duẩn</span><span class="en">Le Van Duan</span></a>
   <nav class="links" id="navLinks" aria-label="Menu">
+    <a href="#websites">Website</a>
     <a href="#projects"><span class="vi">Dự án</span><span class="en">Projects</span></a>
     <a href="#rules"><span class="vi">Quy tắc</span><span class="en">Rules</span></a>
     <a href="#claude">Claude Code</a>
     <a href="#devops">DevOps</a>
-    <a href="#websites">Website</a>
     <a class="menu-cta" href="#contact"><span class="vi">Liên hệ</span><span class="en">Contact</span></a>
     <a class="menu-cta menu-cv" href="le-van-duan-cv.pdf" target="_blank" rel="noopener"><span class="vi">Xem CV (PDF)</span><span class="en">Read CV (PDF)</span></a>
   </nav>
@@ -593,7 +593,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <span class="en">I built ActiveFox from an empty project: a mobile app, a member web page, a web CRM and an API for a gym. I work with Claude Code every day, with nearly 4 years of experience, based in Da Nang.</span>
       </p>
       <div class="cta fade-up" style="--d:.9s">
-        <a class="btn primary" href="#projects" data-magnet><span class="vi">Xem dự án</span><span class="en">View work</span><span class="arrow">&rarr;</span></a>
+        <a class="btn primary" href="#websites" data-magnet><span class="vi">Xem dự án</span><span class="en">View work</span><span class="arrow">&rarr;</span></a>
         <a class="btn ghost" href="#contact" data-magnet><span class="vi">Liên hệ</span><span class="en">Contact</span></a>
       </div>
       <div class="chips fade-up" style="--d:1.05s" aria-label="Stack"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">React Native</span><span class="chip">Stripe</span><span class="chip">Claude Code</span></div>
@@ -635,6 +635,65 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <img src="https://cdn.simpleicons.org/claude/111111" alt="Claude" height="30">
   </div>
 </div>
+
+<!-- ================= WEBSITES ================= -->
+<section class="pad" id="websites">
+  <div class="wrap">
+    <h2 class="title split"><span class="vi">Website và web app.</span><span class="en">Websites and web apps.</span></h2>
+    <p class="lead reveal" style="--i:1"><span class="vi">Sáu website mình đã làm, từ web nhà hàng, nền tảng AI và web CRM đến landing page nhượng quyền.</span><span class="en">Six websites I worked on, from a restaurant site, an AI platform and a web CRM to a franchise landing page.</span></p>
+
+    <div class="bento">
+      <article class="site s0 reveal" data-tilt style="--i:0">
+        <div class="shot"><img src="assets/sites/texas-home.jpg" width="1440" height="900" alt="Texas Roadhouse Vietnam homepage" loading="lazy"></div>
+        <div class="body">
+          <h3>Texas Roadhouse</h3>
+          <p><span class="vi">Website của nhà hàng steak Mỹ Texas Roadhouse tại Việt Nam, song ngữ Việt và Anh: video đầu trang, thực đơn kèm giá, câu chuyện thương hiệu, liên hệ và gọi đặt bàn. Xuất trang tĩnh, chạy trên Cloudflare Workers. Mình cũng dựng bản có CMS trên NestJS và PostgreSQL.</span><span class="en">The website of the American steakhouse Texas Roadhouse in Vietnam, in Vietnamese and English: a video hero, the menu with prices, the brand story, contact and call-to-book. Exported as static pages on Cloudflare Workers. I also built a version with a CMS on NestJS and PostgreSQL.</span></p>
+          <div class="row"><div class="chips"><span class="chip">Next.js</span><span class="chip">Tailwind CSS</span><span class="chip">Cloudflare Workers</span><span class="chip"><span class="vi">Song ngữ</span><span class="en">Bilingual</span></span></div><a class="more stretch" href="https://texasroadhousevn.com" target="_blank" rel="noopener">texasroadhousevn.com <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </article>
+      <article class="site s1 reveal" data-tilt style="--i:0">
+        <div class="shot"><img src="assets/sites/metaforma-sq.jpg" width="1000" height="1100" alt="Metaforma homepage" loading="lazy"></div>
+        <div class="body">
+          <h3>Metaforma</h3>
+          <p><span class="vi">Nền tảng AI dựng sẵn cả doanh nghiệp online trong vài phút: website, phễu bán hàng, email, webinar, cộng đồng và đặt lịch hẹn. Giao diện tiếng Pháp.</span><span class="en">An AI platform that builds a whole online business in minutes: website, sales funnel, email, webinars, community and appointment booking. French interface.</span></p>
+          <div class="row"><div class="chips"><span class="chip">AI SaaS</span><span class="chip">React</span><span class="chip">Nx</span></div><a class="more stretch" href="https://metaforma.io" target="_blank" rel="noopener">metaforma.io <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </article>
+      <article class="site s2 reveal" data-tilt style="--i:1">
+        <div class="shot"><img src="assets/sites/activefox-hero.jpg" width="1440" height="900" alt="Active Fox homepage" loading="lazy"></div>
+        <div class="body">
+          <h3>Active Fox</h3>
+          <p><span class="vi">Website tổ hợp tập luyện và phục hồi tại TP.HCM: dịch vụ, lịch tập, huấn luyện viên, blog và đăng ký tập thử.</span><span class="en">Website of a training and recovery studio in Ho Chi Minh City: services, schedule, coaches, blog and trial sign-up.</span></p>
+          <div class="row"><div class="chips"><span class="chip">Fitness</span><span class="chip"><span class="vi">Đa trang</span><span class="en">Multi-page</span></span></div><a class="more stretch" href="https://activefox.vn" target="_blank" rel="noopener">activefox.vn <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </article>
+      <article class="site s3 reveal" data-tilt style="--i:2">
+        <div class="shot"><img src="assets/sites/pace-home.jpg" width="1440" height="900" alt="Pace Training platform website" loading="lazy"></div>
+        <div class="body">
+          <h3>Pace</h3>
+          <p><span class="vi">Nền tảng tất cả trong một cho doanh nghiệp wellness: quản lý khách hàng, vận hành, marketing, đặt lịch và huấn luyện. Có bản tiếng Anh và tiếng Việt.</span><span class="en">An all-in-one platform for wellness businesses: customers, operations, marketing, booking and coaching. English and Vietnamese versions.</span></p>
+          <div class="row"><div class="chips"><span class="chip">SaaS</span><span class="chip"><span class="vi">Song ngữ</span><span class="en">Bilingual</span></span></div><a class="more stretch" href="https://pace.training" target="_blank" rel="noopener">pace.training <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </article>
+      <article class="site s4 reveal" data-tilt style="--i:0">
+        <div class="shot"><img src="assets/sites/roar-home.jpg" width="1440" height="900" alt="Roar Gym CRM sign-in page" loading="lazy"></div>
+        <div class="body">
+          <h3>Roar Gym</h3>
+          <p><span class="vi">Web CRM vận hành phòng gym: lớp tập, huấn luyện, gói hội viên và check-in, đăng nhập bằng mã nhân viên. Bản demo.</span><span class="en">A web CRM for running a gym: classes, coaching, membership packages and check-in, staff code sign-in. A demo.</span></p>
+          <div class="row"><div class="chips"><span class="chip">Web CRM</span><span class="chip">Demo</span></div><a class="more stretch" href="https://roar-gym-demo.web.app" target="_blank" rel="noopener">roar-gym-demo.web.app <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </article>
+      <article class="site s5 reveal" data-tilt style="--i:1">
+        <div class="shot"><img src="assets/sites/kohaku-home.jpg" width="1440" height="900" alt="Kohaku Ramen and Udon franchise landing page" loading="lazy"></div>
+        <div class="body">
+          <h3>Kohaku Ramen &amp; Udon</h3>
+          <p><span class="vi">Landing page nhượng quyền chuỗi ramen và udon: mô hình kinh doanh, thực đơn, quyền lợi, quy trình hợp tác và form đăng ký tư vấn.</span><span class="en">A franchise landing page for a ramen and udon chain: business model, menu, benefits, onboarding steps and a consultation form.</span></p>
+          <div class="row"><div class="chips"><span class="chip">Landing page</span><span class="chip"><span class="vi">Nhượng quyền</span><span class="en">Franchise</span></span></div><a class="more stretch" href="https://nhuongquyenthuonghieu.sol.com.vn/" target="_blank" rel="noopener">nhuongquyenthuonghieu.sol.com.vn <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
 <!-- ================= PROJECTS (apps) ================= -->
 <section class="pan" id="projects">
@@ -842,65 +901,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <article class="cp c6 reveal" data-tilt style="--i:2"><div class="ic"><i class="ph ph-pulse"></i></div><i class="ph ph-pulse wm" aria-hidden="true"></i>
         <h3><span class="vi">Quan sát và an toàn khi deploy</span><span class="en">Observability and safe deploys</span></h3>
         <p><span class="vi">Log JSON che khóa nhạy cảm, mã request trong lỗi 5xx, deploy kiểm tra migration đã áp dụng, job theo lịch chạy lặp lại vẫn an toàn.</span><span class="en">JSON logs with key redaction, a request id in 5xx errors, deploys that verify migrations were applied, and scheduled jobs that are safe to repeat.</span></p></article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= WEBSITES ================= -->
-<section class="pad nt" id="websites">
-  <div class="wrap">
-    <h2 class="title split"><span class="vi">Website và web app.</span><span class="en">Websites and web apps.</span></h2>
-    <p class="lead reveal" style="--i:1"><span class="vi">Sáu website mình đã làm, từ web nhà hàng, nền tảng AI và web CRM đến landing page nhượng quyền.</span><span class="en">Six websites I worked on, from a restaurant site, an AI platform and a web CRM to a franchise landing page.</span></p>
-
-    <div class="bento">
-      <article class="site s0 reveal" data-tilt style="--i:0">
-        <div class="shot"><img src="assets/sites/texas-home.jpg" width="1440" height="900" alt="Texas Roadhouse Vietnam homepage" loading="lazy"></div>
-        <div class="body">
-          <h3>Texas Roadhouse</h3>
-          <p><span class="vi">Website của nhà hàng steak Mỹ Texas Roadhouse tại Việt Nam, song ngữ Việt và Anh: video đầu trang, thực đơn kèm giá, câu chuyện thương hiệu, liên hệ và gọi đặt bàn. Xuất trang tĩnh, chạy trên Cloudflare Workers. Mình cũng dựng bản có CMS trên NestJS và PostgreSQL.</span><span class="en">The website of the American steakhouse Texas Roadhouse in Vietnam, in Vietnamese and English: a video hero, the menu with prices, the brand story, contact and call-to-book. Exported as static pages on Cloudflare Workers. I also built a version with a CMS on NestJS and PostgreSQL.</span></p>
-          <div class="row"><div class="chips"><span class="chip">Next.js</span><span class="chip">Tailwind CSS</span><span class="chip">Cloudflare Workers</span><span class="chip"><span class="vi">Song ngữ</span><span class="en">Bilingual</span></span></div><a class="more stretch" href="https://texasroadhousevn.com" target="_blank" rel="noopener">texasroadhousevn.com <span class="arrow">&rarr;</span></a></div>
-        </div>
-      </article>
-      <article class="site s1 reveal" data-tilt style="--i:0">
-        <div class="shot"><img src="assets/sites/metaforma-sq.jpg" width="1000" height="1100" alt="Metaforma homepage" loading="lazy"></div>
-        <div class="body">
-          <h3>Metaforma</h3>
-          <p><span class="vi">Nền tảng AI dựng sẵn cả doanh nghiệp online trong vài phút: website, phễu bán hàng, email, webinar, cộng đồng và đặt lịch hẹn. Giao diện tiếng Pháp.</span><span class="en">An AI platform that builds a whole online business in minutes: website, sales funnel, email, webinars, community and appointment booking. French interface.</span></p>
-          <div class="row"><div class="chips"><span class="chip">AI SaaS</span><span class="chip">React</span><span class="chip">Nx</span></div><a class="more stretch" href="https://metaforma.io" target="_blank" rel="noopener">metaforma.io <span class="arrow">&rarr;</span></a></div>
-        </div>
-      </article>
-      <article class="site s2 reveal" data-tilt style="--i:1">
-        <div class="shot"><img src="assets/sites/activefox-hero.jpg" width="1440" height="900" alt="Active Fox homepage" loading="lazy"></div>
-        <div class="body">
-          <h3>Active Fox</h3>
-          <p><span class="vi">Website tổ hợp tập luyện và phục hồi tại TP.HCM: dịch vụ, lịch tập, huấn luyện viên, blog và đăng ký tập thử.</span><span class="en">Website of a training and recovery studio in Ho Chi Minh City: services, schedule, coaches, blog and trial sign-up.</span></p>
-          <div class="row"><div class="chips"><span class="chip">Fitness</span><span class="chip"><span class="vi">Đa trang</span><span class="en">Multi-page</span></span></div><a class="more stretch" href="https://activefox.vn" target="_blank" rel="noopener">activefox.vn <span class="arrow">&rarr;</span></a></div>
-        </div>
-      </article>
-      <article class="site s3 reveal" data-tilt style="--i:2">
-        <div class="shot"><img src="assets/sites/pace-home.jpg" width="1440" height="900" alt="Pace Training platform website" loading="lazy"></div>
-        <div class="body">
-          <h3>Pace</h3>
-          <p><span class="vi">Nền tảng tất cả trong một cho doanh nghiệp wellness: quản lý khách hàng, vận hành, marketing, đặt lịch và huấn luyện. Có bản tiếng Anh và tiếng Việt.</span><span class="en">An all-in-one platform for wellness businesses: customers, operations, marketing, booking and coaching. English and Vietnamese versions.</span></p>
-          <div class="row"><div class="chips"><span class="chip">SaaS</span><span class="chip"><span class="vi">Song ngữ</span><span class="en">Bilingual</span></span></div><a class="more stretch" href="https://pace.training" target="_blank" rel="noopener">pace.training <span class="arrow">&rarr;</span></a></div>
-        </div>
-      </article>
-      <article class="site s4 reveal" data-tilt style="--i:0">
-        <div class="shot"><img src="assets/sites/roar-home.jpg" width="1440" height="900" alt="Roar Gym CRM sign-in page" loading="lazy"></div>
-        <div class="body">
-          <h3>Roar Gym</h3>
-          <p><span class="vi">Web CRM vận hành phòng gym: lớp tập, huấn luyện, gói hội viên và check-in, đăng nhập bằng mã nhân viên. Bản demo.</span><span class="en">A web CRM for running a gym: classes, coaching, membership packages and check-in, staff code sign-in. A demo.</span></p>
-          <div class="row"><div class="chips"><span class="chip">Web CRM</span><span class="chip">Demo</span></div><a class="more stretch" href="https://roar-gym-demo.web.app" target="_blank" rel="noopener">roar-gym-demo.web.app <span class="arrow">&rarr;</span></a></div>
-        </div>
-      </article>
-      <article class="site s5 reveal" data-tilt style="--i:1">
-        <div class="shot"><img src="assets/sites/kohaku-home.jpg" width="1440" height="900" alt="Kohaku Ramen and Udon franchise landing page" loading="lazy"></div>
-        <div class="body">
-          <h3>Kohaku Ramen &amp; Udon</h3>
-          <p><span class="vi">Landing page nhượng quyền chuỗi ramen và udon: mô hình kinh doanh, thực đơn, quyền lợi, quy trình hợp tác và form đăng ký tư vấn.</span><span class="en">A franchise landing page for a ramen and udon chain: business model, menu, benefits, onboarding steps and a consultation form.</span></p>
-          <div class="row"><div class="chips"><span class="chip">Landing page</span><span class="chip"><span class="vi">Nhượng quyền</span><span class="en">Franchise</span></span></div><a class="more stretch" href="https://nhuongquyenthuonghieu.sol.com.vn/" target="_blank" rel="noopener">nhuongquyenthuonghieu.sol.com.vn <span class="arrow">&rarr;</span></a></div>
-        </div>
-      </article>
     </div>
   </div>
 </section>
