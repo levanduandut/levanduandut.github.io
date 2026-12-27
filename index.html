@@ -62,7 +62,7 @@ section[id] { scroll-margin-top: 90px; }
 /* ---------- nav ---------- */
 .nav {
   position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 50;
-  width: min(1180px, calc(100% - 28px)); height: 60px; padding: 0 10px 0 22px;
+  width: min(1180px, calc(100% - 28px)); height: 60px; padding: 0 10px 0 13px;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   background: rgba(255, 255, 255, .78); backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
@@ -521,8 +521,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 @media (max-width: 560px) {
   .tech-block { padding: 22px 16px; border-radius: 28px; }
   .tech-block h2.title { font-size: clamp(28px, 8.6vw, 38px); }
-  .nav { padding-left: 16px; }
-  .brand { font-size: 17px; }
   .nav .btn { display: none; }
   .lang button { min-height: 38px; min-width: 42px; }
   .btn { height: 48px; padding: 0 20px; }
@@ -558,7 +556,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <div class="progress" aria-hidden="true"></div>
 
 <header class="nav">
-  <a class="brand" href="#top" aria-label="Lê Văn Duẩn"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14A874"/><stop offset="1" stop-color="#06573B"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lgn)"/><path d="M21 15v34h11a17 17 0 0 0 0-34z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><circle cx="51" cy="49" r="3.4" fill="#8FF0C4"/></svg><span class="vi">Lê Văn Duẩn</span><span class="en">Le Van Duan</span></a>
+  <a class="brand" href="#top" aria-label="Lê Văn Duẩn"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14A874"/><stop offset="1" stop-color="#06573B"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lgn)"/><path d="M21 15v34h11a17 17 0 0 0 0-34z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><circle cx="51" cy="49" r="3.4" fill="#8FF0C4"/></svg></a>
   <nav class="links" id="navLinks" aria-label="Menu">
     <a href="#websites">Website</a>
     <a href="#projects"><span class="vi">Dự án</span><span class="en">Projects</span></a>
