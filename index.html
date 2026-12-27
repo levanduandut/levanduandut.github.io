@@ -448,7 +448,9 @@ h2.title { font-size: clamp(38px, 5.6vw, 84px); line-height: 1.04; letter-spacin
 .s1 .shot { min-height: 340px; }
 .s1 h3 { font-size: clamp(28px, 3vw, 40px); }
 .s2 .shot, .s3 .shot { flex: none; aspect-ratio: 16 / 8; min-height: 0; }
-.s4 .shot, .s5 .shot { flex: none; aspect-ratio: 16 / 8.6; min-height: 0; }
+.s6 { grid-column: 1 / -1; grid-row: 5; }
+.s4 .shot, .s5 .shot, .s6 .shot { flex: none; aspect-ratio: 16 / 8.6; min-height: 0; }
+@media (min-width: 961px) { .s6 .shot { aspect-ratio: 16 / 6; } }
 @supports (animation-timeline: view()) {
   .site .shot img { animation: shift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
   .site:hover .shot img { animation-play-state: paused; }
@@ -499,7 +501,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   h1.display { font-size: clamp(30px, 8.2vw, 56px); }
   .stage { max-width: 640px; }
   .bento { grid-template-columns: 1fr; }
-  .s0, .s1, .s2, .s3, .s4, .s5 { grid-column: 1; grid-row: auto; }
+  .s0, .s1, .s2, .s3, .s4, .s5, .s6 { grid-column: 1; grid-row: auto; }
   .s0 { flex-direction: column; align-items: stretch; gap: 0; }
   .site.s0 .shot { flex: none; }
   .site.s0 .body { padding: 20px 8px 8px; }
@@ -537,10 +539,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   .btn { padding: 0 16px; }
 }
 
-/* TẠM ẨN Metaforma và Pace: ba thẻ còn lại chia đều ba cột. Bỏ cả khối này khi hiện lại. */
+/* TẠM ẨN Metaforma và Pace: bốn thẻ còn lại chia hai cột. Bỏ cả khối này khi hiện lại. */
 @media (min-width: 961px) {
-  .bento .s2, .bento .s4, .bento .s5 { grid-column: span 4; }
-  .bento .s2 .shot { aspect-ratio: 16 / 8.6; }
+  .bento .s2, .bento .s4, .bento .s5, .bento .s6 { grid-column: span 6; grid-row: auto; }
+  .bento .s2 .shot, .bento .s6 .shot { aspect-ratio: 16 / 8.6; }
 }
 @media (min-width: 1101px) { .apps-grid .panel.sm { grid-column: span 4; } }
 @media (min-width: 701px) and (max-width: 1100px) { .apps-grid .panel.sm:last-child { grid-column: span 12; } }
@@ -649,7 +651,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <section class="pad" id="websites">
   <div class="wrap">
     <h2 class="title split"><span class="vi">Website và web app.</span><span class="en">Websites and web apps.</span></h2>
-    <p class="lead reveal" style="--i:1"><span class="vi">Bốn website mình đã làm, từ web nhà hàng và web phòng tập đến web CRM và landing page nhượng quyền.</span><span class="en">Four websites I worked on, from restaurant and gym sites to a web CRM and a franchise landing page.</span></p>
+    <p class="lead reveal" style="--i:1"><span class="vi">Năm website mình đã làm, từ web nhà hàng và web phòng tập đến web CRM và landing page nhượng quyền.</span><span class="en">Five websites I worked on, from restaurant and gym sites to a web CRM and a franchise landing page.</span></p>
 
     <div class="bento">
       <article class="site s0 reveal" data-tilt style="--i:0">
@@ -670,6 +672,14 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         </div>
       </article>
 -->
+      <article class="site s6 reveal" data-tilt style="--i:0">
+        <div class="shot"><img src="assets/sites/ikizen-home.jpg" width="1428" height="893" alt="Ikizen Grand homepage" loading="lazy"></div>
+        <div class="body">
+          <h3>Ikizen Grand</h3>
+          <p><span class="vi">Website câu lạc bộ sức khỏe và thể hình tại TP.HCM: trang chủ, coaching, group training, recovery, longevity clinic và form đăng ký tư vấn gửi thẳng vào CRM.</span><span class="en">Website of a wellbeing and fitness club in Ho Chi Minh City: home, coaching, group training, recovery, longevity clinic and a sign-up form that sends leads straight to the CRM.</span></p>
+          <div class="row"><div class="chips"><span class="chip">Fitness</span><span class="chip">Cloudflare Pages</span><span class="chip"><span class="vi">Đa trang</span><span class="en">Multi-page</span></span></div><a class="more stretch" href="https://www.ikizengrand.vn/" target="_blank" rel="noopener">ikizengrand.vn <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </article>
       <article class="site s2 reveal" data-tilt style="--i:1">
         <div class="shot"><img src="assets/sites/activefox-hero.jpg" width="1440" height="900" alt="Active Fox homepage" loading="lazy"></div>
         <div class="body">
