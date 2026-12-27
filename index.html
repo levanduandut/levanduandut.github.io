@@ -537,6 +537,14 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   .btn { padding: 0 16px; }
 }
 
+/* TẠM ẨN Metaforma và Pace: ba thẻ còn lại chia đều ba cột. Bỏ cả khối này khi hiện lại. */
+@media (min-width: 961px) {
+  .bento .s2, .bento .s4, .bento .s5 { grid-column: span 4; }
+  .bento .s2 .shot { aspect-ratio: 16 / 8.6; }
+}
+@media (min-width: 1101px) { .apps-grid .panel.sm { grid-column: span 4; } }
+@media (min-width: 701px) and (max-width: 1100px) { .apps-grid .panel.sm:last-child { grid-column: span 12; } }
+
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .acc-body, .acc-inner { transition: none !important; }
@@ -598,7 +606,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     </div>
 
     <div class="stage" aria-label="Project previews">
+<!-- TẠM ẨN Pace (khi hiện lại thì bỏ khung Texas ngay dưới)
       <div class="frame f-pace pop d2" style="--d:.5s"><div class="bar">pace.training</div><img src="assets/sites/pace-home.jpg" width="1440" height="900" alt="Pace Training website"></div>
+-->
+      <div class="frame f-pace pop d2" style="--d:.5s"><div class="bar">texasroadhousevn.com</div><img src="assets/sites/texas-home.jpg" width="1440" height="900" alt="Texas Roadhouse Vietnam website"></div>
       <div class="frame f-roar pop d3" style="--d:.62s"><div class="bar">roar-gym-demo.web.app</div><img src="assets/sites/roar-home.jpg" width="1440" height="900" alt="Roar Gym CRM"></div>
       <div class="frame f-main pop" style="--d:.74s"><div class="bar">activefox.vn</div><img src="assets/sites/activefox-hero.jpg" width="1440" height="900" alt="Active Fox website"></div>
       <div class="frame f-kohaku pop d3" style="--d:.86s"><div class="bar">Kohaku Ramen &amp; Udon</div><img src="assets/sites/kohaku-home.jpg" width="1440" height="900" alt="Kohaku franchise landing page"></div>
@@ -638,7 +649,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <section class="pad" id="websites">
   <div class="wrap">
     <h2 class="title split"><span class="vi">Website và web app.</span><span class="en">Websites and web apps.</span></h2>
-    <p class="lead reveal" style="--i:1"><span class="vi">Sáu website mình đã làm, từ web nhà hàng, nền tảng AI và web CRM đến landing page nhượng quyền.</span><span class="en">Six websites I worked on, from a restaurant site, an AI platform and a web CRM to a franchise landing page.</span></p>
+    <p class="lead reveal" style="--i:1"><span class="vi">Bốn website mình đã làm, từ web nhà hàng và web phòng tập đến web CRM và landing page nhượng quyền.</span><span class="en">Four websites I worked on, from restaurant and gym sites to a web CRM and a franchise landing page.</span></p>
 
     <div class="bento">
       <article class="site s0 reveal" data-tilt style="--i:0">
@@ -649,6 +660,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <div class="row"><div class="chips"><span class="chip">Next.js</span><span class="chip">Tailwind CSS</span><span class="chip">Cloudflare Workers</span><span class="chip"><span class="vi">Song ngữ</span><span class="en">Bilingual</span></span></div><a class="more stretch" href="https://texasroadhousevn.com" target="_blank" rel="noopener">texasroadhousevn.com <span class="arrow">&rarr;</span></a></div>
         </div>
       </article>
+<!-- TẠM ẨN Metaforma
       <article class="site s1 reveal" data-tilt style="--i:0">
         <div class="shot"><img src="assets/sites/metaforma-sq.jpg" width="1000" height="1100" alt="Metaforma homepage" loading="lazy"></div>
         <div class="body">
@@ -657,6 +669,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <div class="row"><div class="chips"><span class="chip">AI SaaS</span><span class="chip">React</span><span class="chip">Nx</span></div><a class="more stretch" href="https://metaforma.io" target="_blank" rel="noopener">metaforma.io <span class="arrow">&rarr;</span></a></div>
         </div>
       </article>
+-->
       <article class="site s2 reveal" data-tilt style="--i:1">
         <div class="shot"><img src="assets/sites/activefox-hero.jpg" width="1440" height="900" alt="Active Fox homepage" loading="lazy"></div>
         <div class="body">
@@ -665,6 +678,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <div class="row"><div class="chips"><span class="chip">Fitness</span><span class="chip"><span class="vi">Đa trang</span><span class="en">Multi-page</span></span></div><a class="more stretch" href="https://activefox.vn" target="_blank" rel="noopener">activefox.vn <span class="arrow">&rarr;</span></a></div>
         </div>
       </article>
+<!-- TẠM ẨN Pace
       <article class="site s3 reveal" data-tilt style="--i:2">
         <div class="shot"><img src="assets/sites/pace-home.jpg" width="1440" height="900" alt="Pace Training platform website" loading="lazy"></div>
         <div class="body">
@@ -673,6 +687,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <div class="row"><div class="chips"><span class="chip">SaaS</span><span class="chip"><span class="vi">Song ngữ</span><span class="en">Bilingual</span></span></div><a class="more stretch" href="https://pace.training" target="_blank" rel="noopener">pace.training <span class="arrow">&rarr;</span></a></div>
         </div>
       </article>
+-->
       <article class="site s4 reveal" data-tilt style="--i:0">
         <div class="shot"><img src="assets/sites/roar-home.jpg" width="1440" height="900" alt="Roar Gym CRM sign-in page" loading="lazy"></div>
         <div class="body">
@@ -698,7 +713,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <div class="wrap">
     <div class="pan-head">
       <h2 class="title split"><span class="vi">Dự án đã chạy thật.</span><span class="en">Projects shipped for real.</span></h2>
-      <p class="lead reveal" style="--i:1"><span class="vi">Tám ứng dụng mình đã làm, từ hệ thống đặt lịch ActiveFox đến chợ mua bán, mạng xã hội và bản đồ.</span><span class="en">Eight apps I worked on, from the ActiveFox booking system to a marketplace, a social app and a map.</span></p>
+      <p class="lead reveal" style="--i:1"><span class="vi">Bảy ứng dụng mình đã làm, từ hệ thống đặt lịch ActiveFox đến chợ mua bán, mạng xã hội và bản đồ.</span><span class="en">Seven apps I worked on, from the ActiveFox booking system to a marketplace, a social app and a map.</span></p>
     </div>
     <div class="apps-grid" id="appsGrid">
       <article class="panel feat preveal" style="--c:#ff6129;--icon:url(assets/icons/activefox.png);--i:0">
@@ -766,6 +781,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <div class="btns"><a class="btn ghost sm" href="https://apps.apple.com/fr/app/visto/id6762424061" target="_blank" rel="noopener"><i class="ph-fill ph-apple-logo"></i>App Store</a><a class="btn ghost sm" href="https://play.google.com/store/apps/details?id=com.visto.fr" target="_blank" rel="noopener"><i class="ph-fill ph-google-play-logo"></i>Google Play</a></div></div>
       </article>
 
+<!-- TẠM ẨN Pace
       <article class="panel sm preveal" data-tilt style="--c:#dd5601;--icon:url(assets/icons/pace.png);--i:1">
         <div class="p-top"><img class="app-icon" src="assets/icons/pace.png" width="108" height="108" alt="Pace Training app icon"><div class="platform">iOS, Android</div></div>
         <h3>Pace Training</h3>
@@ -773,6 +789,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <div class="foot"><div class="chips"><span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">FastAPI</span><span class="chip">Supabase</span></div>
           <div class="btns"><a class="btn ghost sm" href="https://apps.apple.com/app/id6753975461" target="_blank" rel="noopener"><i class="ph-fill ph-apple-logo"></i>App Store</a><a class="btn ghost sm" href="https://play.google.com/store/apps/details?id=app.pace.training" target="_blank" rel="noopener"><i class="ph-fill ph-google-play-logo"></i>Google Play</a></div></div>
       </article>
+-->
 
       <article class="panel sm preveal" data-tilt style="--c:#f06e41;--icon:url(assets/icons/mobileland.png);--i:2">
         <div class="p-top"><img class="app-icon" src="assets/icons/mobileland.png" width="108" height="108" alt="Mobile Land app icon"><div class="platform">iOS, Android</div></div>
